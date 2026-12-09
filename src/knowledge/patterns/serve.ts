@@ -25,13 +25,13 @@ export const SERVE_PATTERNS: Pattern[] = [
       t('opp.temper.attacksFirst', 0.6, '{opp} wants to attack first: a short, low serve gives them nothing to open on.', 'hodges-stop-3rd'),
     ],
     root: me('s1', 'serve', '$spin', 'slow', 'opp.S.MID',
-      'Serve short {spin} to {to}. Keep it low: the 2nd bounce should stay on the table.',
+      'Serve short {spin} to {to}. Keep it low, so the 2nd bounce stays on the table.',
       {
         cue: 'Same motion for backspin and no-spin.',
         next: [
           opp('o1', 'push', 'back', 'med', 'me.L.BH', 'They push long to {to}.', {
             p: 3.5, pt: [t('opp.recv.pushLong', 1.5, '')],
-            next: [me('m2', 'loop', 'top', 'med', 'opp.L.MID', 'Step around and loop to {to}: a slow, spinny opener is fine.', {
+            next: [me('m2', 'loop', 'top', 'med', 'opp.L.MID', 'Step around and loop to {to}. A slow, spinny opener is enough; you don\'t need power yet.', {
               wing: 'FH', move: 'me.close.BH',
               next: [opp('o2', 'block', 'top', 'med', 'me.L.BH', 'They block or chop it back to {to}.', {
                 next: [me('m3', 'loop', 'heavyTop', 'fast', 'opp.L.$openLane', 'Finish to {to}.', { fact: 'Elbow then corner won 68% of points at elite level.' })],
@@ -138,7 +138,7 @@ export const SERVE_PATTERNS: Pattern[] = [
           }),
           opp('o1b', 'loop', 'top', 'slow', 'me.L.FH', 'They lift a slow, table-limited loop to {to}.', {
             p: 2.8, pt: [t('opp.style.looper', 1, '')],
-            next: [me('m2b', 'counter', 'top', 'fast', 'opp.L.$openLane', 'Counter-loop {dir} to {to}: their ball has little pace.')],
+            next: [me('m2b', 'counter', 'top', 'fast', 'opp.L.$openLane', 'Counter-loop {dir} to {to}. Their loop is slow, so you have time to hit it hard.')],
           }),
         ],
       }),
@@ -242,7 +242,7 @@ export const SERVE_PATTERNS: Pattern[] = [
       t('opp.twiddles', -0.6, '{opp} twiddles: watch which side makes contact.', 'ps-twiddler'),
     ],
     root: me('s1', 'serve', '$spin', 'med', 'opp.L.$pipsLane', 'Serve long {spin} to {to} (their pips side).', {
-      cue: 'Keep spin light: the more spin you give long pips, the more you get back.',
+      cue: 'Keep spin light, because long pips send your spin back to you.',
       next: [
         opp('o1', 'block', 'float', 'slow', 'me.L.MID', 'A floaty, low-spin ball comes back to {to}.', {
           p: 3.5,
@@ -275,7 +275,7 @@ export const SERVE_PATTERNS: Pattern[] = [
       next: [
         opp('o1', 'push', 'back', 'slow', 'me.L.BH', 'They push long to {to}.', {
           p: 3.4,
-          next: [me('m2', 'loop', 'heavyTop', 'slow', 'opp.L.MID', 'Slow, heavy loop to {to}: the middle is the chopper\'s weakest spot.', {
+          next: [me('m2', 'loop', 'heavyTop', 'slow', 'opp.L.MID', 'Slow, heavy loop to {to}, because the middle is the chopper\'s weakest spot.', {
             wing: 'FH', move: 'me.close.BH',
             next: [opp('o2', 'chop', 'heavyBack', 'slow', 'me.L.MID', 'A heavy chop comes back to {to}.', {
               next: [me('m3', 'drop', 'back', 'slow', 'opp.S.FH', 'Drop it short to {to}. When they lunge in, attack the middle.', { cue: 'Push several, attack one.' })],
@@ -360,7 +360,7 @@ export const SERVE_PATTERNS: Pattern[] = [
       next: [
         opp('o1', 'push', 'float', 'med', 'me.L.MID', 'They poke a dead return to {to}.', {
           p: 3.3,
-          next: [me('m2', 'loop', 'heavyTop', 'med', 'opp.L.BH', 'Heavy, deep loop to {to}: deep spin breaks their flat rhythm.')],
+          next: [me('m2', 'loop', 'heavyTop', 'med', 'opp.L.BH', 'Heavy, deep loop to {to}. Short pips hit flat, and deep, heavy spin makes that hard.')],
         }),
         opp('o1b', 'drive', 'none', 'fast', 'me.L.BH', 'They flat-hit it to {to}.', {
           p: 2.5,
@@ -385,7 +385,7 @@ export const SERVE_PATTERNS: Pattern[] = [
       next: [
         opp('o1', 'block', 'top', 'slow', 'me.L.MID', 'They block or pat it back to {to}.', {
           p: 3.4,
-          next: [me('m2', 'loop', 'top', 'med', 'opp.L.MID', 'Steady, consistent loop to {to}: three good topspins usually win.')],
+          next: [me('m2', 'loop', 'top', 'med', 'opp.L.MID', 'Steady, consistent loop to {to}. A pusher rarely survives three good topspins in a row.')],
         }),
         opp('o1b', 'push', 'float', 'slow', 'me.L.FH', 'They try to push it and it floats to {to}.', {
           p: 2.6,

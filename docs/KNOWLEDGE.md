@@ -144,6 +144,7 @@ All knowledge-base text is written in English and translated through `src/i18n/h
 - After adding or changing any text, run `npm run tt -- i18n`. It lists every string with no Hebrew entry. `npm test` fails until each one is translated, with the same `{placeholders}`.
 - Write Hebrew gender-neutral: infinitives for instructions ("להגיש קצר…"), plural or noun phrases for the opponent ("הם", "שלהם").
 - Use the words players say at the club: קוצים (pips, never פיפסים), אחיזה סינית/יפנית (penhold, never אחיזת עט), פנדולום (masculine), פורהנד מפינת הבקהנד (step around, never לעקוף/עקיפה), שחקני עילית (elite players). Where players use the English term, add it in brackets: "פנדולום קצר (pendulum)", "אחיזה רגילה (shakehand)".
+- No bare clauses after an instruction ("Counter-loop to {to}: their ball has little pace."). Say what it is: a reason with "because"/"so", or a purpose with "to" ("Their loop is slow, so you have time to hit it hard."). The same in Hebrew: "כי", "אז", "כדי".
 - Keep numbers and study results out of instructions. Put them in the step's `fact` ("Elbow then corner won 68% of points at elite level."), which the app shows under "Why?", or in a tip's `because`.
 - The elbow is named by the player's side in Hebrew: "לכיוון המרפק הימני שלך (8)" for a right-hander, "השמאלי" for a left-hander, plain "המרפק" when the hand is unknown.
 - Zone names come from the engine. `{to}` gives "הבקהנד הארוך שלהם (9)" and `{lto}` gives "לבקהנד הארוך שלהם (9)". In English both read "their long BH (9)" / "to their long BH (9)".

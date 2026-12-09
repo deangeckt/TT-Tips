@@ -19,10 +19,10 @@ export const RALLY_PATTERNS: Pattern[] = [
       next: [
         opp('o1', 'block', 'top', 'med', 'me.L.BH', 'They block, cramped, to {to}.', {
           p: 3.4,
-          next: [me('m2', 'loop', 'heavyTop', 'fast', 'opp.L.$openLane', 'Finish to {to}: elbow then corner.')],
+          next: [me('m2', 'loop', 'heavyTop', 'fast', 'opp.L.$openLane', 'Finish to {to}. The elbow ball pulled them to the middle, so this corner is open.')],
         }),
         opp('o1b', 'counter', 'top', 'fast', 'me.L.FH', 'They counter to {to}.', {
-          next: [me('m2b', 'counter', 'top', 'fast', 'opp.L.MID', 'Back to the elbow, {to}: hit the same spot twice.')],
+          next: [me('m2b', 'counter', 'top', 'fast', 'opp.L.MID', 'Back to the elbow, {to}. They expect the corner, so the same spot again catches them moving.')],
         }),
       ],
     }),
@@ -78,7 +78,7 @@ export const RALLY_PATTERNS: Pattern[] = [
       t('opp.dist.close', 0.5, '{opp} plays close to the table.'),
       t('opp.temper.impatient', 0.4, '{opp} gets impatient with slow balls.'),
     ],
-    root: me('m1', 'loop', 'heavyTop', 'slow', 'opp.L.MID', 'Slow, heavy, high-arc loop deep to {to}: no pace for them to use.', {
+    root: me('m1', 'loop', 'heavyTop', 'slow', 'opp.L.MID', 'Slow, heavy, high-arc loop deep to {to}. A blocker needs your pace, so give them none.', {
       next: [opp('o1', 'block', 'top', 'slow', 'me.L.BH', 'They block it back short-ish to {to}.', {
         next: [me('m2', 'loop', 'heavyTop', 'slow', 'opp.L.BH', 'Another slow, spinny loop to {to}.', {
           next: [opp('o2', 'block', 'top', 'med', 'me.L.MID', 'The block comes to {to}.', {
@@ -162,7 +162,7 @@ export const RALLY_PATTERNS: Pattern[] = [
     ],
     root: me('m1', 'loop', 'heavyTop', 'slow', 'opp.L.BH', 'Heavy loop to {to}.', {
       next: [opp('o1', 'chop', 'heavyBack', 'slow', 'me.L.FH', 'A heavy chop comes back to {to}.', {
-        next: [me('m2', 'loop', 'none', 'slow', 'opp.L.MID', 'DUMMY loop to {to}: big motion, almost no spin.', {
+        next: [me('m2', 'loop', 'none', 'slow', 'opp.L.MID', 'DUMMY loop to {to}: a big loop motion with almost no spin, so they misread it and chop it back high.', {
           next: [opp('o2', 'chop', 'float', 'slow', 'me.L.MID', 'Their chop floats up to {to}.', {
             next: [me('m3', 'smash', 'top', 'fast', 'opp.L.$openLane', 'Kill it to {to}.')],
           })],
@@ -200,7 +200,7 @@ export const RALLY_PATTERNS: Pattern[] = [
       t('opp.weak.fhRally', 0.6, '{opp} is weak in FH topspin rallies.'),
       t('opp.lvl.weaker', 0.4, 'Against weaker players, play at about 70% power and keep it on the table.', 'lodziak-top10'),
     ],
-    root: me('m1', 'loop', 'top', 'slow', 'opp.L.MID', 'Open with a steady, safe loop to {to}: consistency over power.', {
+    root: me('m1', 'loop', 'top', 'slow', 'opp.L.MID', 'Open with a steady, safe loop to {to}. Making the opener matters more than power.', {
       next: [opp('o1', 'block', 'top', 'slow', 'me.L.BH', 'They block or pat it to {to}.', {
         next: [me('m2', 'loop', 'top', 'med', 'opp.L.$weakLane', 'Second topspin to {to}.', {
           next: [opp('o2', 'block', 'top', 'med', 'me.L.MID', 'Another weak block to {to}.', {
@@ -239,7 +239,7 @@ export const RALLY_PATTERNS: Pattern[] = [
       t('opp.style.fhAttacker', 0.5, '{opp} wants one big forehand; deny it with depth.'),
       t('me.temper.steady', 0.6, 'You are a steady player: this plays to your nature.'),
     ],
-    root: me('m1', 'block', 'top', 'med', 'opp.L.MID', 'Keep it deep and low to {to}: no easy balls.', {
+    root: me('m1', 'block', 'top', 'med', 'opp.L.MID', 'Keep it deep and low to {to}, so they get no easy ball to attack.', {
       wing: 'BH',
       next: [opp('o1', 'loop', 'top', 'fast', 'me.L.BH', 'They go for a big shot to {to}.', {
         next: [me('m2', 'block', 'top', 'med', 'opp.L.$openLane', 'Block it deep to {to}. Make them hit one more ball.')],
@@ -273,7 +273,7 @@ export const RALLY_PATTERNS: Pattern[] = [
       t('me.lvl.advanced', 0.4, 'You have the control for short angles.'),
       t('opp.dist.close', 0.5, '{opp} stands close, so a short angle pulls them sideways off the table.'),
     ],
-    root: me('m1', 'loop', 'top', 'med', 'opp.HL.$openLane', 'Short-angled topspin wide to {to}: pull them off the table sideways.', {
+    root: me('m1', 'loop', 'top', 'med', 'opp.HL.$openLane', 'Short-angled topspin wide to {to}, to pull them off the table sideways.', {
       next: [opp('o1', 'block', 'top', 'med', 'me.L.MID', 'They stretch and return to {to}.', {
         next: [me('m2', 'loop', 'top', 'fast', 'opp.L.MID', 'Now hit the middle, {to}. They are out of position.')],
       })],

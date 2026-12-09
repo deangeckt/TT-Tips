@@ -192,7 +192,7 @@ export const RECEIVE_PATTERNS: Pattern[] = [
     ],
     root: opp('o0', 'serve', 'none', 'slow', 'me.S.MID', 'They serve short, often no-spin, to {to}.', {
       next: [me('m1', 'push', 'back', 'med', 'opp.L.$pipsLane', 'Push long to their pips side, {to}.', {
-        cue: 'Pips can\'t create backspin: expect light topspin or a float.',
+        cue: 'Pips can\'t make their own backspin, so expect light topspin or a float.',
         next: [opp('o1', 'push', 'float', 'slow', 'me.L.MID', 'A float or light-topspin return comes to {to}.', {
           next: [me('m2', 'loop', 'top', 'fast', 'opp.L.$invLane', 'Loop to their inverted side, {to}, or hard at the elbow.', { wing: 'FH' })],
         })],

@@ -4,9 +4,9 @@ exports[`golden plans > anti 1`] = `
 "PLAN 1 · Best bet · Short to the middle, attack the long push   [serve]
   Short serve to the elbow takes away both angles; loop the long push to the elbow, then finish to a corner.
   chance it pays off ≈ 59% (you execute 90% × works vs them 66%)
-  [s1] YOU: Serve short no-spin to their short middle (elbow) (2). Keep it low: the 2nd bounce should stay on the table.  (cue: Same motion for backspin and no-spin.)
+  [s1] YOU: Serve short no-spin to their short middle (elbow) (2). Keep it low, so the 2nd bounce stays on the table.  (cue: Same motion for backspin and no-spin.)
     ↳ IF 53%: They push long to your long backhand (7).
-      [m2] YOU: Step around and loop to their long middle (elbow) (8): a slow, spinny opener is fine.
+      [m2] YOU: Step around and loop to their long middle (elbow) (8). A slow, spinny opener is enough; you don't need power yet.
         ↳ IF 100%: They block or chop it back to your long backhand (7).
           [m3] YOU: Finish to their long backhand (7).  [data: Elbow then corner won 68% of points at elite level.]
     ↳ IF 27%: They drop it short to your short middle (elbow) (2).
@@ -73,9 +73,9 @@ PLAN 3 · Worth a try · Elbow first, then the corner   [rally]
   chance it pays off ≈ 49% (you execute 85% × works vs them 57%)
   [m1] YOU: Loop deep into the elbow: their long middle (elbow) (8).
     ↳ IF 57%: They block, cramped, to your long backhand (7).
-      [m2] YOU: Finish to their long backhand (7): elbow then corner.
+      [m2] YOU: Finish to their long backhand (7). The elbow ball pulled them to the middle, so this corner is open.
     ↳ IF 43%: They counter to your long forehand (9).
-      [m2b] YOU: Back to the elbow, their long middle (elbow) (8): hit the same spot twice.
+      [m2b] YOU: Back to the elbow, their long middle (elbow) (8). They expect the corner, so the same spot again catches them moving.
   Why?
    + Close blockers get jammed at the crossover.
    · Target: elbow then wide backhand was the best 3-ball sequence in elite data.
@@ -117,9 +117,9 @@ exports[`golden plans > chopper 1`] = `
 "PLAN 1 · Best bet · Short to the middle, attack the long push   [serve]
   Short serve to the elbow takes away both angles; loop the long push to the elbow, then finish to a corner.
   chance it pays off ≈ 59% (you execute 90% × works vs them 66%)
-  [s1] YOU: Serve short no-spin to their short middle (elbow) (2). Keep it low: the 2nd bounce should stay on the table.  (cue: Same motion for backspin and no-spin.)
+  [s1] YOU: Serve short no-spin to their short middle (elbow) (2). Keep it low, so the 2nd bounce stays on the table.  (cue: Same motion for backspin and no-spin.)
     ↳ IF 53%: They push long to your long backhand (7).
-      [m2] YOU: Step around and loop to their long middle (elbow) (8): a slow, spinny opener is fine.
+      [m2] YOU: Step around and loop to their long middle (elbow) (8). A slow, spinny opener is enough; you don't need power yet.
         ↳ IF 100%: They block or chop it back to your long backhand (7).
           [m3] YOU: Finish to their long backhand (9).  [data: Elbow then corner won 68% of points at elite level.]
     ↳ IF 27%: They drop it short to your short middle (elbow) (2).
@@ -291,9 +291,9 @@ PLAN 3 · Worth a try · Elbow first, then the corner   [rally]
   chance it pays off ≈ 48% (you execute 85% × works vs them 56%)
   [m1] YOU: Loop deep into the elbow: their long middle (elbow) (8).
     ↳ IF 57%: They block, cramped, to your long backhand (7).
-      [m2] YOU: Finish to their long backhand (9): elbow then corner.
+      [m2] YOU: Finish to their long backhand (9). The elbow ball pulled them to the middle, so this corner is open.
     ↳ IF 43%: They counter to your long forehand (9).
-      [m2b] YOU: Back to the elbow, their long middle (elbow) (8): hit the same spot twice.
+      [m2b] YOU: Back to the elbow, their long middle (elbow) (8). They expect the corner, so the same spot again catches them moving.
   Why?
    + Fast blocks and loops to the elbow trouble two-wing loopers.
    · Target: elbow then wide backhand was the best 3-ball sequence in elite data.
@@ -399,9 +399,9 @@ PLAN 3 · Worth a try · Elbow first, then the corner   [rally]
   chance it pays off ≈ 45% (you execute 85% × works vs them 53%)
   [m1] YOU: Loop deep into the elbow: their long middle (elbow) (8).
     ↳ IF 57%: They block, cramped, to your long backhand (7).
-      [m2] YOU: Finish to their long forehand (9): elbow then corner.
+      [m2] YOU: Finish to their long forehand (9). The elbow ball pulled them to the middle, so this corner is open.
     ↳ IF 43%: They counter to your long forehand (9).
-      [m2b] YOU: Back to the elbow, their long middle (elbow) (8): hit the same spot twice.
+      [m2b] YOU: Back to the elbow, their long middle (elbow) (8). They expect the corner, so the same spot again catches them moving.
   Why?
    · Target: switch to the wide forehand they left open.
    ? Unknown: Where on THEIR side do they struggle?; Their height?
@@ -440,9 +440,9 @@ exports[`golden plans > lp-blocker 1`] = `
 "PLAN 1 · Best bet · Short to the middle, attack the long push   [serve]
   Short serve to the elbow takes away both angles; loop the long push to the elbow, then finish to a corner.
   chance it pays off ≈ 59% (you execute 90% × works vs them 66%)
-  [s1] YOU: Serve short no-spin to their short middle (elbow) (2). Keep it low: the 2nd bounce should stay on the table.  (cue: Same motion for backspin and no-spin.)
+  [s1] YOU: Serve short no-spin to their short middle (elbow) (2). Keep it low, so the 2nd bounce stays on the table.  (cue: Same motion for backspin and no-spin.)
     ↳ IF 53%: They push long to your long backhand (7).
-      [m2] YOU: Step around and loop to their long middle (elbow) (8): a slow, spinny opener is fine.
+      [m2] YOU: Step around and loop to their long middle (elbow) (8). A slow, spinny opener is enough; you don't need power yet.
         ↳ IF 100%: They block or chop it back to your long backhand (7).
           [m3] YOU: Finish to their long backhand (9).  [data: Elbow then corner won 68% of points at elite level.]
     ↳ IF 27%: They drop it short to your short middle (elbow) (2).
@@ -509,9 +509,9 @@ PLAN 3 · Worth a try · Elbow first, then the corner   [rally]
   chance it pays off ≈ 49% (you execute 85% × works vs them 57%)
   [m1] YOU: Loop deep into the elbow: their long middle (elbow) (8).
     ↳ IF 57%: They block, cramped, to your long backhand (7).
-      [m2] YOU: Finish to their long backhand (9): elbow then corner.
+      [m2] YOU: Finish to their long backhand (9). The elbow ball pulled them to the middle, so this corner is open.
     ↳ IF 43%: They counter to your long forehand (9).
-      [m2b] YOU: Back to the elbow, their long middle (elbow) (8): hit the same spot twice.
+      [m2b] YOU: Back to the elbow, their long middle (elbow) (8). They expect the corner, so the same spot again catches them moving.
   Why?
    + Close blockers get jammed at the crossover.
    · Target: switch to the wide backhand they left open.
@@ -553,9 +553,9 @@ exports[`golden plans > ox-twiddler 1`] = `
 "PLAN 1 · Best bet · Short to the middle, attack the long push   [serve]
   Short serve to the elbow takes away both angles; loop the long push to the elbow, then finish to a corner.
   chance it pays off ≈ 59% (you execute 90% × works vs them 66%)
-  [s1] YOU: Serve short no-spin to their short middle (elbow) (2). Keep it low: the 2nd bounce should stay on the table.  (cue: Same motion for backspin and no-spin.)
+  [s1] YOU: Serve short no-spin to their short middle (elbow) (2). Keep it low, so the 2nd bounce stays on the table.  (cue: Same motion for backspin and no-spin.)
     ↳ IF 53%: They push long to your long backhand (7).
-      [m2] YOU: Step around and loop to their long middle (elbow) (8): a slow, spinny opener is fine.
+      [m2] YOU: Step around and loop to their long middle (elbow) (8). A slow, spinny opener is enough; you don't need power yet.
         ↳ IF 100%: They block or chop it back to your long backhand (7).
           [m3] YOU: Finish to their long backhand (9).  [data: Elbow then corner won 68% of points at elite level.]
     ↳ IF 27%: They drop it short to your short middle (elbow) (2).
@@ -621,9 +621,9 @@ PLAN 3 · Worth a try · Elbow first, then the corner   [rally]
   chance it pays off ≈ 45% (you execute 85% × works vs them 53%)
   [m1] YOU: Loop deep into the elbow: their long middle (elbow) (8).
     ↳ IF 57%: They block, cramped, to your long backhand (7).
-      [m2] YOU: Finish to their long backhand (9): elbow then corner.
+      [m2] YOU: Finish to their long backhand (9). The elbow ball pulled them to the middle, so this corner is open.
     ↳ IF 43%: They counter to your long forehand (9).
-      [m2b] YOU: Back to the elbow, their long middle (elbow) (8): hit the same spot twice.
+      [m2b] YOU: Back to the elbow, their long middle (elbow) (8). They expect the corner, so the same spot again catches them moving.
   Why?
    · Target: elbow then wide backhand was the best 3-ball sequence in elite data.
    ? Unknown: Where on THEIR side do they struggle?; Their footwork / mobility?; Their height?
@@ -726,7 +726,7 @@ PLAN 2 · Worth a try · Loop their long serve   [receive]
 PLAN 3 · Worth a try · Three steady topspins   [rally]
   Don't out-push a pusher. Open with a safe loop and keep the topspin coming; three strong topspins usually win.
   chance it pays off ≈ 61% (you execute 90% × works vs them 68%)
-  [m1] YOU: Open with a steady, safe loop to their long middle (elbow) (8): consistency over power.
+  [m1] YOU: Open with a steady, safe loop to their long middle (elbow) (8). Making the opener matters more than power.
     ↳ IF 100%: They block or pat it to your long backhand (7).
       [m2] YOU: Second topspin to their long middle (elbow) (8).
         ↳ IF 100%: Another weak block to your long middle (elbow) (8).
@@ -774,7 +774,7 @@ exports[`golden plans > sp-hitter 1`] = `
   chance it pays off ≈ 61% (you execute 95% × works vs them 64%)
   [s1] YOU: Serve short, very low no-spin to their short forehand (1).
     ↳ IF 63%: They poke a dead return to your long middle (elbow) (8).
-      [m2] YOU: Heavy, deep loop to their long backhand (9): deep spin breaks their flat rhythm.
+      [m2] YOU: Heavy, deep loop to their long backhand (9). Short pips hit flat, and deep, heavy spin makes that hard.
     ↳ IF 37%: They flat-hit it to your long backhand (7).
       [m2b] YOU: Punch-block to their long middle (elbow) (8). Add pace yourself, because their ball won't carry back on its own.
   Why?
@@ -875,9 +875,9 @@ exports[`golden plans > tall-blocker 1`] = `
 "PLAN 1 · Best bet · Short to the middle, attack the long push   [serve]
   Short serve to the elbow takes away both angles; loop the long push to the elbow, then finish to a corner.
   chance it pays off ≈ 63% (you execute 90% × works vs them 69%)
-  [s1] YOU: Serve short backspin to their short middle (elbow) (2). Keep it low: the 2nd bounce should stay on the table.  (cue: Same motion for backspin and no-spin.)
+  [s1] YOU: Serve short backspin to their short middle (elbow) (2). Keep it low, so the 2nd bounce stays on the table.  (cue: Same motion for backspin and no-spin.)
     ↳ IF 53%: They push long to your long backhand (7).
-      [m2] YOU: Step around and loop to their long middle (elbow) (8): a slow, spinny opener is fine.
+      [m2] YOU: Step around and loop to their long middle (elbow) (8). A slow, spinny opener is enough; you don't need power yet.
         ↳ IF 100%: They block or chop it back to your long backhand (7).
           [m3] YOU: Finish to their long backhand (9).  [data: Elbow then corner won 68% of points at elite level.]
     ↳ IF 27%: They drop it short to your short middle (elbow) (2).
@@ -945,9 +945,9 @@ PLAN 3 · Worth a try · Elbow first, then the corner   [rally]
   chance it pays off ≈ 60% (you execute 85% × works vs them 71%)
   [m1] YOU: Loop deep into the elbow: their long middle (elbow) (8).
     ↳ IF 57%: They block, cramped, to your long backhand (7).
-      [m2] YOU: Finish to their long backhand (9): elbow then corner.
+      [m2] YOU: Finish to their long backhand (9). The elbow ball pulled them to the middle, so this corner is open.
     ↳ IF 43%: They counter to your long forehand (9).
-      [m2b] YOU: Back to the elbow, their long middle (elbow) (8): hit the same spot twice.
+      [m2b] YOU: Back to the elbow, their long middle (elbow) (8). They expect the corner, so the same spot again catches them moving.
   Why?
    + You marked Tall Tim's elbow as a weak zone.
    + Tall Tim has slow feet: the elbow forces a decision they can't make in time.
@@ -990,9 +990,9 @@ exports[`golden plans > trad-penholder 1`] = `
 "PLAN 1 · Best bet · Short to the middle, attack the long push   [serve]
   Short serve to the elbow takes away both angles; loop the long push to the elbow, then finish to a corner.
   chance it pays off ≈ 59% (you execute 90% × works vs them 66%)
-  [s1] YOU: Serve short backspin to their short middle (elbow) (2). Keep it low: the 2nd bounce should stay on the table.  (cue: Same motion for backspin and no-spin.)
+  [s1] YOU: Serve short backspin to their short middle (elbow) (2). Keep it low, so the 2nd bounce stays on the table.  (cue: Same motion for backspin and no-spin.)
     ↳ IF 53%: They push long to your long backhand (7).
-      [m2] YOU: Step around and loop to their long middle (elbow) (8): a slow, spinny opener is fine.
+      [m2] YOU: Step around and loop to their long middle (elbow) (8). A slow, spinny opener is enough; you don't need power yet.
         ↳ IF 100%: They block or chop it back to your long backhand (7).
           [m3] YOU: Finish to their long forehand (7).  [data: Elbow then corner won 68% of points at elite level.]
     ↳ IF 27%: They drop it short to your short middle (elbow) (2).
@@ -1057,9 +1057,9 @@ PLAN 3 · Worth a try · Elbow first, then the corner   [rally]
   chance it pays off ≈ 45% (you execute 85% × works vs them 53%)
   [m1] YOU: Loop deep into the elbow: their long middle (elbow) (8).
     ↳ IF 57%: They block, cramped, to your long backhand (7).
-      [m2] YOU: Finish to their long forehand (7): elbow then corner.
+      [m2] YOU: Finish to their long forehand (7). The elbow ball pulled them to the middle, so this corner is open.
     ↳ IF 43%: They counter to your long forehand (9).
-      [m2b] YOU: Back to the elbow, their long middle (elbow) (8): hit the same spot twice.
+      [m2b] YOU: Back to the elbow, their long middle (elbow) (8). They expect the corner, so the same spot again catches them moving.
   Why?
    · Target: switch to the wide forehand they left open.
    ? Unknown: Where on THEIR side do they struggle?; Their footwork / mobility?; Their height?
@@ -1100,9 +1100,9 @@ exports[`golden plans > unknown 1`] = `
 "PLAN 1 · Best bet · Short to the middle, attack the long push   [serve]
   Short serve to the elbow takes away both angles; loop the long push to the elbow, then finish to a corner.
   chance it pays off ≈ 59% (you execute 90% × works vs them 66%)
-  [s1] YOU: Serve short backspin to their short middle (elbow). Keep it low: the 2nd bounce should stay on the table.  (cue: Same motion for backspin and no-spin.)
+  [s1] YOU: Serve short backspin to their short middle (elbow). Keep it low, so the 2nd bounce stays on the table.  (cue: Same motion for backspin and no-spin.)
     ↳ IF 53%: They push long to your long backhand (7).
-      [m2] YOU: Step around and loop to their long middle (elbow): a slow, spinny opener is fine.
+      [m2] YOU: Step around and loop to their long middle (elbow). A slow, spinny opener is enough; you don't need power yet.
         ↳ IF 100%: They block or chop it back to your long backhand (7).
           [m3] YOU: Finish to their long backhand.  [data: Elbow then corner won 68% of points at elite level.]
     ↳ IF 27%: They drop it short to your short middle (elbow) (2).
@@ -1168,9 +1168,9 @@ PLAN 3 · Worth a try · Elbow first, then the corner   [rally]
   chance it pays off ≈ 45% (you execute 85% × works vs them 53%)
   [m1] YOU: Loop deep into the elbow: their long middle (elbow).
     ↳ IF 57%: They block, cramped, to your long backhand (7).
-      [m2] YOU: Finish to their long backhand: elbow then corner.
+      [m2] YOU: Finish to their long backhand. The elbow ball pulled them to the middle, so this corner is open.
     ↳ IF 43%: They counter to your long forehand (9).
-      [m2b] YOU: Back to the elbow, their long middle (elbow): hit the same spot twice.
+      [m2b] YOU: Back to the elbow, their long middle (elbow). They expect the corner, so the same spot again catches them moving.
   Why?
    · Target: elbow then wide backhand was the best 3-ball sequence in elite data.
    ? Unknown: Where on THEIR side do they struggle?; Their footwork / mobility?; Their height?
