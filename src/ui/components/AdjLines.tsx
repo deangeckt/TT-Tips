@@ -2,6 +2,7 @@ import { applySuggestion, type AdjLine, type ProfileSuggestion } from '../../eng
 import type { Profile } from '../../engine/types.ts';
 import { upsertProfile } from '../../store/storage.ts';
 import { kindLabel, t } from '../i18n.ts';
+import { TileText } from './ui.tsx';
 import { update } from '../store.ts';
 
 const KIND_ICON: Record<string, string> = { serve: '🏓', receive: '↩', rally: '⇄', mind: '🧠' };
@@ -14,7 +15,7 @@ export function AdjLines({ lines }: { lines: AdjLine[] }) {
       {lines.map((l, i) => (
         <li key={i} class={`adj adj--${l.kind}`}>
           <span class="adj-kind"><span aria-hidden="true">{KIND_ICON[l.kind] ?? '•'}</span> {kindLabel(l.kind)}</span>
-          <span class="adj-text">{l.text}</span>
+          <span class="adj-text"><TileText text={l.text} /></span>
         </li>
       ))}
     </ul>

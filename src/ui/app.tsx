@@ -2,7 +2,7 @@ import { useEffect } from 'preact/hooks';
 import { href, useRoute } from './router.ts';
 import { SANDBOX, update, useDb } from './store.ts';
 import { useTheme } from './themes/index.ts';
-import { applyLang, detectLang, t } from './i18n.ts';
+import { applyLang, DEFAULT_LANG, t } from './i18n.ts';
 import { DebriefScreen } from './screens/Debrief.tsx';
 import { Home } from './screens/Home.tsx';
 import { MatchScreen } from './screens/Match.tsx';
@@ -14,7 +14,7 @@ import { Wizard } from './screens/Wizard.tsx';
 export function App() {
   const route = useRoute();
   const db = useDb();
-  const lang = db.settings.lang ?? detectLang();
+  const lang = db.settings.lang ?? DEFAULT_LANG;
   // set the language before any screen builds text (plans are computed during render)
   applyLang(lang);
   // load the active theme everywhere: its CSS styles the whole app, not just the court
@@ -47,7 +47,7 @@ export function App() {
             <rect x="19" y="19" width="5" height="11" rx="2" transform="rotate(-45 21.5 24.5)" class="logo-handle" />
             <circle cx="26" cy="7" r="3.2" class="logo-ball" />
           </svg>
-          <span>TTtips</span>
+          <span>TT-Tips</span>
         </a>
         {SANDBOX && <span class="sandbox-tag" title="npm run new / npm run mock: test data, reset on every server start">{SANDBOX}</span>}
         <nav class="topnav">

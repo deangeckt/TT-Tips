@@ -145,12 +145,14 @@ export const QUESTIONS: Question[] = [
   {
     id: 'height', quick: false, type: 'single',
     label: { me: 'Your height?', opp: 'Their height?' },
-    options: [{ value: 1, label: 'Short' }, { value: 2, label: 'Average' }, { value: 3, label: 'Tall' }],
+    options: [{ value: 1, label: 'Short' }, { value: 2, label: 'Average height' }, { value: 3, label: 'Tall' }],
   },
   {
     id: 'temperament', quick: false, type: 'multi',
-    label: { me: 'Your temperament in matches?', opp: 'Their temperament in matches?' },
+    label: { me: 'How do you tend to play?', opp: 'How do they tend to play?' },
     options: [
+      { value: 'attacksFirst', label: 'Attacks first at every chance' },
+      { value: 'blocksBack', label: 'Blocks and waits for mistakes' },
       { value: 'impatient', label: 'Impatient / goes for winners' },
       { value: 'steady', label: 'Steady / patient' },
       { value: 'nervous', label: 'Nervous on big points' },
@@ -195,11 +197,11 @@ export function visibleQuestions(a: Answers, kind: Side, quick: boolean): Questi
 export function profileSummary(a: Answers): string[] {
   const out: string[] = [];
   if (a.hand) out.push(a.hand === 'R' ? L('Right-handed', 'ימני') : L('Left-handed', 'שמאלי'));
-  if (a.grip && a.grip !== 'shake') out.push(L({ shake: 'Shakehand', pen: 'Penhold', penRPB: 'Penhold RPB' }, { shake: 'אחיזה רגילה', pen: 'אחיזת עט', penRPB: 'עט + בקהנד הפוך' })[a.grip]);
+  if (a.grip && a.grip !== 'shake') out.push(L({ shake: 'Shakehand', pen: 'Penhold', penRPB: 'Penhold RPB' }, { shake: 'אחיזה רגילה', pen: 'אחיזה סינית/יפנית', penRPB: 'סינית/יפנית + בקהנד הפוך' })[a.grip]);
   const rub = (r?: string) =>
     L<Record<string, string>>(
       { inv: 'inverted', sp: 'short pips', lpSponge: 'long pips', lpOX: 'long pips OX', anti: 'anti' },
-      { inv: 'גומי רגיל', sp: 'פיפסים קצרים', lpSponge: 'פיפסים ארוכים', lpOX: 'פיפסים ארוכים OX', anti: 'אנטי' },
+      { inv: 'גומי רגיל', sp: 'קוצים קצרים', lpSponge: 'קוצים ארוכים', lpOX: 'קוצים ארוכים OX', anti: 'אנטי' },
     )[r ?? ''];
   // one-sided penhold has no BH rubber: "Penhold" already says so
   if (a.bhRubber && a.bhRubber !== 'inv' && a.bhRubber !== 'none') out.push(`${L('BH', 'בקהנד')} ${rub(a.bhRubber)}`);

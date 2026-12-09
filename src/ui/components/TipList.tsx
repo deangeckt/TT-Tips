@@ -2,7 +2,7 @@ import type { ComponentChildren } from 'preact';
 import type { TipOut } from '../../engine/types.ts';
 import { SOURCES } from '../../knowledge/sources.ts';
 import { t } from '../i18n.ts';
-import { Chev } from './ui.tsx';
+import { Chev, TileText } from './ui.tsx';
 
 const srcById = new Map(SOURCES.map((s) => [s.id, s]));
 
@@ -22,7 +22,7 @@ export function TipDeck({ tips, idx, onIdx, extra }: { tips: TipOut[]; idx: numb
       {tip ? (
         <div class={`tip tip--${tip.kind}`} aria-live="polite">
           <span class="tip-tag">{tip.kind === 'avoid' ? `✕ ${t('tipAvoid')}` : `✓ ${t('tipDo')}`}</span>
-          <p class="tip-text">{tip.text}</p>
+          <p class="tip-text"><TileText text={tip.text} /></p>
           {(tip.why.length > 0 || srcs.length > 0) && (
             <details class="why">
               <summary>{t('why')}</summary>

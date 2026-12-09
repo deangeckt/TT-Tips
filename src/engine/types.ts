@@ -13,7 +13,7 @@ export type Shot =
 export type ServeType =
   | 'shortBack' | 'shortNo' | 'shortSide' | 'revPendulum' | 'halfLong' | 'longFastBH' | 'longFastMID' | 'tomahawk';
 export type ReceiveType = 'pushLong' | 'drop' | 'bhBanana' | 'fhFlick';
-export type Temper = 'impatient' | 'steady' | 'nervous' | 'adjuster';
+export type Temper = 'attacksFirst' | 'blocksBack' | 'impatient' | 'steady' | 'nervous' | 'adjuster';
 export type Distance = 'close' | 'mid' | 'far';
 export type ZoneKey = `${Depth}.${Lane}`;
 
@@ -29,7 +29,7 @@ export const SERVES: readonly ServeType[] = [
   'shortBack', 'shortNo', 'shortSide', 'revPendulum', 'halfLong', 'longFastBH', 'longFastMID', 'tomahawk',
 ];
 export const RECEIVES: readonly ReceiveType[] = ['pushLong', 'drop', 'bhBanana', 'fhFlick'];
-export const TEMPERS: readonly Temper[] = ['impatient', 'steady', 'nervous', 'adjuster'];
+export const TEMPERS: readonly Temper[] = ['attacksFirst', 'blocksBack', 'impatient', 'steady', 'nervous', 'adjuster'];
 
 /** Questionnaire answers. `undefined` = unknown ("Don't know"); `[]` = known "none". */
 export interface Answers {

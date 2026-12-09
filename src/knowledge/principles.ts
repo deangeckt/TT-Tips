@@ -217,7 +217,11 @@ export const PRINCIPLES: Principle[] = [
   P({ id: 'nospin-low', kind: 'avoid', topic: 'serve-height', base: 3.4, when: 'me.serve.shortNo', src: ['hodges-serve-mistakes'],
     text: 'Never let a no-spin serve sit up. Keep it very low, or it gets attacked.', because: 'You use no-spin serves.' }),
 
-  // ---------- temperament ----------
+  // ---------- temperament / how they play ----------
+  P({ id: 'attacker-deny', kind: 'do', topic: 'temper-attack', base: 3.6, when: 'opp.temper.attacksFirst', src: ['hodges-serve-receivers', 'hodges-stop-3rd'],
+    text: 'They want to attack first. Serve short and low, receive short, and give them no loose long ball to open on.', because: '{opp} attacks at the first chance.' }),
+  P({ id: 'blocker-patience', kind: 'do', topic: 'temper-block', base: 3.6, when: 'opp.temper.blocksBack', src: ['letts-blocker'],
+    text: 'They block and wait for your mistake. Be patient: slow, spinny loops and changes of pace before you hit through.', because: '{opp} likes to block and wait.' }),
   P({ id: 'impatient-grind', kind: 'do', topic: 'temper', base: 3.7, when: 'opp.temper.impatient', src: ['hodges-quicker'],
     text: 'Impatient opponent: keep the ball deep and in play, change the pace, and give no easy balls.', because: '{opp} goes for winners early.' }),
   P({ id: 'nervous-attack', kind: 'do', topic: 'temper-pressure', base: 3.6, when: 'opp.temper.nervous', src: ['hodges-nervous'],

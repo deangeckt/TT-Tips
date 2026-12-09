@@ -71,7 +71,7 @@ export function Playbook() {
           <Chip key={k} on={kind === k} onClick={() => setKind(k)}>{k === 'all' ? t('all') : kindLabel(k)}</Chip>
         ))}
       </div>
-      <p class="hint">{t('playsHint')}</p>
+      {!open && <p class="hint">{t('playsHint')}</p>}
       <ul class="playbook-list">
         {pats.map((p) => {
           const s = stats.get(p.id);

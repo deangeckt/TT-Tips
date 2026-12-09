@@ -71,9 +71,10 @@ export const RALLY_PATTERNS: Pattern[] = [
     summary: 'Give the blocker no pace to use: two slow, heavy, deep loops, then a sudden fast ball to the other corner.',
     tags: ['rally', 'pace', 'blocker'], skills: ['fhLoopBs', 'fhRally'],
     difficulty: 2, base: 3.2, src: ['letts-blocker', 'xiao-pips', 'lodziak-top10'],
-    requires: { any: ['opp.style.blocker', 'opp.style.pipsHitter', 'opp.dist.close'] },
+    requires: { any: ['opp.style.blocker', 'opp.style.pipsHitter', 'opp.dist.close', 'opp.temper.blocksBack'] },
     terms: [
       t('opp.style.blocker', 1.2, 'Blockers feed on pace; slow heavy loops give them nothing.', 'letts-blocker'),
+      t('opp.temper.blocksBack', 0.9, '{opp} likes to block, so take the pace away.', 'letts-blocker'),
       t('opp.dist.close', 0.5, '{opp} plays close to the table.'),
       t('opp.temper.impatient', 0.4, '{opp} gets impatient with slow balls.'),
     ],
@@ -94,6 +95,7 @@ export const RALLY_PATTERNS: Pattern[] = [
     difficulty: 2, base: 2.9, src: ['letts-blocker', 'hodges-quicker'],
     terms: [
       t('opp.style.blocker', 1, 'Blockers plant their feet, so move them in and out.', 'letts-blocker'),
+      t('opp.temper.blocksBack', 0.6, '{opp} blocks from one spot, so move them in and out.'),
       t('opp.mob.slow', 0.8, '{opp} moves slowly forward and back.'),
       t('opp.dist.far', 0.6, '{opp} plays far back, so short balls drag them in.'),
       t('opp.zoneWeak.S', 0.6, 'You marked {opp}\'s short zones as weak.'),

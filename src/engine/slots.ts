@@ -44,7 +44,7 @@ function weakLane(a: Answers): SlotValue {
   const wf = a.weaknesses?.some((s) => FH_SHOTS.includes(s));
   if (wb && !wf) return { value: 'BH', why: L('their backhand is the weaker wing', 'הבקהנד שלהם חלש יותר') };
   if (wf && !wb) return { value: 'FH', why: L('their forehand is the weaker wing', 'הפורהנד שלהם חלש יותר') };
-  if (a.grip === 'pen' && a.bhRubber === 'none') return { value: 'BH', why: L('traditional penholders are usually weaker on the wide backhand', 'באחיזת עט קלאסית הבקהנד הרחב חלש') };
+  if (a.grip === 'pen' && a.bhRubber === 'none') return { value: 'BH', why: L('traditional penholders are usually weaker on the wide backhand', 'באחיזה סינית/יפנית קלאסית הבקהנד הרחב חלש') };
   if (a.mobility === 1 || a.height === 3) return { value: 'MID', why: L('the elbow is hardest for slow or tall players', 'המרפק הכי קשה לשחקנים איטיים או גבוהים') };
   return { value: 'MID', why: L('the elbow (crossover point) is the default weak spot for most players', 'המרפק: הנקודה החלשה של רוב השחקנים') };
 }
@@ -67,8 +67,8 @@ function strongLane(a: Answers): SlotValue {
 
 function pipsLane(a: Answers): SlotValue | undefined {
   const odd = (r?: string) => r === 'sp' || r === 'lpSponge' || r === 'lpOX' || r === 'anti';
-  if (odd(a.bhRubber)) return { value: 'BH', why: L('their pips/anti is on the backhand', 'הפיפסים/אנטי שלהם בבקהנד') };
-  if (odd(a.fhRubber)) return { value: 'FH', why: L('their pips/anti is on the forehand', 'הפיפסים/אנטי שלהם בפורהנד') };
+  if (odd(a.bhRubber)) return { value: 'BH', why: L('their pips/anti is on the backhand', 'הקוצים/אנטי שלהם בבקהנד') };
+  if (odd(a.fhRubber)) return { value: 'FH', why: L('their pips/anti is on the forehand', 'הקוצים/אנטי שלהם בפורהנד') };
   return undefined;
 }
 

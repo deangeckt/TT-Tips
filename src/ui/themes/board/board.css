@@ -1,4 +1,5 @@
 [data-theme='board'] {
+  --ref-bg: #2e4a38; --ref-fg: #f3f1e7; --ref-line: #f3f1e7; --target-line: #f2c14e; --tile-num-halo: rgb(33 58 44 / 0.85);
   --bg: #e9e4d8;
   --fg: #23271f;
   --muted: #5d6356;

@@ -96,33 +96,41 @@ export function Court(props: CourtProps) {
     return (
       <g key={`${t.half}${t.n}`} class={cls} onClick={props.onTile ? () => props.onTile!(t.half, t.n) : undefined}>
         <polygon points={poly(q)} class="tile-face" />
-        {kinds.has('avoid') && (
-          <g class="tile-x">
-            <line x1={q[0].x} y1={q[0].y} x2={q[2].x} y2={q[2].y} />
-            <line x1={q[1].x} y1={q[1].y} x2={q[3].x} y2={q[3].y} />
-          </g>
-        )}
       </g>
     );
   });
 
-  // Numbers and step badges go in a layer above the players, so a sprite standing
-  // in front of the table never hides "your long backhand (7)".
+  // Outlines of the key tiles, numbers and step badges go in a layer above the players,
+  // so a sprite or racket in front of the table never hides "your long backhand (7)".
   const labelsFor = (half: 'top' | 'bottom') => allTiles(half).map((t) => {
     const r = tileRect(t);
     const q = quad(cam, r.x0, r.y0, r.x1, r.y1);
     const c = cam.p(tileCenter(t));
-    const label = (marks.get(`${t.half}:${t.n}`) ?? []).find((m) => m.label)?.label;
+    const ms = marks.get(`${t.half}:${t.n}`) ?? [];
+    const kinds = new Set(ms.map((m) => m.kind));
+    const label = ms.find((m) => m.label)?.label;
     const fs = c.k * 0.17;
-    // step badge in the tile corner nearest the net, so it never reads as a tile number
-    const corner = { x: (q[0].x + q[1].x + q[2].x + q[3].x) / 4 - (q[1].x - q[0].x) * 0.28, y: c.y + (t.half === 'top' ? 1 : -1) * Math.abs(q[3].y - q[0].y) * 0.27 };
+    // tile size on screen; the step badge sits beside the number, inside the tile
+    const w = (Math.abs(q[1].x - q[0].x) + Math.abs(q[2].x - q[3].x)) / 2;
+    const h = Math.abs((q[0].y + q[1].y) / 2 - (q[2].y + q[3].y) / 2);
+    const br = Math.min(fs * 0.6, h * 0.34, w * 0.19);
+    const numX = label && tileNumbers ? c.x - w * 0.2 : c.x;
+    const badgeX = tileNumbers ? c.x + w * 0.22 : c.x;
     return (
       <g key={`${t.half}${t.n}`}>
-        {tileNumbers && <text x={c.x} y={c.y + fs * 0.35} font-size={fs} class="tile-num">{t.n}</text>}
+        {kinds.has('target') && <polygon points={poly(q)} class="tile-hi tile-hi--target" />}
+        {kinds.has('avoid') && (
+          <g class="tile-x">
+            <polygon points={poly(q)} class="tile-hi tile-hi--avoid" />
+            <line x1={q[0].x} y1={q[0].y} x2={q[2].x} y2={q[2].y} />
+            <line x1={q[1].x} y1={q[1].y} x2={q[3].x} y2={q[3].y} />
+          </g>
+        )}
+        {tileNumbers && <text x={numX} y={c.y + fs * 0.35} font-size={fs} stroke-width={fs * 0.14} class="tile-num">{t.n}</text>}
         {label && (
           <g class="tile-step">
-            <circle cx={corner.x} cy={corner.y} r={fs * 0.62} />
-            <text x={corner.x} y={corner.y + fs * 0.27} font-size={fs * 0.75}>{label}</text>
+            <circle cx={badgeX} cy={c.y} r={br} />
+            <text x={badgeX} y={c.y + br * 0.4} font-size={br * 1.15}>{label}</text>
           </g>
         )}
       </g>

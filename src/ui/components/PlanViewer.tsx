@@ -7,7 +7,7 @@ import { Court, courtReach } from '../court/Court.tsx';
 import { kindLabel, modeLabel, spinLabel, t } from '../i18n.ts';
 import type { Theme } from '../themes/types.ts';
 import { Typewriter } from './Typewriter.tsx';
-import { Chev, pct, stripNumbers } from './ui.tsx';
+import { Chev, pct, stripNumbers, TileText } from './ui.tsx';
 
 export interface PlanCtx {
   meHand: Hand;
@@ -59,7 +59,7 @@ function WhyPanel({ plan, cue }: { plan: PlanOut; cue?: string }) {
   return (
     <div class="why" id="why-panel">
       <p class="why-summary">{plan.summary}</p>
-      {cue && <p class="why-cue">💡 {cue}</p>}
+      {cue && <p class="why-cue">💡 <TileText text={cue} /></p>}
       <ul>
         {plan.why.map((w, i) => (
           <li key={i} class={w.w > 0 ? 'why-plus' : w.w < 0 ? 'why-minus' : 'why-dot'}>
@@ -69,7 +69,8 @@ function WhyPanel({ plan, cue }: { plan: PlanOut; cue?: string }) {
         {plan.learned.map((l, i) => <li key={`l${i}`} class="why-learned"><span class="why-sign" aria-hidden="true">★</span>{l}</li>)}
         {plan.assumptions.map((a, i) => <li key={`a${i}`} class="why-assume"><span class="why-sign" aria-hidden="true">?</span>{a}</li>)}
       </ul>
-      <p class="why-small">{t('chance', { p: pct(plan.mean) })} · {kindLabel(plan.kind)}</p>
+      {/* no chance without an opponent ("All plays" shows a play on its own) */}
+      <p class="why-small">{plan.mean > 0 ? `${t('chance', { p: pct(plan.mean) })} · ` : ''}{kindLabel(plan.kind)}</p>
       <p class="why-small">{t('legend')}</p>
       {srcs.length > 0 && (
         <p class="why-small">
@@ -139,7 +140,7 @@ export function PlanViewer({ plans, ctx, theme, tileNumbers, reduced, marks, onM
             <span class="alts-label">{t('or')}</span>
             {siblings.map((s) => (
               <button type="button" key={s.id} class="alt" onClick={() => swap(s.id)}>
-                <b>{pct(s.p ?? 0)}</b> {stripNumbers(s.text, tileNumbers)}
+                <b>{pct(s.p ?? 0)}</b> <TileText text={stripNumbers(s.text, tileNumbers)} />
               </button>
             ))}
           </div>

@@ -22,6 +22,7 @@ export const SERVE_PATTERNS: Pattern[] = [
       t('opp.zoneWeak.MID', 0.8, 'You marked {opp}\'s elbow as a weak zone.'),
       t('opp.recv.bhBanana', -1.5, '{opp} banana-flicks short serves to the middle: the worst serve sequence in elite data (38%).', 'zhou2022'),
       t('me.strong.serve', 0.5, 'Your serve is a strength.'),
+      t('opp.temper.attacksFirst', 0.6, '{opp} wants to attack first: a short, low serve gives them nothing to open on.', 'hodges-stop-3rd'),
     ],
     root: me('s1', 'serve', '$spin', 'slow', 'opp.S.MID',
       'Serve short {spin} to {to}. Keep it low: the 2nd bounce should stay on the table.',

@@ -11,8 +11,14 @@ import './styles.css';
 import { App } from './app.tsx';
 import { requestPersistence } from '../store/storage.ts';
 import { getDb } from './store.ts';
+import { DEFAULT_LANG } from './i18n.ts';
 
-document.documentElement.dataset.theme = getDb().settings.theme;
+// look and direction before the first paint (no left-to-right flash for Hebrew)
+const root = document.documentElement;
+const lang = getDb().settings.lang ?? DEFAULT_LANG;
+root.dataset.theme = getDb().settings.theme;
+root.lang = lang;
+root.dir = lang === 'he' ? 'rtl' : 'ltr';
 render(<App />, document.getElementById('app')!);
 registerSW({ immediate: true });
 // once there is something worth keeping, ask the browser not to evict it

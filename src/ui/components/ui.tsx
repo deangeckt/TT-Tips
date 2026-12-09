@@ -1,4 +1,4 @@
-import type { ComponentChildren } from 'preact';
+import type { ComponentChildren, JSX } from 'preact';
 
 export const stripNumbers = (s: string, show: boolean): string => (show ? s : s.replace(/ \(\d\)/g, ''));
 
@@ -29,3 +29,17 @@ export function Chev({ dir }: { dir: 'prev' | 'next' }) {
 }
 
 export const pct = (x: number): string => `${Math.round(100 * x)}%`;
+
+/** Text where tile references like "(7)" are drawn as little table tiles, matching the numbers on the court. */
+export function TileText({ text }: { text: string }) {
+  const parts = text.split(/\((\d)\)/);
+  const out: (string | JSX.Element)[] = [];
+  for (let i = 0; i < parts.length; i++) {
+    if (i % 2 === 0) { out.push(parts[i]); continue; }
+    // keep "(7)." together, so the full stop never wraps onto a line of its own
+    const punct = /^[.,:;!?)]+/.exec(parts[i + 1] ?? '')?.[0] ?? '';
+    if (punct) parts[i + 1] = parts[i + 1].slice(punct.length);
+    out.push(<span key={i} class="nowrap"><span class="tile-ref">{parts[i]}</span>{punct}</span>);
+  }
+  return <>{out}</>;
+}

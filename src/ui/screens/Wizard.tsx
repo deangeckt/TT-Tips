@@ -2,6 +2,7 @@ import { useState } from 'preact/hooks';
 import { optionsFor, profileSummary, visibleQuestions, type Question } from '../../engine/questions.ts';
 import type { Answers, Depth, Lane, Profile, Side, ZoneKey } from '../../engine/types.ts';
 import { deleteProfile, upsertProfile } from '../../store/storage.ts';
+import { ThemePicker } from '../components/ThemePicker.tsx';
 import { TilePicker } from '../components/TilePicker.tsx';
 import { OPP_COLORS } from '../colors.ts';
 import { t, tr, type Key } from '../i18n.ts';
@@ -32,12 +33,17 @@ export function Wizard({ id, kind }: { id: string; kind: Side }) {
   const [name, setName] = useState(existing?.name ?? '');
   const [answers, setAnswers] = useState<Answers>(existing?.answers ?? {});
   const [quick, setQuick] = useState(existing ? false : db.settings.quickWizard);
-  const [step, setStep] = useState(existing ? -2 : -1); // -1 = name, -2 = review, 0.. = question index
+  // -3 = pick a look (first visit only), -1 = name, -2 = review, 0.. = question index
+  const [step, setStep] = useState(existing ? -2 : firstRun ? -3 : -1);
   const [confirmDelete, setConfirmDelete] = useState(false);
   // editing one answer from the review screen returns there afterwards
   const [fromReview, setFromReview] = useState(false);
 
-  const qs = visibleQuestions(answers, kind, quick);
+  // "More details" walks only the optional questions still unanswered, never repeating the quick ones
+  const [extraIds, setExtraIds] = useState<string[]>();
+  const qs = extraIds
+    ? visibleQuestions(answers, kind, false).filter((qq) => extraIds.includes(qq.id))
+    : visibleQuestions(answers, kind, quick);
   const q = step >= 0 ? qs[step] : undefined;
 
   const setAnswer = (k: keyof Answers, v: Val) => {
@@ -64,15 +70,18 @@ export function Wizard({ id, kind }: { id: string; kind: Side }) {
   };
   const editOne = (qq: Question) => {
     setQuick(false);
+    setExtraIds(undefined);
     setFromReview(true);
     setStep(visibleQuestions(answers, kind, false).indexOf(qq));
   };
   // the optional questions that quick mode skipped
   const all = visibleQuestions(answers, kind, false);
   const extra = all.filter((qq) => !qq.quick && answers[qq.id] === undefined);
+  const [didExtra, setDidExtra] = useState(false);
   const moreDetails = () => {
-    setQuick(false);
-    setStep(all.indexOf(extra[0]));
+    setExtraIds(extra.map((qq) => qq.id));
+    setDidExtra(true);
+    setStep(0);
   };
 
   const save = () => {
@@ -88,17 +97,28 @@ export function Wizard({ id, kind }: { id: string; kind: Side }) {
     go(kind === 'opp' && !existing ? `vs/${pid}` : '');
   };
 
-  const progress = step === -1 ? 0 : step === -2 ? 1 : (step + 1) / (qs.length + 1);
+  const progress = step < 0 ? (step === -2 ? 1 : 0) : (step + 1) / (qs.length + 1);
   const title = existing ? t('editName', { name: existing.name }) : kind === 'me' ? t('yourProfile') : t('newOpp');
 
   return (
     <div class="screen wizard narrow">
-      {firstRun && step === -1
+      {firstRun && step === -3
         ? <header class="welcome"><h1>{t('heroTitle')}</h1><p>{t('welcomeText')}</p></header>
         : <h1 class="wizard-title">{title}</h1>}
       <div class="progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
         <i style={{ width: `${progress * 100}%` }} />
       </div>
+
+      {step === -3 && (
+        <div class="question">
+          <h2>{t('pickLook')}</h2>
+          <ThemePicker value={db.settings.theme} onPick={(theme) => update((d) => ({ ...d, settings: { ...d.settings, theme } }))} />
+          <p class="hint">{t('pickLookHint')}</p>
+          <div class="question-nav">
+            <button type="button" class="btn" onClick={() => setStep(-1)}>{t('next')}</button>
+          </div>
+        </div>
+      )}
 
       {step === -1 && (
         <div class="question">
@@ -108,7 +128,9 @@ export function Wizard({ id, kind }: { id: string; kind: Side }) {
             onKeyDown={(e) => { if (e.key === 'Enter') (fromReview ? next() : setStep(0)); }} />
           {kind === 'opp' && <p class="hint">{t('nameHint')}</p>}
           <div class="question-nav">
-            {!firstRun && <a class="btn btn--ghost" href={href('')}>{t('cancel')}</a>}
+            {firstRun
+              ? <button type="button" class="btn btn--ghost" onClick={() => setStep(-3)}>{t('back')}</button>
+              : <a class="btn btn--ghost" href={href('')}>{t('cancel')}</a>}
             <button type="button" class="btn" onClick={() => (fromReview ? next() : setStep(0))}>{t('next')}</button>
           </div>
         </div>
@@ -116,7 +138,7 @@ export function Wizard({ id, kind }: { id: string; kind: Side }) {
 
       {q && (
         <div class="question" key={q.id}>
-          <p class="question-count">{step + 1} / {qs.length}</p>
+          <p class="question-count"><span dir="ltr">{step + 1} / {qs.length}</span></p>
           <h2>{tr(q.label[kind])}</h2>
           {q.help && <p class="hint">{tr(q.help)}</p>}
           {q.type === 'single' && (
@@ -160,7 +182,7 @@ export function Wizard({ id, kind }: { id: string; kind: Side }) {
           <h2>{name || t('defaultOpp', { n: '' })}</h2>
           <p class="review-sum">{profileSummary(answers).join(' · ') || t('nothingYet')}</p>
           <button type="button" class="btn btn--big" onClick={save}>{kind === 'opp' && !existing ? t('saveAndPlan') : t('save')}</button>
-          {extra.length > 0 && <button type="button" class="btn btn--ghost" onClick={moreDetails}>{t('moreDetails')}</button>}
+          {extra.length > 0 && !didExtra && <button type="button" class="btn btn--ghost" onClick={moreDetails}>{t('moreDetails')}</button>}
           <details class="review-edit">
             <summary>{t('changeAnswer')}</summary>
             <dl class="review-list">

@@ -1,12 +1,12 @@
-# TTtips
+# TT-Tips
 
-A table tennis tactics coach that runs in the browser, on phone or PC, in English or Hebrew.
+A table tennis tactics coach that runs in the browser, on phone or PC, in Hebrew (the default) or English.
 
-You answer a few questions about yourself and about an opponent. TTtips then draws a short game plan on the table, step by step, with the opponent's likely replies. It also gives a handful of tips, one per card.
+You answer a few questions about yourself and about an opponent. TT-Tips then draws a short game plan on the table, step by step, with the opponent's likely replies. It also gives a handful of tips, one per card.
 
 - **Plan:** a "best bet" plus two more ideas to try. Each step shows who hits, where to and with what spin. The opponent's other likely replies sit one tap away, and a collapsed "Why?" explains each choice and cites its sources.
 - **Timeout:** tap what's going wrong to get two or three quick fixes. Back on the plan screen, the plans are adjusted to match.
-- **Match over:** rate each plan with one tap. TTtips learns what works for you against this opponent and suggests what to start with next time, plus drills for the shots that let you down.
+- **Match over:** rate each plan with one tap. TT-Tips learns what works for you against this opponent and suggests what to start with next time, plus drills for the shots that let you down.
 
 All data stays on the device (localStorage), and the app works offline as a PWA. Back it up from Settings → More settings.
 
@@ -23,7 +23,7 @@ npm run build      # static site in dist/ (never includes the mock data)
 
 `new` and `mock` are test sandboxes. Each keeps its own storage, apart from your `dev` data, and starts over every time the server starts; reloading the page keeps your progress. A dashed **NEW** or **MOCK** tag in the top bar shows which one you are in. To run the new-user flow again, stop the server (Ctrl+C) and start it again.
 
-A new user answers the questions about themselves first, then lands on the home page to add opponents.
+A new user picks a look first, then answers the questions about themselves, then lands on the home page to add opponents.
 
 ## Try the engine from the command line
 

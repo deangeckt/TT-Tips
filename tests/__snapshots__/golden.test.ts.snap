@@ -131,7 +131,7 @@ exports[`golden plans > chopper 1`] = `
    + Your serve is a strength.
    · Serve no-spin: long pips/anti return your spin reversed, so give them none.
    · Target: switch to the wide backhand they left open.
-   ? Unknown: How do they usually return short serves?; Where on THEIR side do they struggle?
+   ? Unknown: How do they usually return short serves?; Where on THEIR side do they struggle?; How do they tend to play?
             OPPONENT (R)
          FH     MID      BH   
       +-------+-------+-------+
@@ -890,7 +890,7 @@ exports[`golden plans > tall-blocker 1`] = `
    + Your serve is a strength.
    · Target: elbow then wide backhand was the best 3-ball sequence in elite data.
    · Target: you marked their elbow as a weak zone.
-   ? Unknown: How do they usually return short serves?; Their weakest shots (up to 3)?
+   ? Unknown: How do they usually return short serves?; Their weakest shots (up to 3)?; How do they tend to play?
             OPPONENT (R)
          FH     MID      BH   
       +-------+-------+-------+
@@ -1004,7 +1004,7 @@ exports[`golden plans > trad-penholder 1`] = `
    + Your serve is a strength.
    · Target: switch to the wide forehand they left open.
    · Target: their backhand is the weaker wing.
-   ? Unknown: How do they usually return short serves?; Where on THEIR side do they struggle?
+   ? Unknown: How do they usually return short serves?; Where on THEIR side do they struggle?; How do they tend to play?
             OPPONENT (R)
          FH     MID      BH   
       +-------+-------+-------+

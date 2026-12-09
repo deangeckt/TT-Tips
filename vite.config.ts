@@ -13,8 +13,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'icons/apple-touch-icon.png'],
       manifest: {
-        name: 'TTtips: table tennis tactics',
-        short_name: 'TTtips',
+        name: 'TT-Tips: table tennis tactics',
+        short_name: 'TT-Tips',
         description: 'Step-by-step table tennis match plans that learn from your feedback.',
         theme_color: '#0f380f',
         background_color: '#9bbc0f',

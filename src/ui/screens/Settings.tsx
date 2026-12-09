@@ -4,9 +4,9 @@ import {
   emptyDb, exportJson, importJson, ImportError, requestPersistence, type Db, type Settings as S,
 } from '../../store/storage.ts';
 import { Chip, Section } from '../components/ui.tsx';
-import { detectLang, sourceKindTitle, t, themeText } from '../i18n.ts';
+import { ThemePicker } from '../components/ThemePicker.tsx';
+import { DEFAULT_LANG, sourceKindTitle, t } from '../i18n.ts';
 import { update, useDb } from '../store.ts';
-import { THEME_META } from '../themes/types.ts';
 
 function download(db: Db) {
   const blob = new Blob([exportJson(db)], { type: 'application/json' });
@@ -42,7 +42,7 @@ export function SettingsScreen() {
     }
   };
   const s = db.settings;
-  const lang = s.lang ?? detectLang();
+  const lang = s.lang ?? DEFAULT_LANG;
 
   return (
     <div class="screen settings narrow">
@@ -55,18 +55,7 @@ export function SettingsScreen() {
       </Section>
 
       <Section title={t('look')}>
-        <div class="theme-picks">
-          {THEME_META.map((m) => {
-            const tt = themeText(m.id, m.name, m.blurb);
-            return (
-              <button type="button" key={m.id} class={`theme-pick theme-pick--${m.id}${s.theme === m.id ? ' theme-pick--on' : ''}`} aria-pressed={s.theme === m.id} onClick={() => set({ theme: m.id })}>
-                <span class="theme-swatch" aria-hidden="true"><i /><i /><i /><i /></span>
-                <b>{tt.name}</b>
-                <small>{tt.blurb}</small>
-              </button>
-            );
-          })}
-        </div>
+        <ThemePicker value={s.theme} onPick={(theme) => set({ theme })} />
       </Section>
 
       <details class="more">

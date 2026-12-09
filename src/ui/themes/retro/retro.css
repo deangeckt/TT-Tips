@@ -1,4 +1,5 @@
 [data-theme='retro'] {
+  --ref-bg: var(--g1); --ref-fg: var(--g3); --ref-line: var(--g0); --target-line: var(--g0); --tile-num-halo: rgb(15 56 15 / 0.55);
   --g0: #0f380f; --g1: #306230; --g2: #8bac0f; --g3: #9bbc0f;
   --bg: var(--g3);
   --fg: var(--g0);
@@ -18,7 +19,7 @@
   --font: 'Press Start 2P', 'Rubik', ui-monospace, monospace;
   --font-head: var(--font);
   --font-dialog: var(--font);
-  --fs: 12px;
+  --fs: 0.75rem;
   --dialog-bg: #e3edc0;
   --dialog-fg: var(--g0);
   --dialog-border: 4px double var(--g0);
@@ -82,3 +83,7 @@
 [data-theme='retro'] .tilepicker-grid { background: var(--g1); border-radius: 0; }
 @keyframes retro-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { [data-theme='retro'] .step-text::after { animation: none; } }
+/* Hebrew falls back to Rubik, which needs normal sizes */
+[data-theme='retro'][lang='he'] { --fs: 0.95rem; --font: 'Rubik', system-ui, sans-serif; }
+/* the pixel font has very wide spaces, so in Hebrew it is kept for the logo and the tile numbers only */
+[data-theme='retro'][lang='he'] :is(.brand span, .tile-num, .tile-ref, .tile-step text) { font-family: 'Press Start 2P', monospace; }

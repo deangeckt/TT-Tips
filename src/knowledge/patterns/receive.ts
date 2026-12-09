@@ -11,6 +11,7 @@ export const RECEIVE_PATTERNS: Pattern[] = [
     terms: [
       t('opp.style.looper', 1, '{opp} wants a long ball to loop; a short drop takes away the 3rd-ball attack.', 'hodges-receive-mistakes'),
       t('opp.style.fhAttacker', 1, '{opp} is a forehand attacker waiting for your long push.'),
+      t('opp.temper.attacksFirst', 0.8, '{opp} wants to attack first: a short drop takes away their opener.', 'hodges-receive-mistakes'),
       t('opp.dist.mid', 0.6, '{opp} hangs back from the table, so short balls pull them in.'),
       t('opp.dist.far', 0.6, '{opp} plays far back, so short balls pull them in.'),
       t('opp.weak.shortPush', 0.8, '{opp}\'s short game is weak.'),

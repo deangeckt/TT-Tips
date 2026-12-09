@@ -20,6 +20,8 @@ const EN = {
 
   heroTitle: 'Your table tennis tactics coach',
   welcomeText: 'First, a few quick questions about you. Then add the players you face.',
+  pickLook: 'Pick a look',
+  pickLookHint: 'You can change it any time in Settings.',
   opponents: 'Opponents',
   addOpp: '+ Opponent',
   emptyOpps: 'Who do you play next? Add them, answer what you know, and get a plan.',
@@ -48,7 +50,7 @@ const EN = {
   why: 'Why?',
   chance: 'Chance it works ≈ {p}',
   sources: 'Sources',
-  legend: 'Lines: solid = topspin · dashed = backspin · dotted = no-spin. Dashed circle = 2nd bounce.',
+  legend: 'Boxed numbers = table tiles. Lines: solid = topspin · dashed = backspin · dotted = no-spin. Dashed circle = 2nd bounce.',
   tipOf: 'Tip {n}/{m}',
   prevTip: 'Previous tip',
   nextTip: 'Next tip',
@@ -142,7 +144,7 @@ const EN = {
 
   playsTitle: 'All plays',
   all: 'All',
-  playsHint: 'Tap a play to see it on the table.',
+  playsHint: 'Press a play to see it on the table.',
 
   missingMe: 'First, a few questions about you.',
   createProfile: 'Create my profile',
@@ -168,6 +170,8 @@ const HE: Record<Key, string> = {
 
   heroTitle: 'מאמן הטקטיקה שלך לטניס שולחן',
   welcomeText: 'קודם כמה שאלות קצרות עליך, ואז מוסיפים את היריבים.',
+  pickLook: 'איזה סגנון מתאים לך?',
+  pickLookHint: 'אפשר לשנות בכל רגע בהגדרות.',
   opponents: 'יריבים',
   addOpp: '+ יריב',
   emptyOpps: 'מול מי המשחק הבא? מוסיפים יריב, עונים על מה שידוע ומקבלים תוכנית.',
@@ -196,7 +200,7 @@ const HE: Record<Key, string> = {
   why: 'למה?',
   chance: 'סיכוי הצלחה ≈ {p}',
   sources: 'מקורות',
-  legend: 'קווים: רציף = טופספין · מקווקו = בקספין · נקודות = בלי ספין. עיגול מקווקו = קפיצה שנייה.',
+  legend: 'מספר במסגרת = משבצת בשולחן. קווים: רציף = טופספין · מקווקו = בקספין · נקודות = בלי ספין. עיגול מקווקו = קפיצה שנייה.',
   tipOf: 'טיפ {n}/{m}',
   prevTip: 'טיפ קודם',
   nextTip: 'טיפ הבא',
@@ -290,7 +294,7 @@ const HE: Record<Key, string> = {
 
   playsTitle: 'כל המהלכים',
   all: 'הכול',
-  playsHint: 'לגעת במהלך כדי לראות אותו על השולחן.',
+  playsHint: 'ללחוץ על מהלך כדי לראות אותו על השולחן.',
 
   missingMe: 'קודם, כמה שאלות עליך.',
   createProfile: 'יצירת פרופיל',
@@ -304,8 +308,8 @@ export function t(k: Key, vars?: Record<string, string | number>): string {
   return s;
 }
 
-export const detectLang = (): Lang =>
-  typeof navigator !== 'undefined' && /^(he|iw)\b/i.test(navigator.language ?? '') ? 'he' : 'en';
+/** Hebrew unless the user picks English (top bar or Settings). */
+export const DEFAULT_LANG: Lang = 'he';
 
 /** Make `lang` current for the engine and the UI (call during render, before any text is built). */
 export function applyLang(lang: Lang): void {
@@ -334,7 +338,7 @@ const PROBLEM_HE: Record<string, string> = {
   thirdBallMiss: 'הכדור השלישי שלי לא נכנס',
   attacksBlocked: 'ההתקפות שלי חוזרות בבלוק',
   outRallied: 'הם מנצחים בראלי טופספין',
-  pipsConfuse: 'הפיפסים/אנטי מבלבלים אותי',
+  pipsConfuse: 'הקוצים/אנטי מבלבלים אותי',
   theyAttackFirst: 'הם תמיד תוקפים ראשונים',
   jammedElbow: 'קשה לי עם כדורים למרפק',
   nerves: 'לחץ',
