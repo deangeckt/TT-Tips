@@ -74,6 +74,7 @@ details > summary { cursor: pointer; }
 .logo-blade { fill: var(--accent); }
 .logo-handle { fill: var(--muted); }
 .logo-ball { fill: var(--warn); }
+.sandbox-tag { margin-inline-end: auto; padding: 0.05rem 0.5rem; border-radius: 999px; border: 2px dashed var(--warn); color: var(--warn); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
 .topnav { display: flex; align-items: center; gap: 0.25rem; }
 .topnav-btn {
   display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 0.6rem;
@@ -127,9 +128,9 @@ details > summary { cursor: pointer; }
 .toggle input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
 
 /* home */
-.hero { text-align: center; padding: 2.5rem 0.5rem; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; max-width: 520px; margin: 0 auto; }
-.hero h1 { font-size: 1.7rem; }
-.hero p { color: var(--muted); font-size: 1.05rem; }
+.welcome { padding: 1.25rem 0 0.25rem; }
+.welcome h1 { font-size: 1.5rem; }
+.welcome p { color: var(--muted); margin: 0; }
 .opp-list { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 .opp-card {
   display: flex; align-items: stretch; background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius);

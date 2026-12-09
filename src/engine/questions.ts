@@ -198,10 +198,11 @@ export function profileSummary(a: Answers): string[] {
   if (a.grip && a.grip !== 'shake') out.push(L({ shake: 'Shakehand', pen: 'Penhold', penRPB: 'Penhold RPB' }, { shake: 'אחיזה רגילה', pen: 'אחיזת עט', penRPB: 'עט + בקהנד הפוך' })[a.grip]);
   const rub = (r?: string) =>
     L<Record<string, string>>(
-      { inv: 'inverted', sp: 'short pips', lpSponge: 'long pips', lpOX: 'long pips OX', anti: 'anti', none: 'no BH rubber' },
-      { inv: 'גומי רגיל', sp: 'פיפסים קצרים', lpSponge: 'פיפסים ארוכים', lpOX: 'פיפסים ארוכים OX', anti: 'אנטי', none: 'בלי גומי' },
+      { inv: 'inverted', sp: 'short pips', lpSponge: 'long pips', lpOX: 'long pips OX', anti: 'anti' },
+      { inv: 'גומי רגיל', sp: 'פיפסים קצרים', lpSponge: 'פיפסים ארוכים', lpOX: 'פיפסים ארוכים OX', anti: 'אנטי' },
     )[r ?? ''];
-  if (a.bhRubber && a.bhRubber !== 'inv') out.push(`${L('BH', 'בקהנד')} ${rub(a.bhRubber)}`);
+  // one-sided penhold has no BH rubber: "Penhold" already says so
+  if (a.bhRubber && a.bhRubber !== 'inv' && a.bhRubber !== 'none') out.push(`${L('BH', 'בקהנד')} ${rub(a.bhRubber)}`);
   if (a.fhRubber && a.fhRubber !== 'inv') out.push(`${L('FH', 'פורהנד')} ${rub(a.fhRubber)}`);
   if (a.style) {
     const s = QUESTIONS.find((q) => q.id === 'style')!;

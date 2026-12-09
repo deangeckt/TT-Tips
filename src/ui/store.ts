@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import { buildLearning } from '../engine/learning.ts';
 import type { LearningState, Profile } from '../engine/types.ts';
 import { KNOWLEDGE } from '../knowledge/index.ts';
-import { load, nextId, save, type Db, type KV } from '../store/storage.ts';
+import { mockDb } from '../mock/mock.ts';
+import { emptyDb, load, nextId, save, STORAGE_KEY, type Db, type KV } from '../store/storage.ts';
 
 /** Tiny global store: one Db value, saved to localStorage on every change. */
 
@@ -19,14 +20,32 @@ const kv: KV = (() => {
   }
 })();
 
-let db: Db = load(kv);
+/**
+ * `npm run new` and `npm run mock` are test sandboxes: each keeps its own storage, apart from your real data,
+ * and starts over every time the server starts (reloading the page keeps your progress).
+ */
+export const SANDBOX: 'new' | 'mock' | undefined =
+  import.meta.env.MODE === 'new' || import.meta.env.MODE === 'mock' ? import.meta.env.MODE : undefined;
+const KEY = SANDBOX ? `${STORAGE_KEY}:${SANDBOX}` : STORAGE_KEY;
+
+function start(): Db {
+  if (!SANDBOX) return load(kv);
+  const session = typeof __TT_SESSION__ === 'string' ? __TT_SESSION__ : '';
+  if (kv.getItem(`${KEY}:session`) === session) return load(kv, KEY);
+  const fresh = SANDBOX === 'mock' ? mockDb(Date.now()) : emptyDb();
+  kv.setItem(`${KEY}:session`, session);
+  save(kv, fresh, KEY);
+  return fresh;
+}
+
+let db: Db = start();
 const listeners = new Set<() => void>();
 
 export const getDb = (): Db => db;
 
 export function update(f: (d: Db) => Db): void {
   db = f(db);
-  save(kv, db);
+  save(kv, db, KEY);
   for (const l of listeners) l();
 }
 

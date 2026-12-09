@@ -1,15 +1,14 @@
 import { profileSummary } from '../../engine/questions.ts';
 import type { Profile } from '../../engine/types.ts';
 import { headToHead, needsBackup } from '../../store/storage.ts';
-import { loadDemo } from '../demo.ts';
 import { t } from '../i18n.ts';
 import { href } from '../router.ts';
 import { myProfile, useDb } from '../store.ts';
+import { Wizard } from './Wizard.tsx';
 
 function OppCard({ p }: { p: Profile }) {
   const db = useDb();
   const h2h = headToHead(db, p.id);
-  // keep cards short: hand, the unusual rubber, the style
   const summary = profileSummary(p.answers);
   return (
     <article class="opp-card" style={p.color ? { '--card-accent': p.color } : undefined}>
@@ -28,18 +27,8 @@ export function Home() {
   const me = myProfile(db);
   const opps = db.profiles.filter((p) => p.kind === 'opp').sort((a, b) => b.updatedAt - a.updatedAt || a.name.localeCompare(b.name));
 
-  if (!me) {
-    return (
-      <div class="screen home">
-        <section class="hero">
-          <h1>{t('heroTitle')}</h1>
-          <p>{t('heroText')}</p>
-          <a class="btn btn--big" href={href('me')}>{t('start')}</a>
-          <button type="button" class="linkish" onClick={loadDemo}>{t('tryDemo')}</button>
-        </section>
-      </div>
-    );
-  }
+  // first visit: the questions about you come first; saving them lands back here
+  if (!me) return <Wizard id="new" kind="me" />;
 
   return (
     <div class="screen home">
@@ -48,12 +37,12 @@ export function Home() {
       )}
       <header class="section-head">
         <h1>{t('opponents')}</h1>
-        <a class="btn btn--small" href={href('opp/new')}>{t('addOpp')}</a>
+        {opps.length > 0 && <a class="btn btn--small" href={href('opp/new')}>{t('addOpp')}</a>}
       </header>
       {opps.length === 0 ? (
         <div class="empty">
           <p>{t('emptyOpps')}</p>
-          <button type="button" class="linkish" onClick={loadDemo}>{t('loadDemo')}</button>
+          <a class="btn btn--big" href={href('opp/new')}>{t('addOpp')}</a>
         </div>
       ) : (
         <div class="opp-list">{opps.map((p) => <OppCard key={p.id} p={p} />)}</div>

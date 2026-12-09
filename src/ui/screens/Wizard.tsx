@@ -3,7 +3,7 @@ import { optionsFor, profileSummary, visibleQuestions, type Question } from '../
 import type { Answers, Depth, Lane, Profile, Side, ZoneKey } from '../../engine/types.ts';
 import { deleteProfile, upsertProfile } from '../../store/storage.ts';
 import { TilePicker } from '../components/TilePicker.tsx';
-import { OPP_COLORS } from '../demo.ts';
+import { OPP_COLORS } from '../colors.ts';
 import { t, tr, type Key } from '../i18n.ts';
 import { go, href } from '../router.ts';
 import { getDb, myProfile, newId, profileById, update, useDb } from '../store.ts';
@@ -27,7 +27,9 @@ function answerText(q: Question, kind: Side, v: Val): string {
 export function Wizard({ id, kind }: { id: string; kind: Side }) {
   const db = useDb();
   const existing = id === 'new' ? (kind === 'me' ? myProfile(db) : undefined) : profileById(db, id);
-  const [name, setName] = useState(existing?.name ?? (kind === 'me' ? t('defaultMe') : ''));
+  // a brand-new user starts here, before anything else exists
+  const firstRun = kind === 'me' && !myProfile(db);
+  const [name, setName] = useState(existing?.name ?? '');
   const [answers, setAnswers] = useState<Answers>(existing?.answers ?? {});
   const [quick, setQuick] = useState(existing ? false : db.settings.quickWizard);
   const [step, setStep] = useState(existing ? -2 : -1); // -1 = name, -2 = review, 0.. = question index
@@ -91,7 +93,9 @@ export function Wizard({ id, kind }: { id: string; kind: Side }) {
 
   return (
     <div class="screen wizard narrow">
-      <h1 class="wizard-title">{title}</h1>
+      {firstRun && step === -1
+        ? <header class="welcome"><h1>{t('heroTitle')}</h1><p>{t('welcomeText')}</p></header>
+        : <h1 class="wizard-title">{title}</h1>}
       <div class="progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
         <i style={{ width: `${progress * 100}%` }} />
       </div>
@@ -104,7 +108,7 @@ export function Wizard({ id, kind }: { id: string; kind: Side }) {
             onKeyDown={(e) => { if (e.key === 'Enter') (fromReview ? next() : setStep(0)); }} />
           {kind === 'opp' && <p class="hint">{t('nameHint')}</p>}
           <div class="question-nav">
-            <a class="btn btn--ghost" href={href('')}>{t('cancel')}</a>
+            {!firstRun && <a class="btn btn--ghost" href={href('')}>{t('cancel')}</a>}
             <button type="button" class="btn" onClick={() => (fromReview ? next() : setStep(0))}>{t('next')}</button>
           </div>
         </div>
@@ -175,7 +179,7 @@ export function Wizard({ id, kind }: { id: string; kind: Side }) {
                 ? <button type="button" class="btn btn--danger" onClick={() => { update((d) => deleteProfile(d, existing.id)); go(''); }}>{t('reallyDelete', { name: existing.name })}</button>
                 : <button type="button" class="btn btn--ghost" onClick={() => setConfirmDelete(true)}>{t('delete')}</button>
             )}
-            <a class="btn btn--ghost" href={href('')}>{t('cancel')}</a>
+            {!firstRun && <a class="btn btn--ghost" href={href('')}>{t('cancel')}</a>}
           </div>
         </div>
       )}

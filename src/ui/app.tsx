@@ -1,6 +1,6 @@
 import { useEffect } from 'preact/hooks';
 import { href, useRoute } from './router.ts';
-import { update, useDb } from './store.ts';
+import { SANDBOX, update, useDb } from './store.ts';
 import { useTheme } from './themes/index.ts';
 import { applyLang, detectLang, t } from './i18n.ts';
 import { DebriefScreen } from './screens/Debrief.tsx';
@@ -49,6 +49,7 @@ export function App() {
           </svg>
           <span>TTtips</span>
         </a>
+        {SANDBOX && <span class="sandbox-tag" title="npm run new / npm run mock: test data, reset on every server start">{SANDBOX}</span>}
         <nav class="topnav">
           <button type="button" class="topnav-btn" onClick={toggleLang} aria-label={t('switchLangLabel')} lang={lang === 'he' ? 'en' : 'he'}>{t('switchLang')}</button>
           <a class="topnav-btn topnav-icon" href={href('settings')} aria-label={t('settings')} title={t('settings')} aria-current={route.name === 'settings' ? 'page' : undefined}>

@@ -14,10 +14,16 @@ All data stays on the device (localStorage), and the app works offline as a PWA.
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
+npm run new        # http://localhost:5180: an empty app, exactly what a new user sees
+npm run mock       # http://localhost:5181: you plus 11 example opponents (src/mock/mock.ts)
+npm run dev        # http://localhost:5173: your own data, kept between runs
 npm test
-npm run build      # static site in dist/
+npm run build      # static site in dist/ (never includes the mock data)
 ```
+
+`new` and `mock` are test sandboxes. Each keeps its own storage, apart from your `dev` data, and starts over every time the server starts; reloading the page keeps your progress. A dashed **NEW** or **MOCK** tag in the top bar shows which one you are in. To run the new-user flow again, stop the server (Ctrl+C) and start it again.
+
+A new user answers the questions about themselves first, then lands on the home page to add opponents.
 
 ## Try the engine from the command line
 

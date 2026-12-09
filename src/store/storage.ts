@@ -88,20 +88,20 @@ export function memoryKV(): KV {
   return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) };
 }
 
-export function load(kv: KV): Db {
-  const s = kv.getItem(STORAGE_KEY);
+export function load(kv: KV, key = STORAGE_KEY): Db {
+  const s = kv.getItem(key);
   if (!s) return emptyDb();
   try {
     return migrate(JSON.parse(s));
   } catch {
     // keep the unreadable blob so nothing is lost, and start fresh
-    kv.setItem(`${STORAGE_KEY}:corrupt`, s);
+    kv.setItem(`${key}:corrupt`, s);
     return emptyDb();
   }
 }
 
-export function save(kv: KV, db: Db): void {
-  kv.setItem(STORAGE_KEY, JSON.stringify(db));
+export function save(kv: KV, db: Db, key = STORAGE_KEY): void {
+  kv.setItem(key, JSON.stringify(db));
 }
 
 export function exportJson(db: Db): string {

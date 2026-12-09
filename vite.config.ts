@@ -5,6 +5,8 @@ import { VitePWA } from 'vite-plugin-pwa';
 // base './' + hash routing = works from any GitHub Pages sub-path.
 export default defineConfig({
   base: './',
+  // `npm run new` / `npm run mock` start their sandbox over when this changes, i.e. on every server start
+  define: { __TT_SESSION__: JSON.stringify(String(Date.now())) },
   plugins: [
     preact(),
     VitePWA({
