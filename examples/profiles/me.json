@@ -1,0 +1,5 @@
+{ "id": "me", "kind": "me", "name": "Me",
+  "answers": { "hand": "R", "grip": "shake", "fhRubber": "inv", "bhRubber": "inv", "style": "looper",
+    "strengths": ["fhLoopBs", "serve", "fhRally"], "weaknesses": ["bhBlock", "shortPush"],
+    "serves": ["shortBack", "shortNo", "shortSide", "longFastBH"], "shortReceive": ["pushLong", "drop"],
+    "distance": "mid", "mobility": 2, "height": 2, "temperament": ["steady"], "level": 1 } }

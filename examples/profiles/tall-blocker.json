@@ -1,0 +1,3 @@
+{ "id": "tall-blocker", "kind": "opp", "name": "Tall Tim",
+  "answers": { "hand": "R", "grip": "shake", "fhRubber": "inv", "bhRubber": "inv", "style": "blocker",
+    "height": 3, "mobility": 1, "weakZones": ["L.MID", "HL.MID"], "level": 0 } }

@@ -1,0 +1,71 @@
+[data-theme='board'] {
+  --bg: #e9e4d8;
+  --fg: #23271f;
+  --muted: #5d6356;
+  --card: #f7f3ea;
+  --card-border: #cfc6b2;
+  --accent: #2e5d43;
+  --accent-fg: #fdfbf5;
+  --warn: #b8741a;
+  --good: #2e7d4a;
+  --bad: #b3362b;
+  --chip: #ece6d6;
+  --chip-on: #2e5d43;
+  --radius: 8px;
+  --shadow: 0 2px 0 #cfc6b2, 0 6px 18px rgb(60 50 30 / 0.12);
+  --font-head: 'Caveat', 'Amatic SC', 'Segoe Print', cursive;
+  --font-dialog: 'Caveat', 'Amatic SC', 'Segoe Print', cursive;
+  --dialog-bg: #213a2c;
+  --dialog-fg: #f3f1e7;
+  --dialog-border: 6px solid #8a6a43;
+  --court-bg: #213a2c;
+  --table: #2e4a38;
+  --tile: transparent;
+  --tile-line: rgb(243 241 231 / 0.35);
+  --tile-num: rgb(243 241 231 / 0.55);
+  --target: rgb(242 193 78 / 0.35);
+  --landing: rgb(243 241 231 / 0.1);
+  --weak: rgb(232 120 110 / 0.22);
+  --avoid: #ff8a7a;
+  --step-bg: #f2c14e;
+  --step-fg: #213a2c;
+  --path-me: #f2c14e;
+  --path-opp: #f3f1e7;
+  --path-w: 5;
+  --move: #8fd3a8;
+  --floor-line: rgb(243 241 231 / 0.1);
+  --move-fill: rgb(143 211 168 / 0.18);
+  --legend-fg: #f3f1e7;
+}
+[data-theme='board'] h1 { font-size: 2.1rem; }
+[data-theme='board'] h2 { font-size: 1.6rem; }
+[data-theme='board'] .brand span { font-size: 1.6rem; }
+[data-theme='board'] .opp-name { font-size: 1.6rem; }
+[data-theme='board'] .dialog { border-radius: 4px; box-shadow: inset 0 0 40px rgb(0 0 0 / 0.35), 0 6px 18px rgb(0 0 0 / 0.25); }
+[data-theme='board'] .pager-title { font-family: var(--font-head); font-size: 1.6rem; color: #f2c14e; }
+[data-theme='board'] .step-text, [data-theme='board'] .tip-text { font-size: 1.6rem; line-height: 1.2; }
+[data-theme='board'] .step-who { font-family: var(--font-head); font-size: 1.3rem; letter-spacing: 0.02em; }
+[data-theme='board'] .step--me .step-who > span:first-child { color: #f2c14e; }
+[data-theme='board'] .step-meta, [data-theme='board'] .step-move, [data-theme='board'] .alt, [data-theme='board'] .why,
+[data-theme='board'] .alts-label, [data-theme='board'] .step-count, [data-theme='board'] .pager-n, [data-theme='board'] .why-btn { font-size: 1.15rem; }
+[data-theme='board'] .why-small { font-size: 1rem; }
+[data-theme='board'] .tip-tag { font-size: 1rem; }
+[data-theme='board'] .dialog .icon-btn { border-color: #f3f1e7; color: #f3f1e7; }
+[data-theme='board'] .dialog .icon-btn--main { background: #f3f1e7; color: #213a2c; }
+[data-theme='board'] .dialog .why summary { color: #f2c14e; }
+[data-theme='board'] .dialog a { color: #f2c14e; }
+[data-theme='board'] .court text { font-family: 'Caveat', 'Amatic SC', cursive; }
+[data-theme='board'] .stage-court { border: 8px solid #8a6a43; box-shadow: inset 0 0 60px rgb(0 0 0 / 0.45); }
+[data-theme='board'] .court .chalk, [data-theme='board'] .path-line, [data-theme='board'] .tile-face, [data-theme='board'] .tile-x line { filter: url(#chalk); }
+[data-theme='board'] .tile-x line { stroke-linecap: round; }
+[data-theme='board'] .tilepicker-grid { background: #213a2c; }
+/* Amatic SC (Hebrew) runs narrower than Caveat: a touch larger */
+[data-theme='board'][lang='he'] .step-text, [data-theme='board'][lang='he'] .tip-text { font-size: 1.75rem; font-weight: 700; }
+[data-theme='board'][lang='he'] .pager-title { font-size: 1.75rem; font-weight: 700; }
+@media (max-width: 899px) {
+  [data-theme='board'] .pager-title { font-size: 1.3rem; }
+  [data-theme='board'] .step-text, [data-theme='board'] .tip-text { font-size: 1.35rem; }
+  [data-theme='board'][lang='he'] .step-text, [data-theme='board'][lang='he'] .tip-text, [data-theme='board'][lang='he'] .pager-title { font-size: 1.5rem; }
+  [data-theme='board'] h1 { font-size: 1.7rem; }
+  [data-theme='board'] .stage-court { border-width: 5px; }
+}

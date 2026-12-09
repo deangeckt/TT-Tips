@@ -1,0 +1,4 @@
+{ "id": "lefty-attacker", "kind": "opp", "name": "Lefty Leo",
+  "answers": { "hand": "L", "grip": "shake", "fhRubber": "inv", "bhRubber": "inv", "style": "fhAttacker",
+    "strengths": ["fhLoopBs", "smash"], "weaknesses": ["bhRally", "longPush"], "shortReceive": ["pushLong"],
+    "mobility": 3, "level": 0 } }

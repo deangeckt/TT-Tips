@@ -1,0 +1,42 @@
+# TTtips
+
+A table tennis tactics coach that runs in the browser, on phone or PC, in English or Hebrew.
+
+You answer a few questions about yourself and about an opponent. TTtips then draws a short game plan on the table, step by step, with the opponent's likely replies. It also gives a handful of tips, one per card.
+
+- **Plan:** a "best bet" plus two more ideas to try. Each step shows who hits, where to and with what spin. The opponent's other likely replies sit one tap away, and a collapsed "Why?" explains each choice and cites its sources.
+- **Timeout:** tap what's going wrong to get two or three quick fixes. Back on the plan screen, the plans are adjusted to match.
+- **Match over:** rate each plan with one tap. TTtips learns what works for you against this opponent and suggests what to start with next time, plus drills for the shots that let you down.
+
+All data stays on the device (localStorage), and the app works offline as a PWA. Back it up from Settings → More settings.
+
+## Run it
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm test
+npm run build      # static site in dist/
+```
+
+## Try the engine from the command line
+
+```bash
+npm run tt -- plan --me examples/profiles/me.json --opp examples/profiles/lp-blocker.json
+npm run tt -- plan --me examples/profiles/me.json --opp examples/profiles/chopper.json --lang he
+npm run tt -- coverage --n 2000   # variety and contradiction checks over random matchups
+npm run tt -- sim                 # how the learning reacts to feedback
+```
+
+The CLI prints the same plans as the app, with an ASCII table using the same tile numbers (1–9 per side).
+
+## How it works
+
+- `src/engine`: a deterministic rule engine. Profiles become features. Plays, tips and fixes are scored with explainable weighted terms. The scores are then tuned by light Bayesian learning, replayed from your match feedback: "can I execute it" × "does it beat them".
+- `src/knowledge`: the tactics, all sourced from coaches, papers and forums (see [docs/SOURCES.md](docs/SOURCES.md)). [docs/KNOWLEDGE.md](docs/KNOWLEDGE.md) explains how to add a play or a tip.
+- `src/i18n/he.json` holds the Hebrew for all knowledge-base text, and `src/ui/i18n.ts` the app's labels.
+- `src/ui`: a Preact app with three looks: Retro handheld, Pro Arena and Coach's board.
+
+## Deploy
+
+`.github/workflows/deploy.yml` runs the tests and knowledge checks and builds the site. On a push to `main`, it then publishes to GitHub Pages; set the repository's Pages source to "GitHub Actions".

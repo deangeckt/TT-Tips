@@ -1,0 +1,3 @@
+{ "id": "chopper", "kind": "opp", "name": "Chopper Chen",
+  "answers": { "hand": "R", "grip": "shake", "fhRubber": "inv", "bhRubber": "lpSponge", "style": "chopper",
+    "strengths": ["chop", "longPush"], "weaknesses": ["fhRally"], "distance": "far", "mobility": 2, "level": 1 } }

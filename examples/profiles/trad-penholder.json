@@ -1,0 +1,3 @@
+{ "id": "trad-penholder", "kind": "opp", "name": "Pen Paulo",
+  "answers": { "hand": "R", "grip": "pen", "fhRubber": "inv", "bhRubber": "none", "style": "fhAttacker",
+    "strengths": ["fhRally", "shortPush", "serve"], "weaknesses": ["bhBlock", "bhRally"], "distance": "close", "level": 0 } }

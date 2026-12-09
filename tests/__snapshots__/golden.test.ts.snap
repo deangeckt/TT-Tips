@@ -1,0 +1,1205 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`golden plans > anti 1`] = `
+"PLAN 1 · Best bet · Short to the middle, attack the long push   [serve]
+  Short serve to the elbow takes away both angles; loop the long push to the elbow, then finish to a corner.
+  chance it pays off ≈ 59% (you execute 90% × works vs them 66%)
+  [s1] YOU: Serve short no-spin to their short middle (elbow) (2). Keep it low: the 2nd bounce should stay on the table.  (cue: Same motion for backspin and no-spin.)
+    ↳ IF 53%: They push long to your long backhand (7).
+      [m2] YOU: Step around and loop to their long middle (elbow) (8): a slow, spinny opener is fine.
+        ↳ IF 100%: They block or chop it back to your long backhand (7).
+          [m3] YOU: Finish to their long backhand (7). Elbow then corner won 68% of points at elite level.
+    ↳ IF 27%: They drop it short to your short middle (elbow) (2).
+      [m2b] YOU: Push long, fast and heavy to their long backhand (7), then get ready to loop.
+    ↳ IF 20%: They banana-flick to your long backhand (7).
+      [m2c] YOU: Stay close and counter firmly to their long middle (elbow) (8). Don't back off.
+  Why?
+   + Your FH loop vs backspin is a strength, so their long push is your ball.
+   + Your serve is a strength.
+   · Serve no-spin: long pips/anti return your spin reversed, so give them none.
+   · Target: elbow then wide backhand was the best 3-ball sequence in elite data.
+   ? Unknown: How do they usually return short serves?; Their weakest shots (up to 3)?; Where on THEIR side do they struggle?
+            OPPONENT (L)
+         BH     MID      FH   
+      +-------+-------+-------+
+  L   |   5   |   3   |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |   1   |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |  2,4  |       |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+PLAN 2 · Worth a try · Heavy deep push, then counter   [receive]
+  A quick, low, heavy push deep into the corner. If they loop it, counter-topspin rather than block passively.
+  chance it pays off ≈ 46% (you execute 85% × works vs them 54%)
+  ↳ IF: They serve short backspin to your short forehand (3).
+    [m1] YOU: Push quick, low, heavy and DEEP to their long middle (elbow) (8). Switch direction late if they lean.  (cue: Plan to counter-topspin the next ball, not to block it passively.)
+      ↳ IF 60%: They slow-loop to your long backhand (7).
+        [m2] YOU: Counter-topspin to their long middle (elbow) (8). A passive block here loses (33% at elite level).
+      ↳ IF 40%: They push it back to your long forehand (9).
+        [m2b] YOU: Open with a steady loop to their long middle (elbow) (8).
+  Why?
+   + Blockers rarely loop heavy backspin hard.
+   · Target: the elbow (crossover point) is the default weak spot for most players.
+   ? Unknown: Their weakest shots (up to 3)?; Their strongest shots (up to 3)?
+            OPPONENT (L)
+         BH     MID      FH   
+      +-------+-------+-------+
+  L   |       |  2,4  |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |       |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |   1   |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |   3   |       |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+PLAN 3 · Worth a try · Elbow first, then the corner   [rally]
+  Loop deep into the crossover point; the cramped block opens a corner. This was the best 3-ball sequence in elite data (68%).
+  chance it pays off ≈ 49% (you execute 85% × works vs them 57%)
+  [m1] YOU: Loop deep into the elbow: their long middle (elbow) (8).
+    ↳ IF 57%: They block, cramped, to your long backhand (7).
+      [m2] YOU: Finish to their long backhand (7): elbow then corner.
+    ↳ IF 43%: They counter to your long forehand (9).
+      [m2b] YOU: Back to the elbow, their long middle (elbow) (8): hit the same spot twice.
+  Why?
+   + Close blockers get jammed at the crossover.
+   · Target: elbow then wide backhand was the best 3-ball sequence in elite data.
+   ? Unknown: Where on THEIR side do they struggle?; Their footwork / mobility?; Their height?
+            OPPONENT (L)
+         BH     MID      FH   
+      +-------+-------+-------+
+  L   |   3   |   1   |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |       |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |   2   |       |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+GENERAL TIPS
+  ✓ DO: Opposite-handed: your usual crosscourt ball to their backhand now goes to their forehand. Their wide forehand is crosscourt from YOUR backhand.
+      why: You and Anti Anna play with different hands.
+  ✓ DO: Serve deep to the anti side, as close to the end line as you can. Anti can hardly attack it.
+      why: Anti Anna uses anti-spin.
+  ✓ DO: Keep everything deep against the blocker: serves, pushes and loops into the last few inches.
+      why: Anti Anna is a close-to-table blocker.
+  ✕ AVOID: Avoid short serves to the anti side. They give the anti player wide angles.
+      why: Short balls let anti players angle the ball away.
+  ✕ AVOID: Don't try to out-block a blocker. Use spin and move them in and out instead.
+      why: Blocking rallies are their home ground.
+
+? Answering “Their weakest shots (up to 3)?” would change this plan."
+`;
+
+exports[`golden plans > chopper 1`] = `
+"PLAN 1 · Best bet · Short to the middle, attack the long push   [serve]
+  Short serve to the elbow takes away both angles; loop the long push to the elbow, then finish to a corner.
+  chance it pays off ≈ 59% (you execute 90% × works vs them 66%)
+  [s1] YOU: Serve short no-spin to their short middle (elbow) (2). Keep it low: the 2nd bounce should stay on the table.  (cue: Same motion for backspin and no-spin.)
+    ↳ IF 53%: They push long to your long backhand (7).
+      [m2] YOU: Step around and loop to their long middle (elbow) (8): a slow, spinny opener is fine.
+        ↳ IF 100%: They block or chop it back to your long backhand (7).
+          [m3] YOU: Finish to their long backhand (9). Elbow then corner won 68% of points at elite level.
+    ↳ IF 27%: They drop it short to your short middle (elbow) (2).
+      [m2b] YOU: Push long, fast and heavy to their long backhand (9), then get ready to loop.
+    ↳ IF 20%: They banana-flick to your long backhand (7).
+      [m2c] YOU: Stay close and counter firmly to their long forehand (7). Don't back off.
+  Why?
+   + Your FH loop vs backspin is a strength, so their long push is your ball.
+   + Your serve is a strength.
+   · Serve no-spin: long pips/anti return your spin reversed, so give them none.
+   · Target: switch to the wide backhand they left open.
+   ? Unknown: How do they usually return short serves?; Where on THEIR side do they struggle?
+            OPPONENT (R)
+         FH     MID      BH   
+      +-------+-------+-------+
+  L   |       |   3   |   5   |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |   1   |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |  2,4  |       |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+PLAN 2 · Worth a try · Heavy deep push, then counter   [receive]
+  A quick, low, heavy push deep into the corner. If they loop it, counter-topspin rather than block passively.
+  chance it pays off ≈ 41% (you execute 85% × works vs them 49%)
+  ↳ IF: They serve short backspin to your short forehand (3).
+    [m1] YOU: Push quick, low, heavy and DEEP to their long forehand (7). Switch direction late if they lean.  (cue: Plan to counter-topspin the next ball, not to block it passively.)
+      ↳ IF 60%: They slow-loop to your long backhand (7).
+        [m2] YOU: Counter-topspin to their long middle (elbow) (8). A passive block here loses (33% at elite level).
+      ↳ IF 40%: They push it back to your long forehand (9).
+        [m2b] YOU: Open with a steady loop to their long middle (elbow) (8).
+  Why?
+   · Target: their forehand is the weaker wing.
+            OPPONENT (R)
+         FH     MID      BH   
+      +-------+-------+-------+
+  L   |   2   |   4   |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |       |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |   1   |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |   3   |       |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+PLAN 3 · Worth a try · Chopper: middle, wide, pick-hit   [rally]
+  Slow heavy loops into the middle, vary the spin, and pick-hit the higher chop.
+  chance it pays off ≈ 51% (you execute 85% × works vs them 60%)
+  [m1] YOU: Slow, heavy loop into the middle, their long middle (elbow) (8).
+    ↳ IF 100%: A heavy chop comes to your long backhand (7).
+      [m2] YOU: Loop again wide to their long forehand (7), lifting more.
+        ↳ IF 100%: A higher chop floats to your long middle (elbow) (8).
+          [m3] YOU: Pick-hit: attack hard into the middle, their long middle (elbow) (8).
+  Why?
+   + The middle is the weakest spot for nearly all choppers.
+            OPPONENT (R)
+         FH     MID      BH   
+      +-------+-------+-------+
+  L   |   3   |  1,5  |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |       |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |   2   |   4   |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+GENERAL TIPS
+  ✓ DO: Attack the middle first. It is the weakest spot for nearly all choppers.
+      why: Chopper Chen is a chopper.
+  ✓ DO: Expect your own spin back, reversed: topspin returns as backspin, and backspin returns as a float or light topspin.
+      why: Chopper Chen uses long pips, which mostly return your spin rather than making their own.
+  ✓ DO: Pull them in with short balls, then attack the first ball after they step in.
+      why: Choppers are weakest moving forward and then back.
+  ✓ DO: Attack their inverted side, which blocks and chops worse. If they shade over to cover it, go wide to the pips corner.
+      why: Chopper Chen uses a combination bat without twiddling.
+  ✕ AVOID: Don't feed steady medium-pace loops to the corners. Choppers move well from side to side.
+      why: Medium loops to the corners are the chopper's comfort zone.
+
+? Answering “How do they usually return short serves?” would change this plan."
+`;
+
+exports[`golden plans > fast-looper 1`] = `
+"PLAN 1 · Best bet · Disguised no-spin: kill the floater   [serve]
+  Serve no-spin with your backspin motion. Passive receivers push it up, and you kill the 3rd ball.
+  chance it pays off ≈ 59% (you execute 90% × works vs them 65%)
+  [s1] YOU: Serve short NO-spin to their short forehand (1) with your backspin motion: exaggerate the chop, then just brush the ball.  (cue: Keep it very low. A high no-spin serve gets punished.)
+    ↳ IF 60%: Their push floats up toward your long middle (elbow) (8).
+      [m2] YOU: Attack it hard: drive or kill-loop to their long backhand (9).
+    ↳ IF 40%: They read it and push long to your long backhand (7).
+      [m2b] YOU: Loop to their long middle (elbow) (8). Next point, serve real heavy backspin with the same motion.
+  Why?
+   + Short no-spin serves are in your repertoire.
+   + Flash Fiona's push control is weak.
+   + You have a backspin serve to disguise it with.
+   · Serve to their forehand, away from the banana flick.
+   · Target: elbow then wide backhand was the best 3-ball sequence in elite data.
+            OPPONENT (R)
+         FH     MID      BH   
+      +-------+-------+-------+
+  L   |       |       |   3   |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |   1   |       |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |       |   2   |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+PLAN 2 · Worth a try · Loop their long serve   [receive]
+  Don't be passive against deep serves: loop the receive to the elbow, then attack the open corner.
+  chance it pays off ≈ 49% (you execute 90% × works vs them 54%)
+  ↳ IF: They serve long and fast to your long backhand (7).
+    [m1] YOU: Loop it to their long middle (elbow) (8), with the BH or a step-around FH.
+      ↳ IF 50%: They block to your long backhand (7).
+        [m2] YOU: Loop to their long backhand (9).
+      ↳ IF 50%: They counter-loop to your long forehand (9).
+        [m2b] YOU: Counter to their long middle (elbow) (8), staying half a step back.
+  Why?
+   + Your FH topspin is a strength.
+   · Target: elbow then wide backhand was the best 3-ball sequence in elite data.
+   ? Unknown: Which serves do they use?
+            OPPONENT (R)
+         FH     MID      BH   
+      +-------+-------+-------+
+  L   |       |   2   |   4   |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |       |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |  1,3  |       |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+PLAN 3 · Worth a try · Elbow first, then the corner   [rally]
+  Loop deep into the crossover point; the cramped block opens a corner. This was the best 3-ball sequence in elite data (68%).
+  chance it pays off ≈ 48% (you execute 85% × works vs them 56%)
+  [m1] YOU: Loop deep into the elbow: their long middle (elbow) (8).
+    ↳ IF 57%: They block, cramped, to your long backhand (7).
+      [m2] YOU: Finish to their long backhand (9): elbow then corner.
+    ↳ IF 43%: They counter to your long forehand (9).
+      [m2b] YOU: Back to the elbow, their long middle (elbow) (8): hit the same spot twice.
+  Why?
+   + Fast blocks and loops to the elbow trouble two-wing loopers.
+   · Target: elbow then wide backhand was the best 3-ball sequence in elite data.
+   ? Unknown: Where on THEIR side do they struggle?; Their height?
+            OPPONENT (R)
+         FH     MID      BH   
+      +-------+-------+-------+
+  L   |       |   1   |   3   |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |       |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |   2   |       |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+GENERAL TIPS
+  ✓ DO: Impatient opponent: keep the ball deep and in play, change the pace, and give no easy balls.
+      why: Flash Fiona goes for winners early.
+  ✓ DO: They attack short serves, so serve short or half-long, LOW and varied. If they lean over the table, go long.
+      why: Flash Fiona flicks short serves.
+  ✓ DO: They banana-flick. Serve short to their forehand to take it away; short to the middle feeds the flick.
+      why: Serve to the middle → banana flick was the worst serve sequence in elite data.
+  ✕ AVOID: Don't serve long to a strong looper. Keep serves short or half-long, and low.
+      why: Flash Fiona loops long serves.
+  ✓ DO: Against a quick attacker: mostly deep balls, half a step back, aimed at the middle. An occasional short ball breaks their rhythm.
+      why: Flash Fiona is a quick attacker.
+
+? Answering “Where do they like to stand?” would change this plan."
+`;
+
+exports[`golden plans > lefty-attacker 1`] = `
+"PLAN 1 · Best bet · Disguised no-spin: kill the floater   [serve]
+  Serve no-spin with your backspin motion. Passive receivers push it up, and you kill the 3rd ball.
+  chance it pays off ≈ 60% (you execute 90% × works vs them 67%)
+  [s1] YOU: Serve short NO-spin to their short middle (elbow) (2) with your backspin motion: exaggerate the chop, then just brush the ball.  (cue: Keep it very low. A high no-spin serve gets punished.)
+    ↳ IF 60%: Their push floats up toward your long middle (elbow) (8).
+      [m2] YOU: Attack it hard: drive or kill-loop to their long forehand (9).
+    ↳ IF 40%: They read it and push long to your long backhand (7).
+      [m2b] YOU: Loop to their long middle (elbow) (8). Next point, serve real heavy backspin with the same motion.
+  Why?
+   + Short no-spin serves are in your repertoire.
+   + Lefty Leo receives short serves passively.
+   + You have a backspin serve to disguise it with.
+   · Target: switch to the wide forehand they left open.
+            OPPONENT (L)
+         BH     MID      FH   
+      +-------+-------+-------+
+  L   |       |       |   3   |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |   1   |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |       |   2   |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+PLAN 2 · Worth a try · Loop their long serve   [receive]
+  Don't be passive against deep serves: loop the receive to the elbow, then attack the open corner.
+  chance it pays off ≈ 49% (you execute 90% × works vs them 54%)
+  ↳ IF: They serve long and fast to your long backhand (7).
+    [m1] YOU: Loop it to their long middle (elbow) (8), with the BH or a step-around FH.
+      ↳ IF 50%: They block to your long backhand (7).
+        [m2] YOU: Loop to their long forehand (9).
+      ↳ IF 50%: They counter-loop to your long forehand (9).
+        [m2b] YOU: Counter to their long middle (elbow) (8), staying half a step back.
+  Why?
+   + Your FH topspin is a strength.
+   · Target: switch to the wide forehand they left open.
+   ? Unknown: Which serves do they use?
+            OPPONENT (L)
+         BH     MID      FH   
+      +-------+-------+-------+
+  L   |       |   2   |   4   |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |       |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |  1,3  |       |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+PLAN 3 · Worth a try · Elbow first, then the corner   [rally]
+  Loop deep into the crossover point; the cramped block opens a corner. This was the best 3-ball sequence in elite data (68%).
+  chance it pays off ≈ 45% (you execute 85% × works vs them 53%)
+  [m1] YOU: Loop deep into the elbow: their long middle (elbow) (8).
+    ↳ IF 57%: They block, cramped, to your long backhand (7).
+      [m2] YOU: Finish to their long forehand (9): elbow then corner.
+    ↳ IF 43%: They counter to your long forehand (9).
+      [m2b] YOU: Back to the elbow, their long middle (elbow) (8): hit the same spot twice.
+  Why?
+   · Target: switch to the wide forehand they left open.
+   ? Unknown: Where on THEIR side do they struggle?; Their height?
+            OPPONENT (L)
+         BH     MID      FH   
+      +-------+-------+-------+
+  L   |       |   1   |   3   |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |       |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |   2   |       |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+GENERAL TIPS
+  ✓ DO: Opposite-handed: your usual crosscourt ball to their backhand now goes to their forehand. Their wide forehand is crosscourt from YOUR backhand.
+      why: You and Lefty Leo play with different hands.
+  ✓ DO: Pin their weak backhand. To move them, switch to the elbow, not the wide forehand: their forehand is a weapon.
+      why: Lefty Leo's backhand is weak but their forehand is strong.
+  ✕ AVOID: Don't feed their forehand: it's their weapon. Start rallies to the backhand or the elbow.
+      why: Lefty Leo's forehand is the big threat.
+  ✕ AVOID: Don't push long to the opposite-hander's backhand. They loop it hard into your corners.
+      why: Opposite-handed matchup.
+  ✕ AVOID: Don't serve long to a strong looper. Keep serves short or half-long, and low.
+      why: Lefty Leo loops long serves."
+`;
+
+exports[`golden plans > lp-blocker 1`] = `
+"PLAN 1 · Best bet · Short to the middle, attack the long push   [serve]
+  Short serve to the elbow takes away both angles; loop the long push to the elbow, then finish to a corner.
+  chance it pays off ≈ 59% (you execute 90% × works vs them 66%)
+  [s1] YOU: Serve short no-spin to their short middle (elbow) (2). Keep it low: the 2nd bounce should stay on the table.  (cue: Same motion for backspin and no-spin.)
+    ↳ IF 53%: They push long to your long backhand (7).
+      [m2] YOU: Step around and loop to their long middle (elbow) (8): a slow, spinny opener is fine.
+        ↳ IF 100%: They block or chop it back to your long backhand (7).
+          [m3] YOU: Finish to their long backhand (9). Elbow then corner won 68% of points at elite level.
+    ↳ IF 27%: They drop it short to your short middle (elbow) (2).
+      [m2b] YOU: Push long, fast and heavy to their long backhand (9), then get ready to loop.
+    ↳ IF 20%: They banana-flick to your long backhand (7).
+      [m2c] YOU: Stay close and counter firmly to their long forehand (7). Don't back off.
+  Why?
+   + Your FH loop vs backspin is a strength, so their long push is your ball.
+   + Your serve is a strength.
+   · Serve no-spin: long pips/anti return your spin reversed, so give them none.
+   · Target: switch to the wide backhand they left open.
+   ? Unknown: How do they usually return short serves?; Where on THEIR side do they struggle?
+            OPPONENT (R)
+         FH     MID      BH   
+      +-------+-------+-------+
+  L   |       |   3   |   5   |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |   1   |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |  2,4  |       |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+PLAN 2 · Worth a try · Heavy deep push, then counter   [receive]
+  A quick, low, heavy push deep into the corner. If they loop it, counter-topspin rather than block passively.
+  chance it pays off ≈ 53% (you execute 85% × works vs them 63%)
+  ↳ IF: They serve short backspin to your short forehand (3).
+    [m1] YOU: Push quick, low, heavy and DEEP to their long forehand (7). Switch direction late if they lean.  (cue: Plan to counter-topspin the next ball, not to block it passively.)
+      ↳ IF 60%: They slow-loop to your long backhand (7).
+        [m2] YOU: Counter-topspin to their long middle (elbow) (8). A passive block here loses (33% at elite level).
+      ↳ IF 40%: They push it back to your long forehand (9).
+        [m2b] YOU: Open with a steady loop to their long middle (elbow) (8).
+  Why?
+   + Pips Pete struggles to loop backspin with the FH, so a heavy long push is safe.
+   + Blockers rarely loop heavy backspin hard.
+   · Target: their forehand is the weaker wing.
+            OPPONENT (R)
+         FH     MID      BH   
+      +-------+-------+-------+
+  L   |   2   |   4   |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |       |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |   1   |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |   3   |       |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+PLAN 3 · Worth a try · Elbow first, then the corner   [rally]
+  Loop deep into the crossover point; the cramped block opens a corner. This was the best 3-ball sequence in elite data (68%).
+  chance it pays off ≈ 49% (you execute 85% × works vs them 57%)
+  [m1] YOU: Loop deep into the elbow: their long middle (elbow) (8).
+    ↳ IF 57%: They block, cramped, to your long backhand (7).
+      [m2] YOU: Finish to their long backhand (9): elbow then corner.
+    ↳ IF 43%: They counter to your long forehand (9).
+      [m2b] YOU: Back to the elbow, their long middle (elbow) (8): hit the same spot twice.
+  Why?
+   + Close blockers get jammed at the crossover.
+   · Target: switch to the wide backhand they left open.
+   ? Unknown: Where on THEIR side do they struggle?; Their height?
+            OPPONENT (R)
+         FH     MID      BH   
+      +-------+-------+-------+
+  L   |       |   1   |   3   |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |       |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |   2   |       |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+GENERAL TIPS
+  ✓ DO: Expect your own spin back, reversed: topspin returns as backspin, and backspin returns as a float or light topspin.
+      why: Pips Pete uses long pips, which mostly return your spin rather than making their own.
+  ✓ DO: Keep everything deep against the blocker: serves, pushes and loops into the last few inches.
+      why: Pips Pete is a close-to-table blocker.
+  ✓ DO: Attack their inverted side, which blocks and chops worse. If they shade over to cover it, go wide to the pips corner.
+      why: Pips Pete uses a combination bat without twiddling.
+  ✓ DO: Their forehand is weak. Play the forehand corner, going wide when they cover the other angle.
+      why: Pips Pete's forehand is the weak wing.
+  ✕ AVOID: Don't try to out-block a blocker. Use spin and move them in and out instead.
+      why: Blocking rallies are their home ground.
+
+? Answering “How do they usually return short serves?” would change this plan."
+`;
+
+exports[`golden plans > ox-twiddler 1`] = `
+"PLAN 1 · Best bet · Short to the middle, attack the long push   [serve]
+  Short serve to the elbow takes away both angles; loop the long push to the elbow, then finish to a corner.
+  chance it pays off ≈ 59% (you execute 90% × works vs them 66%)
+  [s1] YOU: Serve short no-spin to their short middle (elbow) (2). Keep it low: the 2nd bounce should stay on the table.  (cue: Same motion for backspin and no-spin.)
+    ↳ IF 53%: They push long to your long backhand (7).
+      [m2] YOU: Step around and loop to their long middle (elbow) (8): a slow, spinny opener is fine.
+        ↳ IF 100%: They block or chop it back to your long backhand (7).
+          [m3] YOU: Finish to their long backhand (9). Elbow then corner won 68% of points at elite level.
+    ↳ IF 27%: They drop it short to your short middle (elbow) (2).
+      [m2b] YOU: Push long, fast and heavy to their long backhand (9), then get ready to loop.
+    ↳ IF 20%: They banana-flick to your long backhand (7).
+      [m2c] YOU: Stay close and counter firmly to their long middle (elbow) (8). Don't back off.
+  Why?
+   + Your FH loop vs backspin is a strength, so their long push is your ball.
+   + Your serve is a strength.
+   · Serve no-spin: long pips/anti return your spin reversed, so give them none.
+   · Target: elbow then wide backhand was the best 3-ball sequence in elite data.
+   ? Unknown: How do they usually return short serves?; Their weakest shots (up to 3)?; Where on THEIR side do they struggle?
+            OPPONENT (R)
+         FH     MID      BH   
+      +-------+-------+-------+
+  L   |       |   3   |   5   |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |   1   |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |  2,4  |       |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+PLAN 2 · Worth a try · Heavy deep push, then counter   [receive]
+  A quick, low, heavy push deep into the corner. If they loop it, counter-topspin rather than block passively.
+  chance it pays off ≈ 41% (you execute 85% × works vs them 49%)
+  ↳ IF: They serve short backspin to your short forehand (3).
+    [m1] YOU: Push quick, low, heavy and DEEP to their long middle (elbow) (8). Switch direction late if they lean.  (cue: Plan to counter-topspin the next ball, not to block it passively.)
+      ↳ IF 60%: They slow-loop to your long backhand (7).
+        [m2] YOU: Counter-topspin to their long middle (elbow) (8). A passive block here loses (33% at elite level).
+      ↳ IF 40%: They push it back to your long forehand (9).
+        [m2b] YOU: Open with a steady loop to their long middle (elbow) (8).
+  Why?
+   · Target: the elbow (crossover point) is the default weak spot for most players.
+   ? Unknown: Their weakest shots (up to 3)?; Their strongest shots (up to 3)?
+            OPPONENT (R)
+         FH     MID      BH   
+      +-------+-------+-------+
+  L   |       |  2,4  |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |       |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |   1   |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |   3   |       |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+PLAN 3 · Worth a try · Elbow first, then the corner   [rally]
+  Loop deep into the crossover point; the cramped block opens a corner. This was the best 3-ball sequence in elite data (68%).
+  chance it pays off ≈ 45% (you execute 85% × works vs them 53%)
+  [m1] YOU: Loop deep into the elbow: their long middle (elbow) (8).
+    ↳ IF 57%: They block, cramped, to your long backhand (7).
+      [m2] YOU: Finish to their long backhand (9): elbow then corner.
+    ↳ IF 43%: They counter to your long forehand (9).
+      [m2b] YOU: Back to the elbow, their long middle (elbow) (8): hit the same spot twice.
+  Why?
+   · Target: elbow then wide backhand was the best 3-ball sequence in elite data.
+   ? Unknown: Where on THEIR side do they struggle?; Their footwork / mobility?; Their height?
+            OPPONENT (R)
+         FH     MID      BH   
+      +-------+-------+-------+
+  L   |       |   1   |   3   |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |       |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |   2   |       |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+GENERAL TIPS
+  ✓ DO: Expect your own spin back, reversed: topspin returns as backspin, and backspin returns as a float or light topspin.
+      why: Twiddle Tom uses long pips, which mostly return your spin rather than making their own.
+  ✓ DO: They twiddle: watch the contact and listen to the sound, not the bat. Rely on depth and placement more than spin.
+      why: Twiddle Tom flips the bat between rubbers.
+  ✓ DO: They adjust quickly, so vary your serves and patterns more and switch before they settle.
+      why: Twiddle Tom adapts to repeated tactics.
+  ✕ AVOID: Don't push the floaty ball that comes back off the pips. It carries light topspin and pops up; loop it instead.
+      why: Your backspin comes back from long pips as light topspin.
+  ✓ DO: They're stronger. Play free and aggressive, because you have nothing to lose, and use your best serves early.
+      why: Twiddle Tom is rated above you.
+
+? Answering “Their weakest shots (up to 3)?” would change this plan."
+`;
+
+exports[`golden plans > pusher 1`] = `
+"PLAN 1 · Best bet · Disguised no-spin: kill the floater   [serve]
+  Serve no-spin with your backspin motion. Passive receivers push it up, and you kill the 3rd ball.
+  chance it pays off ≈ 67% (you execute 90% × works vs them 75%)
+  [s1] YOU: Serve short NO-spin to their short middle (elbow) (2) with your backspin motion: exaggerate the chop, then just brush the ball.  (cue: Keep it very low. A high no-spin serve gets punished.)
+    ↳ IF 74%: Their push floats up toward your long middle (elbow) (8).
+      [m2] YOU: Attack it hard: drive or kill-loop to their long forehand (7).
+    ↳ IF 26%: They read it and push long to your long backhand (7).
+      [m2b] YOU: Loop to their long middle (elbow) (8). Next point, serve real heavy backspin with the same motion.
+  Why?
+   + Passive pushers float a disguised no-spin serve.
+   + Short no-spin serves are in your repertoire.
+   + Steady Steve receives short serves passively.
+   · Target: after the elbow, finish to their weaker forehand.
+            OPPONENT (R)
+         FH     MID      BH   
+      +-------+-------+-------+
+  L   |   3   |       |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |   1   |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |       |   2   |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+PLAN 2 · Worth a try · Loop their long serve   [receive]
+  Don't be passive against deep serves: loop the receive to the elbow, then attack the open corner.
+  chance it pays off ≈ 49% (you execute 90% × works vs them 54%)
+  ↳ IF: They serve long and fast to your long backhand (7).
+    [m1] YOU: Loop it to their long middle (elbow) (8), with the BH or a step-around FH.
+      ↳ IF 50%: They block to your long backhand (7).
+        [m2] YOU: Loop to their long forehand (7).
+      ↳ IF 50%: They counter-loop to your long forehand (9).
+        [m2b] YOU: Counter to their long middle (elbow) (8), staying half a step back.
+  Why?
+   + Your FH topspin is a strength.
+   · Target: after the elbow, finish to their weaker forehand.
+   ? Unknown: Which serves do they use?
+            OPPONENT (R)
+         FH     MID      BH   
+      +-------+-------+-------+
+  L   |   4   |   2   |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |       |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |  1,3  |       |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+PLAN 3 · Worth a try · Three steady topspins   [rally]
+  Don't out-push a pusher. Open with a safe loop and keep the topspin coming; three strong topspins usually win.
+  chance it pays off ≈ 61% (you execute 90% × works vs them 68%)
+  [m1] YOU: Open with a steady, safe loop to their long middle (elbow) (8): consistency over power.
+    ↳ IF 100%: They block or pat it to your long backhand (7).
+      [m2] YOU: Second topspin to their long middle (elbow) (8).
+        ↳ IF 100%: Another weak block to your long middle (elbow) (8).
+          [m3] YOU: Third topspin to their long forehand (7). Three strong topspins usually win the point.
+  Why?
+   + Most pushers handle topspin rallies poorly.
+   + Steady Steve is weak in BH topspin rallies.
+   + Steady Steve is weak in FH topspin rallies.
+   · Target: the elbow (crossover point) is the default weak spot for most players.
+   · Target: after the elbow, finish to their weaker forehand.
+            OPPONENT (R)
+         FH     MID      BH   
+      +-------+-------+-------+
+  L   |   5   |  1,3  |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |       |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |   2   |   4   |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+GENERAL TIPS
+  ✕ AVOID: Don't try to out-push a pusher. Open with topspin; they handle topspin rallies poorly.
+      why: Steady Steve is a pusher.
+  ✓ DO: They receive passively. Serve long backspin or no-spin, then loop the push.
+      why: Steady Steve mostly pushes the receive.
+  ✓ DO: They're weaker. Play at about 70% power, keep it on the table, and make them win the point.
+      why: Steady Steve is rated below you.
+  ✓ DO: All-backspin serves invite push rallies. Serve topspin or side-topspin.
+      why: Steady Steve wants to push.
+  ✓ DO: Pair heavy-backspin and no-spin serves that use the same motion and a short follow-through.
+      why: Steady Steve is likely to misread spin."
+`;
+
+exports[`golden plans > sp-hitter 1`] = `
+"PLAN 1 · Best bet · Low no-spin to the short-pips hitter   [serve]
+  Short pips can't flat-hit a very low no-spin ball. Jam them short, then loop heavy and deep.
+  chance it pays off ≈ 61% (you execute 95% × works vs them 64%)
+  [s1] YOU: Serve short, very low no-spin to their short forehand (1).
+    ↳ IF 63%: They poke a dead return to your long middle (elbow) (8).
+      [m2] YOU: Heavy, deep loop to their long backhand (9): deep spin breaks their flat rhythm.
+    ↳ IF 37%: They flat-hit it to your long backhand (7).
+      [m2b] YOU: Punch-block to their long middle (elbow) (8). Add pace yourself, because their ball won't carry back on its own.
+  Why?
+   + Short pips can't flat-hit a very low no-spin serve; it jams them in.
+   + Short-pips Sam is a flat pips hitter: heavy deep spin breaks their rhythm.
+            OPPONENT (R)
+         FH     MID      BH   
+      +-------+-------+-------+
+  L   |       |       |   3   |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |   1   |       |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |       |   2   |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+PLAN 2 · Worth a try · Loop their long serve   [receive]
+  Don't be passive against deep serves: loop the receive to the elbow, then attack the open corner.
+  chance it pays off ≈ 49% (you execute 90% × works vs them 54%)
+  ↳ IF: They serve long and fast to your long backhand (7).
+    [m1] YOU: Loop it to their long middle (elbow) (8), with the BH or a step-around FH.
+      ↳ IF 50%: They block to your long backhand (7).
+        [m2] YOU: Loop to their long forehand (7).
+      ↳ IF 50%: They counter-loop to your long forehand (9).
+        [m2b] YOU: Counter to their long middle (elbow) (8), staying half a step back.
+  Why?
+   + Your FH topspin is a strength.
+   · Target: switch to the wide forehand they left open.
+   ? Unknown: Which serves do they use?
+            OPPONENT (R)
+         FH     MID      BH   
+      +-------+-------+-------+
+  L   |   4   |   2   |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |       |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |  1,3  |       |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+PLAN 3 · Worth a try · Deep heavy spin against short pips   [rally]
+  Short pips can't smash deep heavy loops consistently. Loop deep, stay close, and attack the elbow.
+  chance it pays off ≈ 56% (you execute 90% × works vs them 62%)
+  [m1] YOU: Heavy deep loop to their long forehand (7).
+    ↳ IF 100%: They block it short-ish to your long middle (elbow) (8).
+      [m2] YOU: Stay close and loop to the elbow, their long middle (elbow) (8).
+  Why?
+   + Short pips can't smash deep heavy loops consistently.
+   + Flat hitters are rushed at the elbow.
+            OPPONENT (R)
+         FH     MID      BH   
+      +-------+-------+-------+
+  L   |   1   |   3   |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |       |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |       |   2   |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+GENERAL TIPS
+  ✓ DO: Heavy, low spin (backspin or topspin) breaks the flat rhythm of short pips.
+      why: Short-pips Sam plays short pips, which are least affected by light spin.
+  ✕ AVOID: Never give a short-pips hitter a high ball or a medium-spin ball. That is exactly what they smash.
+      why: Short pips flat-hit anything that sits up.
+  ✓ DO: Pin their weak backhand. Go wide to the forehand once so they can't step around, then come back.
+      why: Short-pips Sam's backhand is the weak wing.
+  ✕ AVOID: Don't auto-push or block to their backhand: it's their weapon.
+      why: Short-pips Sam's backhand is the big threat.
+  ✓ DO: Loop deep to their forehand and middle. They can't smash deep loops consistently.
+      why: Deep topspin is the hardest ball for short pips.
+
+? Answering “How do they usually return short serves?” would change this plan."
+`;
+
+exports[`golden plans > tall-blocker 1`] = `
+"PLAN 1 · Best bet · Short to the middle, attack the long push   [serve]
+  Short serve to the elbow takes away both angles; loop the long push to the elbow, then finish to a corner.
+  chance it pays off ≈ 63% (you execute 90% × works vs them 69%)
+  [s1] YOU: Serve short backspin to their short middle (elbow) (2). Keep it low: the 2nd bounce should stay on the table.  (cue: Same motion for backspin and no-spin.)
+    ↳ IF 53%: They push long to your long backhand (7).
+      [m2] YOU: Step around and loop to their long middle (elbow) (8): a slow, spinny opener is fine.
+        ↳ IF 100%: They block or chop it back to your long backhand (7).
+          [m3] YOU: Finish to their long backhand (9). Elbow then corner won 68% of points at elite level.
+    ↳ IF 27%: They drop it short to your short middle (elbow) (2).
+      [m2b] YOU: Push long, fast and heavy to their long backhand (9), then get ready to loop.
+    ↳ IF 20%: They banana-flick to your long backhand (7).
+      [m2c] YOU: Stay close and counter firmly to their long middle (elbow) (8). Don't back off.
+  Why?
+   + Your FH loop vs backspin is a strength, so their long push is your ball.
+   + You marked Tall Tim's elbow as a weak zone.
+   + Your serve is a strength.
+   · Target: elbow then wide backhand was the best 3-ball sequence in elite data.
+   · Target: you marked their elbow as a weak zone.
+   ? Unknown: How do they usually return short serves?; Their weakest shots (up to 3)?
+            OPPONENT (R)
+         FH     MID      BH   
+      +-------+-------+-------+
+  L   |       |   3   |   5   |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |   1   |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |  2,4  |       |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+PLAN 2 · Worth a try · Heavy deep push, then counter   [receive]
+  A quick, low, heavy push deep into the corner. If they loop it, counter-topspin rather than block passively.
+  chance it pays off ≈ 46% (you execute 85% × works vs them 54%)
+  ↳ IF: They serve short backspin to your short forehand (3).
+    [m1] YOU: Push quick, low, heavy and DEEP to their long middle (elbow) (8). Switch direction late if they lean.  (cue: Plan to counter-topspin the next ball, not to block it passively.)
+      ↳ IF 60%: They slow-loop to your long backhand (7).
+        [m2] YOU: Counter-topspin to their long middle (elbow) (8). A passive block here loses (33% at elite level).
+      ↳ IF 40%: They push it back to your long forehand (9).
+        [m2b] YOU: Open with a steady loop to their long middle (elbow) (8).
+  Why?
+   + Blockers rarely loop heavy backspin hard.
+   · Target: you marked their elbow as a weak zone.
+   ? Unknown: Their weakest shots (up to 3)?; Their strongest shots (up to 3)?
+            OPPONENT (R)
+         FH     MID      BH   
+      +-------+-------+-------+
+  L   |       |  2,4  |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |       |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |   1   |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |   3   |       |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+PLAN 3 · Worth a try · Elbow first, then the corner   [rally]
+  Loop deep into the crossover point; the cramped block opens a corner. This was the best 3-ball sequence in elite data (68%).
+  chance it pays off ≈ 60% (you execute 85% × works vs them 71%)
+  [m1] YOU: Loop deep into the elbow: their long middle (elbow) (8).
+    ↳ IF 57%: They block, cramped, to your long backhand (7).
+      [m2] YOU: Finish to their long backhand (9): elbow then corner.
+    ↳ IF 43%: They counter to your long forehand (9).
+      [m2b] YOU: Back to the elbow, their long middle (elbow) (8): hit the same spot twice.
+  Why?
+   + You marked Tall Tim's elbow as a weak zone.
+   + Tall Tim has slow feet: the elbow forces a decision they can't make in time.
+   + Close blockers get jammed at the crossover.
+   · Target: elbow then wide backhand was the best 3-ball sequence in elite data.
+            OPPONENT (R)
+         FH     MID      BH   
+      +-------+-------+-------+
+  L   |       |   1   |   3   |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |       |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |   2   |       |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+GENERAL TIPS
+  ✓ DO: Keep everything deep against the blocker: serves, pushes and loops into the last few inches.
+      why: Tall Tim is a close-to-table blocker.
+  ✓ DO: Slow feet: go wide to the forehand first, then the backhand, and vary the depth. They can't hide a weak side.
+      why: Tall Tim moves slowly.
+  ✕ AVOID: Don't try to out-block a blocker. Use spin and move them in and out instead.
+      why: Blocking rallies are their home ground.
+  ✓ DO: Tall player: be aggressive to the elbow. Aim slightly toward their backhand if they stand off the table, toward their forehand if close.
+      why: Tall Tim is tall, with long reach but a slow crossover.
+  ✓ DO: Push more, because backspin beats a block. Attack when you get a good ball.
+      why: Blockers need pace to work with.
+
+? Answering “Their weakest shots (up to 3)?” would change this plan."
+`;
+
+exports[`golden plans > trad-penholder 1`] = `
+"PLAN 1 · Best bet · Short to the middle, attack the long push   [serve]
+  Short serve to the elbow takes away both angles; loop the long push to the elbow, then finish to a corner.
+  chance it pays off ≈ 59% (you execute 90% × works vs them 66%)
+  [s1] YOU: Serve short backspin to their short middle (elbow) (2). Keep it low: the 2nd bounce should stay on the table.  (cue: Same motion for backspin and no-spin.)
+    ↳ IF 53%: They push long to your long backhand (7).
+      [m2] YOU: Step around and loop to their long middle (elbow) (8): a slow, spinny opener is fine.
+        ↳ IF 100%: They block or chop it back to your long backhand (7).
+          [m3] YOU: Finish to their long forehand (7). Elbow then corner won 68% of points at elite level.
+    ↳ IF 27%: They drop it short to your short middle (elbow) (2).
+      [m2b] YOU: Push long, fast and heavy to their long backhand (9), then get ready to loop.
+    ↳ IF 20%: They banana-flick to your long backhand (7).
+      [m2c] YOU: Stay close and counter firmly to their long backhand (9). Don't back off.
+  Why?
+   + Your FH loop vs backspin is a strength, so their long push is your ball.
+   + Your serve is a strength.
+   · Target: switch to the wide forehand they left open.
+   · Target: their backhand is the weaker wing.
+   ? Unknown: How do they usually return short serves?; Where on THEIR side do they struggle?
+            OPPONENT (R)
+         FH     MID      BH   
+      +-------+-------+-------+
+  L   |   5   |   3   |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |   1   |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |  2,4  |       |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+PLAN 2 · Worth a try · Heavy deep push, then counter   [receive]
+  A quick, low, heavy push deep into the corner. If they loop it, counter-topspin rather than block passively.
+  chance it pays off ≈ 41% (you execute 85% × works vs them 49%)
+  ↳ IF: They serve short backspin to your short forehand (3).
+    [m1] YOU: Push quick, low, heavy and DEEP to their long backhand (9). Switch direction late if they lean.  (cue: Plan to counter-topspin the next ball, not to block it passively.)
+      ↳ IF 60%: They slow-loop to your long backhand (7).
+        [m2] YOU: Counter-topspin to their long middle (elbow) (8). A passive block here loses (33% at elite level).
+      ↳ IF 40%: They push it back to your long forehand (9).
+        [m2b] YOU: Open with a steady loop to their long middle (elbow) (8).
+  Why?
+   · Target: their backhand is the weaker wing.
+            OPPONENT (R)
+         FH     MID      BH   
+      +-------+-------+-------+
+  L   |       |   4   |   2   |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |       |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |   1   |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |   3   |       |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+PLAN 3 · Worth a try · Elbow first, then the corner   [rally]
+  Loop deep into the crossover point; the cramped block opens a corner. This was the best 3-ball sequence in elite data (68%).
+  chance it pays off ≈ 45% (you execute 85% × works vs them 53%)
+  [m1] YOU: Loop deep into the elbow: their long middle (elbow) (8).
+    ↳ IF 57%: They block, cramped, to your long backhand (7).
+      [m2] YOU: Finish to their long forehand (7): elbow then corner.
+    ↳ IF 43%: They counter to your long forehand (9).
+      [m2b] YOU: Back to the elbow, their long middle (elbow) (8): hit the same spot twice.
+  Why?
+   · Target: switch to the wide forehand they left open.
+   ? Unknown: Where on THEIR side do they struggle?; Their footwork / mobility?; Their height?
+            OPPONENT (R)
+         FH     MID      BH   
+      +-------+-------+-------+
+  L   |   3   |   1   |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |       |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |   2   |       |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+GENERAL TIPS
+  ✓ DO: Serve and receive deeper than usual. Traditional penholders love the short game.
+      why: Pen Paulo is a traditional penholder.
+  ✓ DO: Pin their weak backhand. To move them, switch to the elbow, not the wide forehand: their forehand is a weapon.
+      why: Pen Paulo's backhand is weak but their forehand is strong.
+  ✕ AVOID: Don't feed their forehand: it's their weapon. Start rallies to the backhand or the elbow.
+      why: Pen Paulo's forehand is the big threat.
+  ✕ AVOID: Don't serve long to a strong looper. Keep serves short or half-long, and low.
+      why: Pen Paulo loops long serves.
+  ✓ DO: Attack the wide backhand, mixed with the wide forehand so they can't step around early.
+      why: The penhold backhand has limited reach.
+
+? Answering “How do they usually return short serves?” would change this plan."
+`;
+
+exports[`golden plans > unknown 1`] = `
+"PLAN 1 · Best bet · Short to the middle, attack the long push   [serve]
+  Short serve to the elbow takes away both angles; loop the long push to the elbow, then finish to a corner.
+  chance it pays off ≈ 59% (you execute 90% × works vs them 66%)
+  [s1] YOU: Serve short backspin to their short middle (elbow). Keep it low: the 2nd bounce should stay on the table.  (cue: Same motion for backspin and no-spin.)
+    ↳ IF 53%: They push long to your long backhand (7).
+      [m2] YOU: Step around and loop to their long middle (elbow): a slow, spinny opener is fine.
+        ↳ IF 100%: They block or chop it back to your long backhand (7).
+          [m3] YOU: Finish to their long backhand. Elbow then corner won 68% of points at elite level.
+    ↳ IF 27%: They drop it short to your short middle (elbow) (2).
+      [m2b] YOU: Push long, fast and heavy to their long backhand, then get ready to loop.
+    ↳ IF 20%: They banana-flick to your long backhand (7).
+      [m2c] YOU: Stay close and counter firmly to their long middle (elbow). Don't back off.
+  Why?
+   + Your FH loop vs backspin is a strength, so their long push is your ball.
+   + Your serve is a strength.
+   · Target: elbow then wide backhand was the best 3-ball sequence in elite data.
+   · Target: the elbow (crossover point) is the default weak spot for most players.
+   ? Unknown: How do they usually return short serves?; Their weakest shots (up to 3)?; Where on THEIR side do they struggle?
+            OPPONENT (R)
+         FH     MID      BH   
+      +-------+-------+-------+
+  L   |       |   3   |   5   |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |   1   |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |  2,4  |       |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+PLAN 2 · Worth a try · Heavy deep push, then counter   [receive]
+  A quick, low, heavy push deep into the corner. If they loop it, counter-topspin rather than block passively.
+  chance it pays off ≈ 41% (you execute 85% × works vs them 49%)
+  ↳ IF: They serve short backspin to your short forehand (3).
+    [m1] YOU: Push quick, low, heavy and DEEP to their long middle (elbow). Switch direction late if they lean.  (cue: Plan to counter-topspin the next ball, not to block it passively.)
+      ↳ IF 60%: They slow-loop to your long backhand (7).
+        [m2] YOU: Counter-topspin to their long middle (elbow). A passive block here loses (33% at elite level).
+      ↳ IF 40%: They push it back to your long forehand (9).
+        [m2b] YOU: Open with a steady loop to their long middle (elbow).
+  Why?
+   · Target: the elbow (crossover point) is the default weak spot for most players.
+   ? Unknown: Their weakest shots (up to 3)?; Their playing style?; Their strongest shots (up to 3)?
+            OPPONENT (R)
+         FH     MID      BH   
+      +-------+-------+-------+
+  L   |       |  2,4  |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |       |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |   1   |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |   3   |       |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+PLAN 3 · Worth a try · Elbow first, then the corner   [rally]
+  Loop deep into the crossover point; the cramped block opens a corner. This was the best 3-ball sequence in elite data (68%).
+  chance it pays off ≈ 45% (you execute 85% × works vs them 53%)
+  [m1] YOU: Loop deep into the elbow: their long middle (elbow).
+    ↳ IF 57%: They block, cramped, to your long backhand (7).
+      [m2] YOU: Finish to their long backhand: elbow then corner.
+    ↳ IF 43%: They counter to your long forehand (9).
+      [m2b] YOU: Back to the elbow, their long middle (elbow): hit the same spot twice.
+  Why?
+   · Target: elbow then wide backhand was the best 3-ball sequence in elite data.
+   ? Unknown: Where on THEIR side do they struggle?; Their footwork / mobility?; Their height?
+            OPPONENT (R)
+         FH     MID      BH   
+      +-------+-------+-------+
+  L   |       |   1   |   3   |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  S   |       |       |       |
+  ====+=======+=======+=======+==== net
+  S   |       |       |       |
+      +-------+-------+-------+
+  HL  |       |       |       |
+      +-------+-------+-------+
+  L   |   2   |       |       |
+      +-------+-------+-------+
+         BH     MID      FH   
+            YOU (R)
+
+GENERAL TIPS
+  ✓ DO: Serve and attack: you have a strong opening loop, so plan the 3rd ball before you serve. The 3rd ball wins about 22% of points at elite level.
+      why: Your opening loop is a strength.
+  ✕ AVOID: Never let a no-spin serve sit up. Keep it very low, or it gets attacked.
+      why: You use no-spin serves.
+  ✓ DO: If a tactic is winning, keep it until they visibly adjust. Intermediates change too early.
+      why: Changing a winning tactic gives the opponent a free reset.
+
+? Answering “Their playing style?” would change this plan.
+? Mystery Max's hand is unknown: drawn as right-handed."
+`;

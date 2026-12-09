@@ -1,0 +1,3 @@
+{ "id": "ox-twiddler", "kind": "opp", "name": "Twiddle Tom",
+  "answers": { "hand": "R", "grip": "shake", "fhRubber": "inv", "bhRubber": "lpOX", "twiddles": true, "style": "allround",
+    "temperament": ["adjuster"], "level": 1 } }

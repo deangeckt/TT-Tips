@@ -1,0 +1,4 @@
+{ "id": "fast-looper", "kind": "opp", "name": "Flash Fiona",
+  "answers": { "hand": "R", "grip": "shake", "fhRubber": "inv", "bhRubber": "inv", "style": "looper",
+    "strengths": ["bhBanana", "fhLoopBs", "bhLoopBs"], "weaknesses": ["shortPush"], "shortReceive": ["bhBanana"],
+    "mobility": 3, "temperament": ["impatient"], "level": 1 } }

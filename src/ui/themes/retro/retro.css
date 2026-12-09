@@ -1,0 +1,84 @@
+[data-theme='retro'] {
+  --g0: #0f380f; --g1: #306230; --g2: #8bac0f; --g3: #9bbc0f;
+  --bg: var(--g3);
+  --fg: var(--g0);
+  --muted: var(--g1);
+  --card: #c4d982;
+  --card-border: var(--g0);
+  --accent: var(--g0);
+  --accent-fg: var(--g3);
+  --warn: var(--g1);
+  --good: var(--g0);
+  --bad: var(--g0);
+  --chip: #b3cc6a;
+  --chip-on: var(--g0);
+  --chip-on-fg: var(--g3);
+  --radius: 0px;
+  --shadow: 4px 4px 0 var(--g1);
+  --font: 'Press Start 2P', 'Rubik', ui-monospace, monospace;
+  --font-head: var(--font);
+  --font-dialog: var(--font);
+  --fs: 12px;
+  --dialog-bg: #e3edc0;
+  --dialog-fg: var(--g0);
+  --dialog-border: 4px double var(--g0);
+  --court-bg: var(--g2);
+  --table: var(--g1);
+  --tile: transparent;
+  --tile-line: rgb(155 188 15 / 0.55);
+  --tile-num: var(--g3);
+  --target: rgb(155 188 15 / 0.75);
+  --landing: rgb(139 172 15 / 0.35);
+  --weak: rgb(15 56 15 / 0.35);
+  --avoid: var(--g0);
+  --step-bg: var(--g0);
+  --step-fg: var(--g3);
+  --path-me: var(--g0);
+  --path-opp: #e3edc0;
+  --path-w: 6;
+  --move: var(--g0);
+  --floor-line: rgb(15 56 15 / 0.22);
+  --move-fill: rgb(15 56 15 / 0.25);
+  --legend-fg: var(--g0);
+  image-rendering: pixelated;
+}
+[data-theme='retro'] body { line-height: 1.7; letter-spacing: 0.02em; }
+[data-theme='retro'] .btn, [data-theme='retro'] .chip, [data-theme='retro'] .option, [data-theme='retro'] .alt, [data-theme='retro'] .rate-btn,
+[data-theme='retro'] .input, [data-theme='retro'] .theme-pick, [data-theme='retro'] .seg, [data-theme='retro'] .seg button {
+  border-radius: 0; box-shadow: 3px 3px 0 var(--g1);
+}
+[data-theme='retro'] .seg button { box-shadow: none; }
+[data-theme='retro'] .icon-btn { border-radius: 0; border-width: 3px; }
+[data-theme='retro'] .btn:active, [data-theme='retro'] .chip:active, [data-theme='retro'] .icon-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--g1); }
+[data-theme='retro'] .opp-card, [data-theme='retro'] .pb-item, [data-theme='retro'] .fb-item,
+[data-theme='retro'] .adj, [data-theme='retro'] .drills { border: 3px solid var(--g0); border-radius: 0; }
+[data-theme='retro'] .opp-card { border-inline-start-width: 8px; }
+[data-theme='retro'] .tip-tag, [data-theme='retro'] .dots i { border-radius: 0; }
+[data-theme='retro'] .dialog { position: relative; box-shadow: 6px 6px 0 var(--g1); border-radius: 0; }
+[data-theme='retro'] .step-text::after { content: '▼'; float: inline-end; font-size: 0.6rem; animation: retro-blink 0.9s steps(1) infinite; }
+/* the pixel font runs large: small sizes for Latin text only (Hebrew falls back to Rubik and keeps normal sizes) */
+[data-theme='retro']:not([lang='he']) h1 { font-size: 1rem; }
+[data-theme='retro']:not([lang='he']) h2, [data-theme='retro']:not([lang='he']) .opp-name { font-size: 0.85rem; }
+[data-theme='retro']:not([lang='he']) h3 { font-size: 0.75rem; }
+[data-theme='retro']:not([lang='he']) .btn, [data-theme='retro']:not([lang='he']) .chip, [data-theme='retro']:not([lang='he']) .option,
+[data-theme='retro']:not([lang='he']) .input, [data-theme='retro']:not([lang='he']) .theme-pick, [data-theme='retro']:not([lang='he']) .seg button,
+[data-theme='retro']:not([lang='he']) .pager-title, [data-theme='retro']:not([lang='he']) .pb-title { font-size: 0.7rem; line-height: 1.6; }
+[data-theme='retro']:not([lang='he']) .step-text, [data-theme='retro']:not([lang='he']) .tip-text, [data-theme='retro']:not([lang='he']) .adj-text { font-size: 0.78rem; line-height: 2; }
+[data-theme='retro']:not([lang='he']) .step-move, [data-theme='retro']:not([lang='he']) .alt, [data-theme='retro']:not([lang='he']) .why,
+[data-theme='retro']:not([lang='he']) .hint, [data-theme='retro']:not([lang='he']) .opp-sum, [data-theme='retro']:not([lang='he']) .step-who,
+[data-theme='retro']:not([lang='he']) .rate-btn small, [data-theme='retro']:not([lang='he']) .question h2 { font-size: 0.62rem; line-height: 1.9; font-style: normal; }
+[data-theme='retro']:not([lang='he']) .pager-n, [data-theme='retro']:not([lang='he']) .step-meta, [data-theme='retro']:not([lang='he']) .step-count,
+[data-theme='retro']:not([lang='he']) .tip-tag, [data-theme='retro']:not([lang='he']) .why-small, [data-theme='retro']:not([lang='he']) .opp-h2h,
+[data-theme='retro']:not([lang='he']) .adj-kind { font-size: 0.5rem; }
+[data-theme='retro'] .topbar { background: var(--g0); border-bottom: 4px solid var(--g1); }
+[data-theme='retro'] .topbar .brand, [data-theme='retro'] .topnav-btn { color: var(--g3); font-size: 0.7rem; }
+[data-theme='retro'] .logo-blade { fill: var(--g3); }
+[data-theme='retro'] .logo-handle { fill: var(--g2); }
+[data-theme='retro'] .logo-ball { fill: #e3edc0; }
+[data-theme='retro'] .court text { font-family: 'Press Start 2P', 'Rubik', monospace; }
+[data-theme='retro'] .tile-face { stroke-width: 3; }
+[data-theme='retro'] .tile-x line { stroke-linecap: square; stroke-width: 6; }
+[data-theme='retro'] .path-line { stroke-linecap: square; stroke-linejoin: miter; }
+[data-theme='retro'] .tilepicker-grid { background: var(--g1); border-radius: 0; }
+@keyframes retro-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { [data-theme='retro'] .step-text::after { animation: none; } }

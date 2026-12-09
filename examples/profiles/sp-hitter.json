@@ -1,0 +1,3 @@
+{ "id": "sp-hitter", "kind": "opp", "name": "Short-pips Sam",
+  "answers": { "hand": "R", "grip": "shake", "fhRubber": "inv", "bhRubber": "sp", "twiddles": false, "style": "pipsHitter",
+    "strengths": ["smash", "bhBlock"], "weaknesses": ["bhLoopBs", "longPush"], "distance": "close", "level": 0 } }

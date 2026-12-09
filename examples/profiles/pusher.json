@@ -1,0 +1,4 @@
+{ "id": "pusher", "kind": "opp", "name": "Steady Steve",
+  "answers": { "hand": "R", "grip": "shake", "fhRubber": "inv", "bhRubber": "inv", "style": "pusher",
+    "strengths": ["longPush", "shortPush"], "weaknesses": ["fhRally", "bhRally"], "shortReceive": ["pushLong"],
+    "temperament": ["steady"], "level": -1 } }

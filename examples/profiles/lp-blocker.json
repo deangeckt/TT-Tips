@@ -1,0 +1,4 @@
+{ "id": "lp-blocker", "kind": "opp", "name": "Pips Pete",
+  "answers": { "hand": "R", "grip": "shake", "fhRubber": "inv", "bhRubber": "lpSponge", "twiddles": false, "style": "blocker",
+    "strengths": ["bhBlock", "shortPush"], "weaknesses": ["fhLoopBs"], "distance": "close", "mobility": 2,
+    "temperament": ["steady"], "level": 0 } }

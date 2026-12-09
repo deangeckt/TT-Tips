@@ -1,0 +1,3 @@
+{ "id": "anti", "kind": "opp", "name": "Anti Anna",
+  "answers": { "hand": "L", "grip": "shake", "fhRubber": "inv", "bhRubber": "anti", "twiddles": false, "style": "blocker",
+    "level": -1 } }

@@ -1,0 +1,36 @@
+{
+  "name": "tttips",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Table tennis tactics assistant: profiles -> branching, visual match plans that learn from your feedback.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "tt": "tsx cli/tt.ts",
+    "lint:kb": "tsx cli/tt.ts lint",
+    "coverage:kb": "tsx cli/tt.ts coverage --n 2000",
+    "sources": "tsx cli/tt.ts sources --write"
+  },
+  "dependencies": {
+    "@fontsource/amatic-sc": "^5.3.1",
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/press-start-2p": "^5.3.1",
+    "@fontsource/rubik": "^5.3.1",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  }
+}
