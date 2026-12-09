@@ -150,7 +150,7 @@ export function validateKB(kb: KB): Report {
       try {
         const root = resolveTree(p, slots.values, ctx);
         walk(root, (s) => {
-          for (const txt of [s.text, s.cue ?? '']) {
+          for (const txt of [s.text, s.cue ?? '', s.fact ?? '']) {
             if (/[{}$]|undefined|NaN/.test(txt)) errors.push(`pattern ${p.id} step ${s.id} (vs ${opp.id}): bad text "${txt}"`);
           }
         });

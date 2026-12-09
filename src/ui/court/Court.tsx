@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'preact/hooks';
+import { useEffect, useId, useMemo, useRef } from 'preact/hooks';
 import type { Scene, SceneTile } from '../../engine/scene.ts';
 import type { Distance, FloorZone, RStep } from '../../engine/types.ts';
 import { allTiles, tileCenter, tileRect } from '../../engine/zones.ts';
@@ -109,7 +109,7 @@ export function Court(props: CourtProps) {
     const ms = marks.get(`${t.half}:${t.n}`) ?? [];
     const kinds = new Set(ms.map((m) => m.kind));
     const label = ms.find((m) => m.label)?.label;
-    const fs = c.k * 0.17;
+    const fs = c.k * 0.17 * (theme.labelScale ?? 1);
     // tile size on screen; the step badge sits beside the number, inside the tile
     const w = (Math.abs(q[1].x - q[0].x) + Math.abs(q[2].x - q[3].x)) / 2;
     const h = Math.abs((q[0].y + q[1].y) / 2 - (q[2].y + q[3].y) / 2);
@@ -149,6 +149,8 @@ export function Court(props: CourtProps) {
     return <line class="move-arrow" x1={a.x} y1={a.y} x2={b.x} y2={b.y} marker-end="url(#tt-arrow)" />;
   };
 
+  const meMask = `tt-me-${useId()}`;
+  const tableQ = quad(cam, 0, 0, 1, 1);
   return (
     <svg
       class="court"
@@ -159,6 +161,11 @@ export function Court(props: CourtProps) {
       dir="ltr"
     >
       <defs>
+        {/* where the near player stands in front of the table, draw them see-through so the tiles stay visible */}
+        <mask id={meMask} maskUnits="userSpaceOnUse" x={vb.x} y={vb.y} width={vb.w} height={vb.h} style={{ maskType: 'alpha' }}>
+          <path d={`M${vb.x},${vb.y}h${vb.w}v${vb.h}h${-vb.w}Z M${poly(tableQ).replace(/ /g, ' L')}Z`} fill-rule="evenodd" fill="#fff" />
+          <polygon points={poly(tableQ)} fill="#fff" fill-opacity="0.4" />
+        </mask>
         <marker id="tt-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M0,0 L10,5 L0,10 z" class="arrow-head" />
         </marker>
@@ -193,7 +200,7 @@ export function Court(props: CourtProps) {
           <theme.Ball r={theme.ballRadius} />
         </g>
       )}
-      {!props.hidePlayers && <g class="player-me">{moveArrow('me')}<theme.Player cam={cam} pos={me} label={props.names.me} active={lastBall?.actor === 'me'} /></g>}
+      {!props.hidePlayers && <g class="player-me" mask={`url(#${meMask})`}>{moveArrow('me')}<theme.Player cam={cam} pos={me} label={props.names.me} active={lastBall?.actor === 'me'} /></g>}
       <g class="tile-labels" pointer-events="none">{labelsFor('top')}{labelsFor('bottom')}</g>
     </svg>
   );

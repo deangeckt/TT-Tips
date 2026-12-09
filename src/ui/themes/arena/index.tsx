@@ -117,7 +117,8 @@ export const theme: Theme = {
         <ellipse cx={hand.x + d * k * 0.05} cy={hand.y - k * 0.06} rx={k * 0.085} ry={k * 0.1} fill="#d62d3a" stroke="#111" stroke-width="1.5" />
         <circle cx={head.x} cy={head.y - k * 0.04} r={k * 0.11} fill="#e8b48a" stroke="#0b0d12" stroke-width="1.5" />
         <path d={`M${head.x - k * 0.11},${head.y - k * 0.06} a${k * 0.11},${k * 0.11} 0 0 1 ${k * 0.22},0`} fill="#2b1d14" />
-        <text x={feet.x} y={head.y - k * 0.22} font-size={fs} text-anchor="middle" fill="#fff" font-weight="700" style={{ paintOrder: 'stroke', stroke: '#0b0d12', strokeWidth: fs * 0.25 }}>{label}</text>
+        {/* the near player's name goes on the floor below the feet, not over the table */}
+        <text x={feet.x} y={pos.side === 'me' ? feet.y + k * 0.1 + fs : head.y - k * 0.22} font-size={fs} text-anchor="middle" fill="#fff" font-weight="700" style={{ paintOrder: 'stroke', stroke: '#0b0d12', strokeWidth: fs * 0.25 }}>{label}</text>
       </g>
     );
   },

@@ -98,7 +98,8 @@ export const theme: Theme = {
             <rect x={mirror ? x - px * 3.6 : x + w + px * 2} y={y + px * 4.5} width={px} height={px} />
           </g>
         )}
-        <g transform={`translate(${feet.x - tagW / 2} ${y - fs * 2.1})`}>
+        {/* the near player's tag goes below the feet, so it never sits on the table */}
+        <g transform={`translate(${feet.x - tagW / 2} ${pos.side === 'me' ? feet.y + px * 1.6 : y - fs * 2.1})`}>
           <rect width={tagW} height={fs * 1.7} fill="#e3edc0" stroke="#0f380f" stroke-width="3" />
           <text x={tagW / 2} y={fs * 1.2} font-size={fs} text-anchor="middle" fill="#0f380f">{label.toUpperCase()}</text>
         </g>

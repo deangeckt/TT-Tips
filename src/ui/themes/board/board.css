@@ -23,7 +23,7 @@
   --table: #2e4a38;
   --tile: transparent;
   --tile-line: rgb(243 241 231 / 0.35);
-  --tile-num: rgb(243 241 231 / 0.55);
+  --tile-num: rgb(243 241 231 / 0.92);
   --target: rgb(242 193 78 / 0.35);
   --landing: rgb(243 241 231 / 0.1);
   --weak: rgb(232 120 110 / 0.22);
@@ -69,4 +69,18 @@
   [data-theme='board'][lang='he'] .step-text, [data-theme='board'][lang='he'] .tip-text, [data-theme='board'][lang='he'] .pager-title { font-size: 1.5rem; }
   [data-theme='board'] h1 { font-size: 1.7rem; }
   [data-theme='board'] .stage-court { border-width: 5px; }
+}
+/* Caveat has no Hebrew letters and the fallback (Amatic) is too thin on a small board: bold Rubik for them */
+[data-theme='board'][lang='he'] .court text { font-family: 'Caveat', 'Rubik', sans-serif; font-weight: 700; }
+/* Hebrew body text: Amatic is too thin to read on a phone, so cards use Rubik; headings keep the chalk font */
+[data-theme='board'][lang='he'] { --font-dialog: 'Rubik', system-ui, sans-serif; }
+[data-theme='board'][lang='he'] :is(.step-text, .tip-text) { font-size: 1.15rem; font-weight: 500; line-height: 1.45; }
+[data-theme='board'][lang='he'] :is(.step-meta, .step-move, .alt, .why, .alts-label, .step-count, .pager-n, .why-btn) { font-size: 0.95rem; }
+[data-theme='board'][lang='he'] :is(.why-small, .tip-tag) { font-size: 0.85rem; }
+@media (max-width: 899px) {
+  [data-theme='board'][lang='he'] :is(.step-text, .tip-text) { font-size: 1.08rem; }
+}
+/* the top-down board is tall and narrow: on phones give it more height so the tiles are bigger */
+@media (max-width: 899px) and (min-height: 701px) {
+  [data-theme='board'] .stage-court .court { max-height: 48svh; }
 }

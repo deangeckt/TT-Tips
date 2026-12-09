@@ -8,7 +8,7 @@ exports[`golden plans > anti 1`] = `
     ↳ IF 53%: They push long to your long backhand (7).
       [m2] YOU: Step around and loop to their long middle (elbow) (8): a slow, spinny opener is fine.
         ↳ IF 100%: They block or chop it back to your long backhand (7).
-          [m3] YOU: Finish to their long backhand (7). Elbow then corner won 68% of points at elite level.
+          [m3] YOU: Finish to their long backhand (7).  [data: Elbow then corner won 68% of points at elite level.]
     ↳ IF 27%: They drop it short to your short middle (elbow) (2).
       [m2b] YOU: Push long, fast and heavy to their long backhand (7), then get ready to loop.
     ↳ IF 20%: They banana-flick to your long backhand (7).
@@ -43,7 +43,7 @@ PLAN 2 · Worth a try · Heavy deep push, then counter   [receive]
   ↳ IF: They serve short backspin to your short forehand (3).
     [m1] YOU: Push quick, low, heavy and DEEP to their long middle (elbow) (8). Switch direction late if they lean.  (cue: Plan to counter-topspin the next ball, not to block it passively.)
       ↳ IF 60%: They slow-loop to your long backhand (7).
-        [m2] YOU: Counter-topspin to their long middle (elbow) (8). A passive block here loses (33% at elite level).
+        [m2] YOU: Counter-topspin to their long middle (elbow) (8), not a passive block.  [data: A passive block here wins only 33% of points at elite level.]
       ↳ IF 40%: They push it back to your long forehand (9).
         [m2b] YOU: Open with a steady loop to their long middle (elbow) (8).
   Why?
@@ -121,7 +121,7 @@ exports[`golden plans > chopper 1`] = `
     ↳ IF 53%: They push long to your long backhand (7).
       [m2] YOU: Step around and loop to their long middle (elbow) (8): a slow, spinny opener is fine.
         ↳ IF 100%: They block or chop it back to your long backhand (7).
-          [m3] YOU: Finish to their long backhand (9). Elbow then corner won 68% of points at elite level.
+          [m3] YOU: Finish to their long backhand (9).  [data: Elbow then corner won 68% of points at elite level.]
     ↳ IF 27%: They drop it short to your short middle (elbow) (2).
       [m2b] YOU: Push long, fast and heavy to their long backhand (9), then get ready to loop.
     ↳ IF 20%: They banana-flick to your long backhand (7).
@@ -156,7 +156,7 @@ PLAN 2 · Worth a try · Heavy deep push, then counter   [receive]
   ↳ IF: They serve short backspin to your short forehand (3).
     [m1] YOU: Push quick, low, heavy and DEEP to their long forehand (7). Switch direction late if they lean.  (cue: Plan to counter-topspin the next ball, not to block it passively.)
       ↳ IF 60%: They slow-loop to your long backhand (7).
-        [m2] YOU: Counter-topspin to their long middle (elbow) (8). A passive block here loses (33% at elite level).
+        [m2] YOU: Counter-topspin to their long middle (elbow) (8), not a passive block.  [data: A passive block here wins only 33% of points at elite level.]
       ↳ IF 40%: They push it back to your long forehand (9).
         [m2b] YOU: Open with a steady loop to their long middle (elbow) (8).
   Why?
@@ -444,7 +444,7 @@ exports[`golden plans > lp-blocker 1`] = `
     ↳ IF 53%: They push long to your long backhand (7).
       [m2] YOU: Step around and loop to their long middle (elbow) (8): a slow, spinny opener is fine.
         ↳ IF 100%: They block or chop it back to your long backhand (7).
-          [m3] YOU: Finish to their long backhand (9). Elbow then corner won 68% of points at elite level.
+          [m3] YOU: Finish to their long backhand (9).  [data: Elbow then corner won 68% of points at elite level.]
     ↳ IF 27%: They drop it short to your short middle (elbow) (2).
       [m2b] YOU: Push long, fast and heavy to their long backhand (9), then get ready to loop.
     ↳ IF 20%: They banana-flick to your long backhand (7).
@@ -479,7 +479,7 @@ PLAN 2 · Worth a try · Heavy deep push, then counter   [receive]
   ↳ IF: They serve short backspin to your short forehand (3).
     [m1] YOU: Push quick, low, heavy and DEEP to their long forehand (7). Switch direction late if they lean.  (cue: Plan to counter-topspin the next ball, not to block it passively.)
       ↳ IF 60%: They slow-loop to your long backhand (7).
-        [m2] YOU: Counter-topspin to their long middle (elbow) (8). A passive block here loses (33% at elite level).
+        [m2] YOU: Counter-topspin to their long middle (elbow) (8), not a passive block.  [data: A passive block here wins only 33% of points at elite level.]
       ↳ IF 40%: They push it back to your long forehand (9).
         [m2b] YOU: Open with a steady loop to their long middle (elbow) (8).
   Why?
@@ -557,7 +557,7 @@ exports[`golden plans > ox-twiddler 1`] = `
     ↳ IF 53%: They push long to your long backhand (7).
       [m2] YOU: Step around and loop to their long middle (elbow) (8): a slow, spinny opener is fine.
         ↳ IF 100%: They block or chop it back to your long backhand (7).
-          [m3] YOU: Finish to their long backhand (9). Elbow then corner won 68% of points at elite level.
+          [m3] YOU: Finish to their long backhand (9).  [data: Elbow then corner won 68% of points at elite level.]
     ↳ IF 27%: They drop it short to your short middle (elbow) (2).
       [m2b] YOU: Push long, fast and heavy to their long backhand (9), then get ready to loop.
     ↳ IF 20%: They banana-flick to your long backhand (7).
@@ -592,7 +592,7 @@ PLAN 2 · Worth a try · Heavy deep push, then counter   [receive]
   ↳ IF: They serve short backspin to your short forehand (3).
     [m1] YOU: Push quick, low, heavy and DEEP to their long middle (elbow) (8). Switch direction late if they lean.  (cue: Plan to counter-topspin the next ball, not to block it passively.)
       ↳ IF 60%: They slow-loop to your long backhand (7).
-        [m2] YOU: Counter-topspin to their long middle (elbow) (8). A passive block here loses (33% at elite level).
+        [m2] YOU: Counter-topspin to their long middle (elbow) (8), not a passive block.  [data: A passive block here wins only 33% of points at elite level.]
       ↳ IF 40%: They push it back to your long forehand (9).
         [m2b] YOU: Open with a steady loop to their long middle (elbow) (8).
   Why?
@@ -879,7 +879,7 @@ exports[`golden plans > tall-blocker 1`] = `
     ↳ IF 53%: They push long to your long backhand (7).
       [m2] YOU: Step around and loop to their long middle (elbow) (8): a slow, spinny opener is fine.
         ↳ IF 100%: They block or chop it back to your long backhand (7).
-          [m3] YOU: Finish to their long backhand (9). Elbow then corner won 68% of points at elite level.
+          [m3] YOU: Finish to their long backhand (9).  [data: Elbow then corner won 68% of points at elite level.]
     ↳ IF 27%: They drop it short to your short middle (elbow) (2).
       [m2b] YOU: Push long, fast and heavy to their long backhand (9), then get ready to loop.
     ↳ IF 20%: They banana-flick to your long backhand (7).
@@ -915,7 +915,7 @@ PLAN 2 · Worth a try · Heavy deep push, then counter   [receive]
   ↳ IF: They serve short backspin to your short forehand (3).
     [m1] YOU: Push quick, low, heavy and DEEP to their long middle (elbow) (8). Switch direction late if they lean.  (cue: Plan to counter-topspin the next ball, not to block it passively.)
       ↳ IF 60%: They slow-loop to your long backhand (7).
-        [m2] YOU: Counter-topspin to their long middle (elbow) (8). A passive block here loses (33% at elite level).
+        [m2] YOU: Counter-topspin to their long middle (elbow) (8), not a passive block.  [data: A passive block here wins only 33% of points at elite level.]
       ↳ IF 40%: They push it back to your long forehand (9).
         [m2b] YOU: Open with a steady loop to their long middle (elbow) (8).
   Why?
@@ -994,7 +994,7 @@ exports[`golden plans > trad-penholder 1`] = `
     ↳ IF 53%: They push long to your long backhand (7).
       [m2] YOU: Step around and loop to their long middle (elbow) (8): a slow, spinny opener is fine.
         ↳ IF 100%: They block or chop it back to your long backhand (7).
-          [m3] YOU: Finish to their long forehand (7). Elbow then corner won 68% of points at elite level.
+          [m3] YOU: Finish to their long forehand (7).  [data: Elbow then corner won 68% of points at elite level.]
     ↳ IF 27%: They drop it short to your short middle (elbow) (2).
       [m2b] YOU: Push long, fast and heavy to their long backhand (9), then get ready to loop.
     ↳ IF 20%: They banana-flick to your long backhand (7).
@@ -1029,7 +1029,7 @@ PLAN 2 · Worth a try · Heavy deep push, then counter   [receive]
   ↳ IF: They serve short backspin to your short forehand (3).
     [m1] YOU: Push quick, low, heavy and DEEP to their long backhand (9). Switch direction late if they lean.  (cue: Plan to counter-topspin the next ball, not to block it passively.)
       ↳ IF 60%: They slow-loop to your long backhand (7).
-        [m2] YOU: Counter-topspin to their long middle (elbow) (8). A passive block here loses (33% at elite level).
+        [m2] YOU: Counter-topspin to their long middle (elbow) (8), not a passive block.  [data: A passive block here wins only 33% of points at elite level.]
       ↳ IF 40%: They push it back to your long forehand (9).
         [m2b] YOU: Open with a steady loop to their long middle (elbow) (8).
   Why?
@@ -1104,7 +1104,7 @@ exports[`golden plans > unknown 1`] = `
     ↳ IF 53%: They push long to your long backhand (7).
       [m2] YOU: Step around and loop to their long middle (elbow): a slow, spinny opener is fine.
         ↳ IF 100%: They block or chop it back to your long backhand (7).
-          [m3] YOU: Finish to their long backhand. Elbow then corner won 68% of points at elite level.
+          [m3] YOU: Finish to their long backhand.  [data: Elbow then corner won 68% of points at elite level.]
     ↳ IF 27%: They drop it short to your short middle (elbow) (2).
       [m2b] YOU: Push long, fast and heavy to their long backhand, then get ready to loop.
     ↳ IF 20%: They banana-flick to your long backhand (7).
@@ -1139,7 +1139,7 @@ PLAN 2 · Worth a try · Heavy deep push, then counter   [receive]
   ↳ IF: They serve short backspin to your short forehand (3).
     [m1] YOU: Push quick, low, heavy and DEEP to their long middle (elbow). Switch direction late if they lean.  (cue: Plan to counter-topspin the next ball, not to block it passively.)
       ↳ IF 60%: They slow-loop to your long backhand (7).
-        [m2] YOU: Counter-topspin to their long middle (elbow). A passive block here loses (33% at elite level).
+        [m2] YOU: Counter-topspin to their long middle (elbow), not a passive block.  [data: A passive block here wins only 33% of points at elite level.]
       ↳ IF 40%: They push it back to your long forehand (9).
         [m2b] YOU: Open with a steady loop to their long middle (elbow).
   Why?
@@ -1193,8 +1193,8 @@ PLAN 3 · Worth a try · Elbow first, then the corner   [rally]
             YOU (R)
 
 GENERAL TIPS
-  ✓ DO: Serve and attack: you have a strong opening loop, so plan the 3rd ball before you serve. The 3rd ball wins about 22% of points at elite level.
-      why: Your opening loop is a strength.
+  ✓ DO: Serve and attack: you have a strong opening loop, so plan the 3rd ball before you serve.
+      why: Your opening loop is a strength. The 3rd ball wins about 22% of points at elite level.
   ✕ AVOID: Never let a no-spin serve sit up. Keep it very low, or it gets attacked.
       why: You use no-spin serves.
   ✓ DO: If a tactic is winning, keep it until they visibly adjust. Intermediates change too early.

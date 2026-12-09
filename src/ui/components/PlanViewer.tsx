@@ -54,12 +54,13 @@ export function Stage({ court, card }: { court: ComponentChildren; card: Compone
   );
 }
 
-function WhyPanel({ plan, cue }: { plan: PlanOut; cue?: string }) {
+function WhyPanel({ plan, cue, fact }: { plan: PlanOut; cue?: string; fact?: string }) {
   const srcs = plan.src.map((id) => srcById.get(id)).filter(Boolean);
   return (
     <div class="why" id="why-panel">
       <p class="why-summary">{plan.summary}</p>
       {cue && <p class="why-cue">💡 <TileText text={cue} /></p>}
+      {fact && <p class="why-cue">📊 <TileText text={fact} /></p>}
       <ul>
         {plan.why.map((w, i) => (
           <li key={i} class={w.w > 0 ? 'why-plus' : w.w < 0 ? 'why-minus' : 'why-dot'}>
@@ -158,7 +159,7 @@ export function PlanViewer({ plans, ctx, theme, tileNumbers, reduced, marks, onM
           : <button type="button" class="icon-btn" onClick={restart} aria-label={t('restart')} title={t('restart')}>↺</button>}
       </div>
 
-      {whyOpen && <WhyPanel plan={plan} cue={cur.cue ? stripNumbers(cur.cue, tileNumbers) : undefined} />}
+      {whyOpen && <WhyPanel plan={plan} cue={cur.cue ? stripNumbers(cur.cue, tileNumbers) : undefined} fact={cur.fact ? stripNumbers(cur.fact, tileNumbers) : undefined} />}
     </div>
   );
 

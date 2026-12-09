@@ -84,7 +84,7 @@ export const ADJUSTMENTS: Adjustment[] = [
     id: 'adj-out-rallied', on: { problem: ['outRallied'] },
     boost: { tags: { elbow: 1, switch: 1, '3rdBall': 0.8, crosscourt: -1 } },
     lines: [
-      { kind: 'rally', text: 'Avoid long backhand-to-backhand crosscourt exchanges; they lost 62% at elite level. Switch to the elbow.' },
+      { kind: 'rally', text: 'Avoid long backhand-to-backhand crosscourt exchanges. Switch to the elbow.' },
       { kind: 'serve', text: 'Take the initiative earlier: serve and attack the 3rd ball before the rally settles.' },
     ],
     src: ['zhou2022'],

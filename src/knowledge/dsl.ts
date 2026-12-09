@@ -7,6 +7,7 @@ interface MeOpts {
   wing?: S<Wing>;
   move?: string;
   cue?: string;
+  fact?: string;
   next?: Step[];
 }
 

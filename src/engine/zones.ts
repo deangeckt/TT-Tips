@@ -85,11 +85,19 @@ const HE_LANE: Record<Lane, string> = { FH: 'פורהנד', MID: 'מרפק', BH:
 
 export function zoneName(
   p: ParsedRef,
-  opts: { oppName?: string; withNumber?: Tile; short?: boolean } = {},
+  opts: { oppName?: string; withNumber?: Tile; short?: boolean; hand?: Hand } = {},
 ): string {
   if (getLang() === 'he') {
+    const whose = p.side === 'me' ? 'שלך' : 'שלהם';
+    let he: string;
+    if (p.lane === 'MID' && p.depth === 'S') he = `האמצע הקצר ${whose}`;
+    else if (p.lane === 'MID') {
+      // players say "the right elbow", not "the long elbow"; the side follows the playing hand
+      const elbow = opts.hand === 'R' ? 'המרפק הימני' : opts.hand === 'L' ? 'המרפק השמאלי' : 'המרפק';
+      he = `${elbow} ${whose}${p.depth === 'HL' ? ', חצי-ארוך' : ''}`;
+    }
     // "הבקהנד הארוך שלך (7)": every lane noun is masculine, so the adjective agrees
-    const he = `ה${HE_LANE[p.lane]} ${HE_DEPTH[p.depth]} ${p.side === 'me' ? 'שלך' : 'שלהם'}`;
+    else he = `ה${HE_LANE[p.lane]} ${HE_DEPTH[p.depth]} ${whose}`;
     return opts.withNumber ? `${he} (${opts.withNumber.n})` : he;
   }
   const who = p.side === 'me' ? 'your' : 'their';

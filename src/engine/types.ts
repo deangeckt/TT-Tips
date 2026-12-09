@@ -139,6 +139,8 @@ export interface Step {
   /** For my steps: the instruction. For opp steps: the branch condition ("They push long to {to}"). */
   text: string;
   cue?: string;
+  /** a supporting number or study result; shown under "Why?", never in the instruction itself */
+  fact?: string;
   /** opp steps only: likelihood score (authoring scale like Gated.base) */
   p?: { base: number; terms?: Term[] };
   next?: Step[];
@@ -260,6 +262,7 @@ export interface RStep {
   move?: { rel: string; zone: FloorZone; name: string };
   text: string;
   cue?: string;
+  fact?: string;
   /** opp replies: normalised probability among siblings */
   p?: number;
   next: RStep[];

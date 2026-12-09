@@ -55,7 +55,7 @@ function openLane(a: Answers, weak: string): SlotValue {
   const wf = a.weaknesses?.some((s) => FH_SHOTS.includes(s));
   return wf
     ? { value: 'FH', why: L('after the elbow, finish to their weaker forehand', 'אחרי המרפק, לסגור בפורהנד החלש שלהם') }
-    : { value: 'BH', why: L('elbow then wide backhand was the best 3-ball sequence in elite data', 'מרפק ואז בקהנד רחב: הרצף הטוב ביותר בנתוני העילית') };
+    : { value: 'BH', why: L('elbow then wide backhand was the best 3-ball sequence in elite data', 'מרפק ואז בקהנד רחב: הרצף הטוב ביותר בנתוני שחקני עילית') };
 }
 
 function strongLane(a: Answers): SlotValue {
@@ -136,6 +136,7 @@ export function collectRefs(step: Step, out: Set<string> = new Set()): Set<strin
   scan(step.wing);
   scan(step.text);
   scan(step.cue);
+  scan(step.fact);
   for (const n of step.next ?? []) collectRefs(n, out);
   return out;
 }
@@ -189,7 +190,10 @@ export function resolveTree(p: Pattern, values: Record<string, string>, ctx: Ctx
     const hand = handOf(pr.side, ctx);
     const tile = makeTile(pr.side, pr.depth, pr.lane, hand);
     const showNum = pr.side === 'me' || ctx.oppHandKnown;
-    const name = zoneName(pr, { withNumber: showNum ? tile : undefined });
+    const handKnown = pr.side === 'me' ? ctx.me.answers.hand !== undefined : ctx.oppHandKnown;
+    const name = zoneName(pr, { withNumber: showNum ? tile : undefined, hand: handKnown ? hand : undefined });
+    // Hebrew: "לכיוון המרפק הימני שלך" reads better than "למרפק…"
+    const heName = pr.lane === 'MID' && pr.depth !== 'S' ? `לכיוון ${name}` : heTo(name);
     // wing of the hitter: explicit, or the lane where the ball arrived on their side
     let wing = s.wing ? (sub(s.wing, values) as Wing) : undefined;
     if (!wing) {
@@ -210,7 +214,7 @@ export function resolveTree(p: Pattern, values: Record<string, string>, ctx: Ctx
     const stroke = sub(s.stroke, values) as Stroke;
     const fill = (t: string) =>
       sub(tr(t), values)
-        .replace(/\{lto\}/g, L(`to ${name}`, heTo(name)))
+        .replace(/\{lto\}/g, L(`to ${name}`, heName))
         .replace(/\{to\}/g, name)
         .replace(/\{opp\}/g, ctx.opp.name)
         .replace(/\{me\}/g, ctx.me.name)
@@ -224,7 +228,7 @@ export function resolveTree(p: Pattern, values: Record<string, string>, ctx: Ctx
         .trim();
     const r: RStep = {
       id: s.id, actor: s.actor, stroke, spin, speed: s.speed, wing,
-      rel: to, tile, zoneName: name, move, text: fill(s.text), cue: s.cue ? fill(s.cue) : undefined, next: [],
+      rel: to, tile, zoneName: name, move, text: fill(s.text), cue: s.cue ? fill(s.cue) : undefined, fact: s.fact ? fill(s.fact) : undefined, next: [],
     };
     const kids = (s.next ?? []).map((n) => {
       const child = go(n, r);

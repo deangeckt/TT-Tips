@@ -23,6 +23,8 @@ export interface Theme {
   /** reveal dialog text letter by letter (when motion is allowed) */
   typewriter: boolean;
   ballRadius: number;
+  /** size of tile numbers relative to the default (a far camera makes them small) */
+  labelScale?: number;
   Defs: () => JSX.Element | null;
   Backdrop: (p: { cam: Camera }) => JSX.Element;
   Table: (p: { cam: Camera }) => JSX.Element;

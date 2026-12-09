@@ -28,7 +28,7 @@ export const RECEIVE_PATTERNS: Pattern[] = [
           }),
           opp('o1b', 'drop', 'back', 'slow', 'me.S.MID', 'They drop it short again to {to}.', {
             p: 2.8,
-            next: [me('m2b', 'drop', 'back', 'slow', 'opp.S.FH', 'Drop short again, to {to}. As receiver you win short–short exchanges (59% at elite level).')],
+            next: [me('m2b', 'drop', 'back', 'slow', 'opp.S.FH', 'Drop short again, to {to}.', { fact: 'As receiver you win short–short exchanges: 59% of points at elite level.' })],
           }),
           opp('o1c', 'push', 'back', 'med', 'me.L.MID', 'They push long to your elbow, {to}.', {
             p: 2.5,
@@ -85,7 +85,7 @@ export const RECEIVE_PATTERNS: Pattern[] = [
         next: [
           opp('o1', 'loop', 'top', 'slow', 'me.L.BH', 'They slow-loop to {to}.', {
             p: 3.3,
-            next: [me('m2', 'counter', 'top', 'med', 'opp.L.MID', 'Counter-topspin to {to}. A passive block here loses (33% at elite level).', { wing: 'BH' })],
+            next: [me('m2', 'counter', 'top', 'med', 'opp.L.MID', 'Counter-topspin to {to}, not a passive block.', { wing: 'BH', fact: 'A passive block here wins only 33% of points at elite level.' })],
           }),
           opp('o1b', 'push', 'back', 'med', 'me.L.FH', 'They push it back to {to}.', {
             p: 2.7, pt: [t('opp.style.pusher', 1.5, '')],

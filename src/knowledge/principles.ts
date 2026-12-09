@@ -247,8 +247,8 @@ export const PRINCIPLES: Principle[] = [
 
   // ---------- me ----------
   P({ id: 'me-serve-attack', kind: 'do', topic: 'me-3rd', base: 3.4, when: { any: ['me.strong.fhLoopBs', 'me.strong.bhLoopBs'] }, src: ['hodges-5ball', 'zhou2022'],
-    text: 'Serve and attack: you have a strong opening loop, so plan the 3rd ball before you serve. The 3rd ball wins about 22% of points at elite level.',
-    because: 'Your opening loop is a strength.' }),
+    text: 'Serve and attack: you have a strong opening loop, so plan the 3rd ball before you serve.',
+    because: 'Your opening loop is a strength. The 3rd ball wins about 22% of points at elite level.' }),
   P({ id: 'me-slow-step-back', kind: 'do', topic: 'me-position', base: 3.4, when: 'me.mob.slow', src: ['hodges-quicker'],
     text: 'Your feet are slower. Stand half a step back, use shorter strokes, and cover the middle with your backhand.', because: 'You rated your mobility as slow.' }),
 

@@ -13,7 +13,7 @@ export function describeTree(root: RStep, indent = '  '): string[] {
   const go = (s: RStep, pre: string, depth: number) => {
     if (s.actor === 'me') {
       myStep += 1;
-      lines.push(`${pre}${depth === 0 ? '' : ''}[${s.id}] YOU: ${s.text}${s.cue ? `  (cue: ${s.cue})` : ''}`);
+      lines.push(`${pre}[${s.id}] YOU: ${s.text}${s.cue ? `  (cue: ${s.cue})` : ''}${s.fact ? `  [data: ${s.fact}]` : ''}`);
       for (const n of s.next) go(n, pre + indent, depth + 1);
     } else {
       const prob = s.p !== undefined ? ` ${pct(s.p)}` : '';

@@ -15,6 +15,7 @@ export const theme: Theme = {
   camera: { kind: 'ortho', pos: [0, 1.37, 20], target: [0, 1.37, 0], focal: 1 },
   typewriter: false,
   ballRadius: 4,
+  labelScale: 1.3,
   Defs: () => (
     <defs>
       {/* chalkboard grain */}

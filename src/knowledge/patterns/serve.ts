@@ -34,7 +34,7 @@ export const SERVE_PATTERNS: Pattern[] = [
             next: [me('m2', 'loop', 'top', 'med', 'opp.L.MID', 'Step around and loop to {to}: a slow, spinny opener is fine.', {
               wing: 'FH', move: 'me.close.BH',
               next: [opp('o2', 'block', 'top', 'med', 'me.L.BH', 'They block or chop it back to {to}.', {
-                next: [me('m3', 'loop', 'heavyTop', 'fast', 'opp.L.$openLane', 'Finish to {to}. Elbow then corner won 68% of points at elite level.')],
+                next: [me('m3', 'loop', 'heavyTop', 'fast', 'opp.L.$openLane', 'Finish to {to}.', { fact: 'Elbow then corner won 68% of points at elite level.' })],
               })],
             })],
           }),

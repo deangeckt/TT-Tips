@@ -17,6 +17,7 @@ export function collectStrings(kb: KB): SrcString[] {
   const walk = (s: Step, pid: string) => {
     add(s.text, `pattern ${pid} step ${s.id} (${s.actor === 'me' ? 'my instruction' : 'their reply'})`);
     add(s.cue, `pattern ${pid} step ${s.id} cue`);
+    add(s.fact, `pattern ${pid} step ${s.id} fact`);
     for (const t of s.p?.terms ?? []) add(t.why, `pattern ${pid} step ${s.id} likelihood reason`);
     for (const n of s.next ?? []) walk(n, pid);
   };
