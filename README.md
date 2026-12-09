@@ -2,6 +2,8 @@
 
 A table tennis tactics coach that runs in the browser, on phone or PC, in Hebrew (the default) or English.
 
+**Open it:** https://deangeckt.github.io/TT-Tips/ (works offline after the first visit; on a phone, "Add to Home screen" installs it).
+
 You answer a few questions about yourself and about an opponent. TT-Tips then draws a short game plan on the table, step by step, with the opponent's likely replies. It also gives a handful of tips, one per card.
 
 - **Plan:** a "best bet" plus two more ideas to try. Each step shows who hits, where to and with what spin. The opponent's other likely replies sit one tap away, and a collapsed "Why?" explains each choice and cites its sources.
