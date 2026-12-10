@@ -79,10 +79,17 @@ export function smoothPath(pts: Proj[]): string {
   return d;
 }
 
+/**
+ * Line caps (round, or square in retro) stick out half the stroke width past each end of every dash, so each
+ * gap shrinks by one full stroke width. The thickest line is the current ball in retro: 6 × 1.4 = 8.4.
+ * Every gap below is CAP + the gap you actually see, or the dashes merge into a solid (= topspin) line.
+ */
+const CAP = 9;
+
 /** Line style per spin family: shared by all themes so the legend means the same everywhere. */
 export function spinDash(spin: string): string | undefined {
-  if (spin === 'back' || spin === 'heavyBack' || spin === 'sideBack') return '10 7';
-  if (spin === 'none' || spin === 'float') return '2 7';
-  if (spin === 'side') return '16 5 3 5';
+  if (spin === 'back' || spin === 'heavyBack' || spin === 'sideBack') return `8 ${CAP + 8}`;
+  if (spin === 'none' || spin === 'float') return `0.1 ${CAP + 6}`; // the caps draw the dots
+  if (spin === 'side') return `14 ${CAP + 6} 0.1 ${CAP + 6}`;
   return undefined;
 }
