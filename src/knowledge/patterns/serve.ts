@@ -61,7 +61,7 @@ export const SERVE_PATTERNS: Pattern[] = [
       t('opp.weak.fhFlick', 1, '{opp}\'s FH flick is weak, so they will touch or push.'),
       t('opp.recv.drop', 0.6, '{opp} drops short: touch-short then a long push was the best serve tactic in elite data (53%).', 'zhou2022'),
       t('opp.zoneWeak.FH', 0.6, 'You marked {opp}\'s forehand side as weak.'),
-      t('pair.oppHand', 0.6, 'Opposite-handed: a short pendulum to their FH breaks away from them.', 'xiao-lefty'),
+      t('pair.oppHand', 0.6, '{hands}: a short pendulum to their FH breaks away from them.', 'xiao-lefty'),
       t('me.strong.longPush', 0.6, 'Your long push is a strength.'),
     ],
     root: me('s1', 'serve', '$spin', 'slow', 'opp.S.FH',
@@ -171,7 +171,7 @@ export const SERVE_PATTERNS: Pattern[] = [
   {
     id: 'srv-nospin-fake', kind: 'serve', title: 'Disguised no-spin: kill the floater',
     summary: 'Serve no-spin with your backspin motion. Passive receivers push it up, and you kill the 3rd ball.',
-    tags: ['shortServe', 'noSpin', 'deception', '3rdBall', 'smash'], skills: ['serve', 'smash', 'fhLoopBs'],
+    tags: ['shortServe', 'noSpin', 'deception', '3rdBall', 'smash'], skills: ['serve', 'smash', 'fhLoopBs', 'fhCounter'],
     difficulty: 2, base: 2.9, src: ['hodges-serve-receivers', 'hodges-serve-mistakes', 'lodziak-serve-combos'],
     slots: {
       t: { rules: [{ when: 'opp.recv.bhBanana', value: 'FH', why: 'serve to their forehand, away from the banana flick' }], default: 'MID' },
@@ -319,13 +319,13 @@ export const SERVE_PATTERNS: Pattern[] = [
     }),
   },
   {
-    id: 'srv-lefty-wide-fh', kind: 'serve', title: 'Pendulum wide to the opposite-hander\'s forehand',
-    summary: 'Opposite-handed matchup: a pendulum serve breaks wide to their forehand. Open crosscourt to the wide FH, then switch.',
+    id: 'srv-lefty-wide-fh', kind: 'serve', title: 'Against {oppHand}: pendulum wide to the forehand',
+    summary: '{hands}: a pendulum serve breaks wide to their forehand. Open crosscourt to the wide FH, then switch.',
     tags: ['shortServe', 'lefty', 'wideFH', 'pendulum'], skills: ['serve', 'bhRally', 'fhLoopBs'],
     difficulty: 2, base: 3.1, src: ['xiao-lefty', 'lodziak-lefty', 'fullen-lefty', 'horscroft-lefty'],
     requires: 'pair.oppHand',
     terms: [
-      t('pair.oppHand', 1, 'Opposite-handed: your pendulum serve breaks wide to their forehand.', 'xiao-lefty', 'lodziak-lefty'),
+      t('pair.oppHand', 1, '{hands}: your pendulum serve breaks wide to their forehand.', 'xiao-lefty', 'lodziak-lefty'),
       t('me.serve.shortSide', 1, 'Pendulum sidespin serves are in your repertoire.'),
       t('opp.weakFH', 0.6, '{opp}\'s forehand is the weaker wing.'),
     ],

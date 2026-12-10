@@ -129,8 +129,8 @@ export const RALLY_PATTERNS: Pattern[] = [
     }),
   },
   {
-    id: 'ral-chopper-middle', kind: 'rally', title: 'Chopper: middle, wide, pick-hit',
-    summary: 'Slow heavy loops into the middle, vary the spin, and pick-hit the higher chop.',
+    id: 'ral-chopper-middle', kind: 'rally', title: 'Chopper: middle, wide, then smash the high one',
+    summary: 'Slow heavy loops into the middle, vary the spin, and smash the first chop that comes up high.',
     tags: ['rally', 'chopper', 'middle', 'pick'], skills: ['fhLoopBs', 'smash'],
     difficulty: 2, base: 3.4, src: ['hodges-choppers', 'xiao-choppers', 'ett-chopper'],
     requires: 'opp.style.chopper',
@@ -143,7 +143,7 @@ export const RALLY_PATTERNS: Pattern[] = [
         next: [me('m2', 'loop', 'top', 'med', 'opp.L.FH', 'Loop again wide to {to}, lifting more.', {
           wing: 'FH', move: 'me.mid.BH',
           next: [opp('o2', 'chop', 'back', 'slow', 'me.L.MID', 'A higher chop floats to {to}.', {
-            next: [me('m3', 'smash', 'top', 'fast', 'opp.L.MID', 'Pick-hit: attack hard into the middle, {to}.')],
+            next: [me('m3', 'smash', 'top', 'fast', 'opp.L.MID', 'When a chop comes up high: smash it hard into the middle, {to}.')],
           })],
         })],
       })],
@@ -212,12 +212,12 @@ export const RALLY_PATTERNS: Pattern[] = [
   },
   {
     id: 'ral-bh-cross-wide-fh', kind: 'rally', title: 'Backhand crosscourt to the wide forehand',
-    summary: 'Opposite-handed: your backhand crosscourt lands on their wide forehand. Aim outside the corner, then switch.',
+    summary: '{hands}: your backhand crosscourt lands on their wide forehand. Aim outside the corner, then switch.',
     tags: ['rally', 'lefty', 'wideFH', 'bhAttack'], skills: ['bhRally'],
     difficulty: 2, base: 3.1, src: ['xiao-lefty', 'lodziak-lefty', 'horscroft-lefty'],
     requires: 'pair.oppHand',
     terms: [
-      t('pair.oppHand', 1.2, 'Attacking the opposite-hander\'s wide forehand from your backhand side is the core tactic.', 'xiao-lefty'),
+      t('pair.oppHand', 1.2, 'Against {oppHand}, attacking their wide forehand from your backhand side is the core tactic.', 'xiao-lefty'),
       t('me.strong.bhRally', 0.8, 'Your backhand is a strength in rallies.'),
       t('opp.weakFH', 0.6, '{opp}\'s forehand is the weaker wing.'),
     ],

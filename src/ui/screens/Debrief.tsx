@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'preact/hooks';
 import { debriefNext, practicePlan } from '../../engine/adjust.ts';
-import type { Feedback, FeedbackItem, Outcome, Reason } from '../../engine/types.ts';
+import { fillHands } from '../../engine/i18n.ts';
+import type { Feedback, FeedbackItem, Outcome, Profile, Reason } from '../../engine/types.ts';
 import { KNOWLEDGE } from '../../knowledge/index.ts';
 import { addFeedback, headToHead } from '../../store/storage.ts';
 import { AdjLines, Suggestions } from '../components/AdjLines.tsx';
 import { Chip, Section } from '../components/ui.tsx';
-import { kindLabel, modeLabel, t, tr, type Key } from '../i18n.ts';
+import { modeLabel, serverLabel, t, tr, type Key } from '../i18n.ts';
 import { href } from '../router.ts';
 import { getDb, myProfile, newId, profileById, update, useDb, useLearning } from '../store.ts';
 import { Missing } from './Missing.tsx';
@@ -22,7 +23,9 @@ const REASONS: { v: Reason; label: Key }[] = [
   { v: 'nerves', label: 'rNerves' },
 ];
 const patById = new Map(KNOWLEDGE.patterns.map((p) => [p.id, p]));
-const titleOf = (id: string) => (patById.get(id) ? tr(patById.get(id)!.title) : id);
+const titleOf = (id: string, me?: Profile, opp?: Profile) =>
+  patById.get(id) ? fillHands(tr(patById.get(id)!.title), me?.answers.hand, opp?.answers.hand) : id;
+const kindOf = (id: string) => patById.get(id)?.kind ?? 'rally';
 
 export function DebriefScreen({ matchId }: { matchId: string }) {
   const db = useDb();
@@ -39,6 +42,7 @@ export function DebriefScreen({ matchId }: { matchId: string }) {
     const add = (patternId: string, slotValues: Record<string, string>) => {
       if (!seen.has(patternId)) seen.set(patternId, { patternId, slotValues, used: 0 });
     };
+    for (const s of match?.seen ?? []) add(s.patternId, s.slotValues);
     for (const to of match?.timeouts ?? []) for (const b of to.before ?? []) add(b.patternId, b.slotValues);
     for (const p of match?.plan.plans ?? []) add(p.patternId, p.slotValues);
     return [...seen.values()];
@@ -93,8 +97,11 @@ export function DebriefScreen({ matchId }: { matchId: string }) {
           <h2>{t('ratePlans')}</h2>
           {items.map((it, i) => (
             <div class="fb-item" key={it.patternId}>
-              <p class="fb-title">{titleOf(it.patternId)}</p>
-              <div class="rate" role="group" aria-label={titleOf(it.patternId)}>
+              <p class="fb-title">
+                <span class={`fb-kind fb-kind--${kindOf(it.patternId)}`}>{serverLabel(kindOf(it.patternId))}</span>
+                {titleOf(it.patternId, me, opp)}
+              </p>
+              <div class="rate" role="group" aria-label={titleOf(it.patternId, me, opp)}>
                 {OUTCOMES.map((o) => (
                   <button type="button" key={o.v} class={`rate-btn rate-btn--${o.kind}${it.outcome === o.v ? ' on' : ''}`} aria-pressed={it.outcome === o.v}
                     onClick={() => rate(i, o.v)} title={t(o.label)}>
@@ -129,18 +136,20 @@ export function DebriefScreen({ matchId }: { matchId: string }) {
           <Section title={t('nextTime')}>
             <ol class="next-list">
               {result.next.next.plans.map((p) => (
-                <li key={p.patternId}><b>{p.title}</b> <span class="muted">· {modeLabel(p.mode)} · {kindLabel(p.kind)}</span></li>
+                <li key={p.patternId}><b>{p.title}</b> <span class="muted">· {serverLabel(p.kind)} · {modeLabel(p.mode)}</span></li>
               ))}
             </ol>
             <a class="btn btn--big" href={href(`vs/${opp.id}`)}>{t('nextMatch')}</a>
+            <a class="linkish" href={href(`h/${opp.id}`)}>{t('allMatchesVs', { name: opp.name })}</a>
           </Section>
           {result.practice.length > 0 && (
             <details class="drills">
-              <summary>{t('practice')} ({result.practice.length})</summary>
+              <summary>{t('practiceMine')} ({result.practice.length})</summary>
               <ul>
                 {result.practice.map((p) => (
                   <li key={p.drill.id} class="drill">
-                    <b>{tr(p.drill.title)}</b> <span class="muted">{t('minutes', { n: p.drill.minutes })} · {p.reason}</span>
+                    <b>{tr(p.drill.title)}</b> <span class="muted">· {t('minutes', { n: p.drill.minutes })}</span>
+                    <span class="hint drill-why">{p.reason}</span>
                     <ol>{p.drill.steps.map((s, i) => <li key={i}>{tr(s)}</li>)}</ol>
                   </li>
                 ))}

@@ -58,9 +58,10 @@ export function runCoverage(kb: KB, opts: CoverageOpts): CoverageStats {
       const x = p.excludes === undefined ? 0 : evalExpr(p.excludes, fm);
       if ((r ?? 0) >= 0.5 && !((x ?? 0) >= 0.5)) st.patterns[p.id].eligible++;
     }
-    mp.plans.forEach((pl, j) => {
+    mp.plans.forEach((pl) => {
       st.patterns[pl.patternId].shown++;
-      if (j === 0) st.patterns[pl.patternId].rank1++;
+      // a best bet: the top serve plan, or the overall top plan when that is another kind
+      if (pl.mode === 'best') st.patterns[pl.patternId].rank1++;
       st.maxWhyLines = Math.max(st.maxWhyLines, pl.why.length);
       for (const w of pl.why) st.maxWhyChars = Math.max(st.maxWhyChars, w.text.length);
       const pat = patById.get(pl.patternId)!;
@@ -102,7 +103,9 @@ export function runCoverage(kb: KB, opts: CoverageOpts): CoverageStats {
     const rank1GivenElig = s.eligible ? s.rank1 / s.eligible : 0;
     if (s.eligible === 0 || (shownGivenElig < L.deadShown && s.shown / opts.n < 0.02)) {
       st.flags.push(`DEAD pattern ${id} (shown in ${(100 * shownGivenElig).toFixed(1)}% of eligible matchups)`);
-    } else if (rank1GivenElig < L.deadRank1) {
+    } else if (s.rank1 + 2 * Math.sqrt(s.rank1) + 1 < L.deadRank1 * s.eligible) {
+      // flag only when the count is clearly below the limit: a pattern eligible 77 times is expected to be
+      // the best bet 0.3 times at the limit, so 0 says nothing (an upper bound of about 2 standard errors, +1 for 0)
       st.flags.push(`NEVER-RANK1 pattern ${id} (best bet in ${(100 * rank1GivenElig).toFixed(2)}% of eligible matchups)`);
     }
     if (s.shown / opts.n > L.dominant) st.flags.push(`DOMINANT pattern ${id} (shown ${(100 * s.shown / opts.n).toFixed(1)}%)`);

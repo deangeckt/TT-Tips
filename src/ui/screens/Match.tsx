@@ -65,10 +65,15 @@ export function MatchScreen({ oppId }: { oppId: string }) {
     return lastFb ? debriefNext(lastFb, base).next : recommend(base);
   }, [me, opp, learning, lastFb, match?.id, match?.plan.reroll, match?.shown, match?.timeouts?.length]);
 
-  // keep the stored snapshot in step with what is shown (the debrief rates exactly these plans)
+  // keep the stored snapshot in step with what is shown, and remember every plan shown (the debrief rates all of them)
   useEffect(() => {
-    if (match && plan && JSON.stringify(plan) !== JSON.stringify(match.plan)) {
-      update((d) => addMatch(d, { ...match, plan }));
+    if (!match || !plan) return;
+    const seen = [...(match.seen ?? [])];
+    for (const p of plan.plans) {
+      if (!seen.some((s) => s.patternId === p.patternId)) seen.push({ patternId: p.patternId, slotValues: p.slotValues });
+    }
+    if (JSON.stringify(plan) !== JSON.stringify(match.plan) || seen.length !== (match.seen ?? []).length) {
+      update((d) => addMatch(d, { ...match, plan, seen }));
     }
   }, [plan]);
 

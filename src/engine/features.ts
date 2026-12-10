@@ -52,8 +52,8 @@ export function featureQuestion(key: FeatureKey): keyof Answers | undefined {
   return map[head];
 }
 
-const BH_SHOTS: Shot[] = ['bhLoopBs', 'bhRally', 'bhBlock', 'bhBanana'];
-const FH_SHOTS: Shot[] = ['fhLoopBs', 'fhRally', 'fhBlock', 'fhFlick'];
+const BH_SHOTS: Shot[] = ['bhLoopBs', 'bhRally', 'bhCounter', 'bhBlock', 'bhBanana'];
+const FH_SHOTS: Shot[] = ['fhLoopBs', 'fhRally', 'fhCounter', 'fhBlock', 'fhFlick'];
 
 function rubberClass(r: Answers['fhRubber'] | 'none'): RubberClass {
   if (r === 'lpSponge') return 'lp';
@@ -134,10 +134,15 @@ export function playerFeatures(side: Side, a: Answers): FeatureMap {
     for (const l of LANES) set(`zoneWeak.${l}`, a.weakZones.some((z) => z.endsWith(`.${l}`)) ? 1 : 0);
     for (const d of DEPTHS) set(`zoneWeak.${d}`, a.weakZones.some((z) => z.startsWith(`${d}.`)) ? 1 : 0);
   }
-  if (a.serves) {
-    for (const s of SERVES) set(`serve.${s}`, a.serves.includes(s) ? 1 : 0);
-    set('serveShortAny', a.serves.some((s) => ['shortBack', 'shortNo', 'shortSide', 'revPendulum', 'tomahawk'].includes(s)) ? 1 : 0);
-    set('serveLongAny', a.serves.some((s) => ['longFastBH', 'longFastMID'].includes(s)) ? 1 : 0);
+  const serves = a.serves || a.favServe ? [...new Set([...(a.serves ?? []), ...(a.favServe ? [a.favServe] : [])])] : undefined;
+  if (serves) {
+    // a favourite serve alone says which serve they use, not which ones they don't
+    const known = a.serves !== undefined;
+    for (const s of SERVES) if (known || serves.includes(s)) set(`serve.${s}`, serves.includes(s) ? 1 : 0);
+    const short = serves.some((s) => ['shortBack', 'shortNo', 'shortSide', 'revPendulum', 'tomahawk'].includes(s));
+    const long = serves.some((s) => ['longFastBH', 'longFastMID'].includes(s));
+    if (known || short) set('serveShortAny', short ? 1 : 0);
+    if (known || long) set('serveLongAny', long ? 1 : 0);
   }
   if (a.shortReceive) {
     for (const r of RECEIVES) set(`recv.${r}`, a.shortReceive.includes(r) ? 1 : 0);

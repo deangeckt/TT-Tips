@@ -4,7 +4,9 @@ import { SANDBOX, update, useDb } from './store.ts';
 import { useTheme } from './themes/index.ts';
 import { applyLang, DEFAULT_LANG, t } from './i18n.ts';
 import { DebriefScreen } from './screens/Debrief.tsx';
+import { HistoryScreen } from './screens/History.tsx';
 import { Home } from './screens/Home.tsx';
+import { PracticeScreen } from './screens/Practice.tsx';
 import { MatchScreen } from './screens/Match.tsx';
 import { Playbook } from './screens/Playbook.tsx';
 import { SettingsScreen } from './screens/Settings.tsx';
@@ -32,6 +34,8 @@ export function App() {
     case 'match': screen = <MatchScreen key={`${route.oppId}:${lang}`} oppId={route.oppId} />; break;
     case 'timeout': screen = <TimeoutScreen key={`${route.oppId}:${lang}`} oppId={route.oppId} />; break;
     case 'debrief': screen = <DebriefScreen key={`${route.matchId}:${lang}`} matchId={route.matchId} />; break;
+    case 'history': screen = <HistoryScreen key={`${route.oppId}:${route.matchId}:${route.patternId}:${lang}`} {...route} />; break;
+    case 'practice': screen = <PracticeScreen key={lang} />; break;
     case 'playbook': screen = <Playbook key={lang} />; break;
     case 'settings': screen = <SettingsScreen />; break;
     default: screen = <Home />;

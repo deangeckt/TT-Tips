@@ -108,6 +108,49 @@ describe('recommend', () => {
     expect(mp.plans.map((p) => p.patternId)).not.toContain(excluded);
   });
 
+  it('a plan on my serve always comes first, as a best bet, even when another kind scores higher', () => {
+    for (const name of OPP_PERSONAS) {
+      // push every receive plan far above the rest
+      const boosts = { patterns: Object.fromEntries(KNOWLEDGE.patterns.filter((p) => p.kind === 'receive').map((p) => [p.id, 6])) };
+      for (const reroll of [0, 1]) {
+        const mp = run(persona(name), { boosts, reroll });
+        expect(mp.plans[0].kind, name).toBe('serve');
+        expect(mp.plans[0].mode, name).toBe('best');
+        // first view: the receive plan that scored highest is a second best bet
+        if (reroll === 0) expect(mp.plans[1], name).toMatchObject({ kind: 'receive', mode: 'best' });
+      }
+    }
+  });
+
+  it('plans that worked stay on top of 3 fresh ones (5 at most), with my serve still first', () => {
+    const opp = persona('lp-blocker');
+    const keep = KNOWLEDGE.patterns.filter((p) => p.kind !== 'serve').slice(0, 1).map((p) => p.id);
+    const mp = run(opp, { pinned: keep });
+    expect(mp.plans.length).toBe(4);
+    expect(mp.plans[0].kind).toBe('serve');
+    expect(mp.plans.filter((p) => p.mode === 'pinned').map((p) => p.patternId)).toEqual(keep);
+    const many = run(opp, { pinned: KNOWLEDGE.patterns.filter((p) => p.kind !== 'serve').map((p) => p.id) });
+    expect(many.plans.length).toBe(5);
+    expect(many.plans[0].kind).toBe('serve');
+  });
+
+  it("their favourite serve: a receive plan opens with it, and plans for that serve length rank higher", () => {
+    for (const name of OPP_PERSONAS) for (const fav of ['shortBack', 'longFastBH'] as const) {
+      const base = persona(name);
+      const mp = run({ ...base, answers: { ...base.answers, favServe: fav } });
+      const rcv = mp.plans.find((p) => p.kind === 'receive');
+      expect(rcv, `${name} ${fav}`).toBeDefined();
+      expect(mp.plans[0].kind, name).toBe('serve');
+      if (rcv!.root.text.startsWith('Their favourite serve')) {
+        expect(rcv!.root.tile.row, `${name} ${fav}`).toBe(fav === 'shortBack' ? 'S' : 'L');
+        expect(rcv!.why.some((w) => /favourite serve/.test(w.text)), name).toBe(true);
+      }
+    }
+    // a long-serve receive plan exists, so a long favourite serve must bring it in
+    const mp = run({ ...persona('fast-looper'), answers: { ...persona('fast-looper').answers, favServe: 'longFastBH' } });
+    expect(mp.plans.find((p) => p.kind === 'receive')!.root.text).toMatch(/^Their favourite serve: long fast to the backhand/);
+  });
+
   it('the engine does not use Math.random or Date.now', async () => {
     const { readdirSync, readFileSync } = await import('node:fs');
     for (const f of readdirSync('src/engine')) {

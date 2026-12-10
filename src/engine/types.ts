@@ -9,7 +9,9 @@ export type Rubber = 'inv' | 'sp' | 'lpSponge' | 'lpOX' | 'anti';
 export type Style = 'looper' | 'fhAttacker' | 'blocker' | 'pipsHitter' | 'allround' | 'chopper' | 'pusher';
 export type Shot =
   | 'fhLoopBs' | 'bhLoopBs' | 'fhRally' | 'bhRally' | 'fhBlock' | 'bhBlock'
-  | 'shortPush' | 'longPush' | 'fhFlick' | 'bhBanana' | 'smash' | 'chop' | 'serve' | 'footwork';
+  | 'shortPush' | 'longPush' | 'fhFlick' | 'bhBanana' | 'smash' | 'chop' | 'serve' | 'footwork'
+  /** counter-hit / drive: a firm, flat forward stroke with little spin (Hebrew: קונטרה) */
+  | 'fhCounter' | 'bhCounter';
 export type ServeType =
   | 'shortBack' | 'shortNo' | 'shortSide' | 'revPendulum' | 'halfLong' | 'longFastBH' | 'longFastMID' | 'tomahawk';
 export type ReceiveType = 'pushLong' | 'drop' | 'bhBanana' | 'fhFlick';
@@ -23,7 +25,7 @@ export const RUBBERS: readonly Rubber[] = ['inv', 'sp', 'lpSponge', 'lpOX', 'ant
 export const STYLES: readonly Style[] = ['looper', 'fhAttacker', 'blocker', 'pipsHitter', 'allround', 'chopper', 'pusher'];
 export const SHOTS: readonly Shot[] = [
   'fhLoopBs', 'bhLoopBs', 'fhRally', 'bhRally', 'fhBlock', 'bhBlock',
-  'shortPush', 'longPush', 'fhFlick', 'bhBanana', 'smash', 'chop', 'serve', 'footwork',
+  'shortPush', 'longPush', 'fhFlick', 'bhBanana', 'smash', 'chop', 'serve', 'footwork', 'fhCounter', 'bhCounter',
 ];
 export const SERVES: readonly ServeType[] = [
   'shortBack', 'shortNo', 'shortSide', 'revPendulum', 'halfLong', 'longFastBH', 'longFastMID', 'tomahawk',
@@ -44,6 +46,8 @@ export interface Answers {
   /** RELATIVE to that player (FH/elbow/BH), never screen tiles. */
   weakZones?: ZoneKey[];
   serves?: ServeType[];
+  /** opponents only: the serve they use most against me */
+  favServe?: ServeType;
   shortReceive?: ReceiveType[];
   distance?: Distance;
   mobility?: 1 | 2 | 3;
@@ -336,6 +340,8 @@ export interface MatchRecord {
   timeouts?: { at: number; problems: Problem[]; before?: { patternId: string; slotValues: Record<string, string> }[] }[];
   /** pattern ids already shown in this match ("Another idea" nudges away from them) */
   shown?: string[];
+  /** every plan shown in this match, in order (the debrief rates all of them) */
+  seen?: { patternId: string; slotValues: Record<string, string> }[];
 }
 
 export interface Counts {

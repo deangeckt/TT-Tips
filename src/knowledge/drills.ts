@@ -28,9 +28,18 @@ export const DRILLS: Drill[] = [
     src: ['hodges-block-footwork'],
   },
   {
-    id: 'drill-falkenberg', shots: ['footwork', 'fhRally'], title: 'Falkenberg footwork', minutes: 10,
+    id: 'drill-falkenberg', shots: ['footwork', 'fhRally'], title: '3-point footwork (the "Falkenberg")', minutes: 10,
     steps: ['Backhand from the BH corner → step-around forehand from the BH corner → forehand from the wide FH. Repeat.'],
     src: ['hodges-step-around'],
+  },
+  {
+    id: 'drill-counter', shots: ['fhCounter', 'bhCounter'], title: 'Counter-hitting (contra), then topspin', minutes: 10,
+    steps: [
+      'FH–FH counter-hit crosscourt: flat, firm drives with little spin, close to the table.',
+      'Then BH–BH counter-hit, then one player switches to the elbow every 4th ball.',
+      'Finish with topspin: one counter-hit, then topspin, keeping the same rhythm.',
+    ],
+    src: ['hodges-elbow-drill'],
   },
   {
     id: 'drill-elbow', shots: ['footwork', 'bhRally', 'fhRally'], title: 'The elbow drill', minutes: 10,

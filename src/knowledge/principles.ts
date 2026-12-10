@@ -101,7 +101,7 @@ export const PRINCIPLES: Principle[] = [
   P({ id: 'chop-no-medium', kind: 'avoid', topic: 'chop-steady', base: 3.6, when: 'opp.style.chopper', src: ['xiao-choppers'],
     text: 'Don\'t feed steady medium-pace loops to the corners. Choppers move well from side to side.', because: 'Medium loops to the corners are the chopper\'s comfort zone.' }),
   P({ id: 'chop-no-smash-low', kind: 'avoid', topic: 'chop-smash', base: 3.5, when: 'opp.style.chopper', src: ['hodges-choppers'],
-    text: 'Don\'t smash good low chops. Pick-hit only the high ones, and push or loop in between.', because: 'Low heavy chops punish rushed attacks.' }),
+    text: 'Don\'t smash good low chops. Smash only the high ones, and push or loop in between.', because: 'Low heavy chops punish rushed attacks.' }),
   P({ id: 'chop-vary', kind: 'do', topic: 'chop-vary', base: 3.5, when: 'opp.style.chopper', src: ['hodges-dummy', 'ett-chopper'],
     text: 'Vary your loops: heavy ones, then dummy (no-spin) loops with the same motion. Light loops bring back floaty chops.',
     because: 'Choppers live on reading your spin.' }),
@@ -126,16 +126,16 @@ export const PRINCIPLES: Principle[] = [
 
   // ---------- handedness ----------
   P({ id: 'hand-geometry', kind: 'do', topic: 'hand-geometry', base: 3.9, when: 'pair.oppHand', src: ['hodges-lefty', 'xiao-lefty'],
-    text: 'Opposite-handed: your usual crosscourt ball to their backhand now goes to their forehand. Their wide forehand is crosscourt from YOUR backhand.',
+    text: '{hands}: your usual crosscourt ball to their backhand now goes to their forehand. Their wide forehand is crosscourt from YOUR backhand.',
     because: 'You and {opp} play with different hands.', target: ['opp.L.FH'] }),
   P({ id: 'hand-no-long-push-bh', kind: 'avoid', topic: 'hand-push', base: 3.6, when: 'pair.oppHand', src: ['fullen-lefty'],
-    text: 'Don\'t push long to the opposite-hander\'s backhand. They loop it hard into your corners.', because: 'Opposite-handed matchup.',
+    text: 'Against {oppHand}, don\'t push long to their backhand. They loop it hard into your corners.', because: '{hands}.',
     avoid: ['opp.L.BH'], forbid: { stroke: ['push'], to: ['opp.L.BH'] } }),
   P({ id: 'hand-receive', kind: 'do', topic: 'hand-receive', base: 3.5, when: 'pair.oppHand', src: ['xiao-lefty', 'horscroft-lefty'],
     text: 'When receiving, stand nearer the middle. Their pendulum serves break the other way, and they serve long to both corners.',
-    because: 'Opposite-handed serves curve the "wrong" way.' }),
+    because: 'Serves from {oppHand} curve the "wrong" way.' }),
   P({ id: 'hand-fake-line', kind: 'do', topic: 'hand-fake', base: 3.4, when: 'pair.oppHand', src: ['hodges-lefty'],
-    text: 'Fake down the line, then go crosscourt.', because: 'Opposite-handers expect your ball down the line to their forehand.' }),
+    text: 'Fake down the line, then go crosscourt.', because: '{OppHand} expects your ball down the line to their forehand.' }),
 
   // ---------- blockers / loopers ----------
   P({ id: 'blk-deep', kind: 'do', topic: 'blk-depth', base: 3.8, when: 'opp.style.blocker', src: ['letts-blocker'],

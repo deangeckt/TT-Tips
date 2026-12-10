@@ -86,8 +86,23 @@ const EN = {
   nextTime: 'Next time, start with',
   nextMatch: 'Next match',
   practice: 'Practice',
+  practiceMine: 'Drills for your weak shots',
   minutes: '{n} min',
   whatToChange: 'What to change',
+  allMatchesVs: 'All matches vs {name}',
+
+  myServe: 'My serve',
+  theirServe: 'Their serve',
+  rallyPlan: 'Rally',
+  pastMatches: 'Past matches',
+  toPlan: 'To the match plan',
+  continueMatch: 'Back to the match',
+  historyHint: 'Tap a plan to see it on the table.',
+  toRemember: 'To remember',
+  planGone: 'This plan is no longer in the app.',
+  trainTitle: 'Training plan',
+  trainHint: 'Drills for your weak shots and for what you couldn\'t execute in matches. Updated after every match.',
+  drillsN: '{n} drills',
 
   newOpp: 'New opponent',
   editName: 'Edit {name}',
@@ -178,7 +193,7 @@ const HE: Record<Key, string> = {
   myProfile: 'הפרופיל שלי',
   allPlays: 'כל המהלכים',
   backupBanner: 'הנתונים נשמרים רק במכשיר הזה.',
-  backupNow: 'לגבות',
+  backupNow: 'תגבה',
   record: '{w} נצ׳ · {l} הפ׳',
   notMuchKnown: 'עוד לא ידוע הרבה',
 
@@ -205,7 +220,7 @@ const HE: Record<Key, string> = {
   prevTip: 'טיפ קודם',
   nextTip: 'טיפ הבא',
   tipDo: 'כדאי',
-  tipAvoid: 'להימנע',
+  tipAvoid: 'הימנע',
   quickQuestion: 'שאלה קצרה',
   preparing: 'מכינים תוכנית…',
   fast: 'מהיר',
@@ -214,8 +229,8 @@ const HE: Record<Key, string> = {
   timeoutTitle: 'פסק זמן',
   whatsWrong: 'מה לא עובד?',
   backToPlan: 'חזרה לתוכנית',
-  noFix: 'אין תיקון ספציפי. לנסות את התוכנית הבאה.',
-  updateProfile: 'לעדכן פרופיל',
+  noFix: 'אין תיקון ספציפי. נסה את התוכנית הבאה.',
+  updateProfile: 'עדכן פרופיל',
 
   debriefTitle: 'איך היה?',
   won: 'ניצחתי',
@@ -233,11 +248,26 @@ const HE: Record<Key, string> = {
   addNote: '+ הערה',
   notePh: 'משהו לזכור עליהם?',
   recordVs: 'מאזן מול {name}: {w} נצ׳ · {l} הפ׳',
-  nextTime: 'בפעם הבאה, להתחיל עם',
+  nextTime: 'בפעם הבאה, התחל עם',
   nextMatch: 'למשחק הבא',
   practice: 'אימון',
+  practiceMine: 'תרגילים לחולשות שלך',
   minutes: '{n} דק׳',
   whatToChange: 'מה לשנות',
+  allMatchesVs: 'כל המשחקים מול {name}',
+
+  myServe: 'ההגשה שלי',
+  theirServe: 'ההגשה של היריב',
+  rallyPlan: 'ראלי',
+  pastMatches: 'משחקים קודמים',
+  toPlan: 'לתוכנית המשחק',
+  continueMatch: 'חזרה למשחק',
+  historyHint: 'לחץ על תוכנית כדי לראות אותה על השולחן.',
+  toRemember: 'לזכור',
+  planGone: 'התוכנית הזו כבר לא קיימת באפליקציה.',
+  trainTitle: 'תוכנית אימון',
+  trainHint: 'תרגילים לחולשות שלך ולמה שלא הצלחת לבצע במשחקים. מתעדכנת אחרי כל משחק.',
+  drillsN: '{n} תרגילים',
 
   newOpp: 'יריב חדש',
   editName: 'עריכת {name}',
@@ -246,11 +276,11 @@ const HE: Record<Key, string> = {
   nameQOpp: 'מול מי המשחק?',
   namePhMe: 'שם',
   namePhOpp: 'שם או כינוי',
-  nameHint: 'לענות על מה שידוע. "לא ידוע" זה בסדר.',
+  nameHint: 'ענה על מה שידוע. "לא ידוע" זה בסדר.',
   dontKnow: 'לא ידוע',
   skip: 'דילוג',
   moreDetails: 'עוד פרטים (רשות)',
-  changeAnswer: 'לשנות תשובה',
+  changeAnswer: 'שנה תשובה',
   saveAndPlan: 'שמירה ולתוכנית',
   reallyDelete: 'למחוק את {name} ואת ההיסטוריה?',
   nothingYet: 'עוד לא מולא כלום.',
@@ -286,7 +316,7 @@ const HE: Record<Key, string> = {
   reallyDeleteAll: 'בטוח למחוק הכול?',
   deletedAll: 'כל הנתונים נמחקו.',
   backupHas: 'בגיבוי: {p} פרופילים, {m} משחקים, {f} סיכומים.',
-  replaceData: 'להחליף את הנתונים שלי בגיבוי',
+  replaceData: 'החלף את הנתונים שלי בגיבוי',
   restored: 'הגיבוי שוחזר.',
   badFile: 'לא ניתן לקרוא את הקובץ.',
   sourcesTitle: 'מאיפה העצות',
@@ -294,7 +324,7 @@ const HE: Record<Key, string> = {
 
   playsTitle: 'כל המהלכים',
   all: 'הכול',
-  playsHint: 'ללחוץ על מהלך כדי לראות אותו על השולחן.',
+  playsHint: 'לחץ על מהלך כדי לראות אותו על השולחן.',
 
   missingMe: 'קודם, כמה שאלות עליך.',
   createProfile: 'יצירת פרופיל',
@@ -321,11 +351,14 @@ export { tr } from '../engine/i18n.ts';
 
 // Labels for enums used across screens.
 export const modeLabel = (m: 'best' | 'explore' | 'pinned'): string =>
-  getLang() === 'he' ? { best: 'הכי מומלץ', explore: 'שווה לנסות', pinned: 'להמשיך' }[m] : { best: 'Best bet', explore: 'Worth a try', pinned: 'Keep doing' }[m];
+  getLang() === 'he' ? { best: 'הכי מומלץ', explore: 'שווה לנסות', pinned: 'המשך' }[m] : { best: 'Best bet', explore: 'Worth a try', pinned: 'Keep doing' }[m];
 export const kindLabel = (k: string): string =>
   (getLang() === 'he'
-    ? { serve: 'הגשה', receive: 'החזרה', rally: 'ראלי', mind: 'ראש' }
+    ? { serve: 'הגשה', receive: 'קבלה', rally: 'ראלי', mind: 'ראש' }
     : { serve: 'Serve', receive: 'Receive', rally: 'Rally', mind: 'Mind' } as Record<string, string>)[k] ?? k;
+/** Who serves in a plan: "serve" plans start with my serve, "receive" plans with theirs. */
+export const serverLabel = (k: string): string =>
+  k === 'serve' ? t('myServe') : k === 'receive' ? t('theirServe') : t('rallyPlan');
 export const spinLabel = (s: string): string =>
   (getLang() === 'he'
     ? { back: 'בקספין', heavyBack: 'בקספין כבד', top: 'טופספין', heavyTop: 'טופספין כבד', side: 'ספין צדדי', sideBack: 'צדדי-אחורי', sideTop: 'צדדי-עליון', none: 'בלי ספין', float: 'כדור מת' }
@@ -334,7 +367,7 @@ export const spinLabel = (s: string): string =>
 const PROBLEM_HE: Record<string, string> = {
   servesAttacked: 'תוקפים לי את ההגשות',
   cantReadServe: 'קשה לי לקרוא את ההגשה שלהם',
-  pushedIntoLoop: 'הפוש הארוך שלי נגמר בלופ שלהם',
+  pushedIntoLoop: 'על הפוש הארוך שלי הם משחקים טופספין',
   thirdBallMiss: 'הכדור השלישי שלי לא נכנס',
   attacksBlocked: 'ההתקפות שלי חוזרות בבלוק',
   outRallied: 'הם מנצחים בראלי טופספין',

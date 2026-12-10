@@ -140,13 +140,13 @@ export const RECEIVE_PATTERNS: Pattern[] = [
     }),
   },
   {
-    id: 'rcv-lefty-drop-fh', kind: 'receive', title: 'Opposite-hander: drop to their forehand',
-    summary: 'Against an opposite-hander, don\'t push long to their backhand. Drop short to their forehand, then loop to the wide FH.',
+    id: 'rcv-lefty-drop-fh', kind: 'receive', title: 'Against {oppHand}: short to their forehand',
+    summary: 'Against {oppHand}, don\'t push long to their backhand. Drop short to their forehand, then loop to the wide FH.',
     tags: ['shortReceive', 'lefty', 'drop', 'wideFH'], skills: ['shortPush', 'bhRally'],
     difficulty: 2, base: 3.0, src: ['fullen-lefty', 'xiao-lefty', 'lodziak-lefty'],
     requires: 'pair.oppHand',
     terms: [
-      t('pair.oppHand', 1, 'Opposite-handed: a long push to their BH gets looped hard into your corners.', 'fullen-lefty'),
+      t('pair.oppHand', 1, '{hands}: a long push to their BH gets looped hard into your corners.', 'fullen-lefty'),
       t('me.strong.shortPush', 0.6, 'Your short push is a strength.'),
     ],
     root: opp('o0', 'serve', 'sideBack', 'slow', 'me.S.MID', 'They serve short to {to}.', {

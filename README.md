@@ -6,9 +6,11 @@ A table tennis tactics coach that runs in the browser, on phone or PC, in Hebrew
 
 You answer a few questions about yourself and about an opponent. TT-Tips then draws a short game plan on the table, step by step, with the opponent's likely replies. It also gives a handful of tips, one per card.
 
-- **Plan:** a "best bet" plus two more ideas to try. Each step shows who hits, where to and with what spin. The opponent's other likely replies sit one tap away, and a collapsed "Why?" explains each choice and cites its sources.
+- **Plan:** a "best bet" on your own serve, always first, plus more ideas to try (a second best bet when another kind of plan scores higher). Each plan says who serves. If you know the opponent's favourite serve, the plans for receiving start with it. Each step shows who hits, where to and with what spin. The opponent's other likely replies sit one tap away, and a collapsed "Why?" explains each choice and cites its sources.
 - **Timeout:** tap what's going wrong to get two or three quick fixes. Back on the plan screen, the plans are adjusted to match.
-- **Match over:** rate each plan with one tap. TT-Tips learns what works for you against this opponent and suggests what to start with next time, plus drills for the shots that let you down.
+- **Match over:** rate every plan you saw with one tap. TT-Tips learns what works for you against this opponent and suggests what to start with next time: what worked stays ("keep doing"), on top of fresh ideas.
+- **History:** after a first match, tapping an opponent shows your past matches against them (read-only): the result, your note, and how each plan went. Tap a plan to see it on the table again.
+- **Training plan:** on the home page, drills for your weak shots and for the shots you couldn't execute in matches. It updates after every match.
 
 All data stays on the device (localStorage), and the app works offline as a PWA. Back it up from Settings → More settings.
 
@@ -17,7 +19,7 @@ All data stays on the device (localStorage), and the app works offline as a PWA.
 ```bash
 npm install
 npm run new        # http://localhost:5180: an empty app, exactly what a new user sees
-npm run mock       # http://localhost:5181: you plus 11 example opponents (src/mock/mock.ts)
+npm run mock       # http://localhost:5181: you plus 11 example opponents and 2 past matches (src/mock/mock.ts)
 npm run dev        # http://localhost:5173: your own data, kept between runs
 npm test
 npm run build      # static site in dist/ (never includes the mock data)

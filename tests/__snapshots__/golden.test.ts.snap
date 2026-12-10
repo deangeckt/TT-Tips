@@ -99,7 +99,7 @@ PLAN 3 · Worth a try · Elbow first, then the corner   [rally]
             YOU (R)
 
 GENERAL TIPS
-  ✓ DO: Opposite-handed: your usual crosscourt ball to their backhand now goes to their forehand. Their wide forehand is crosscourt from YOUR backhand.
+  ✓ DO: Right-hander vs left-hander: your usual crosscourt ball to their backhand now goes to their forehand. Their wide forehand is crosscourt from YOUR backhand.
       why: You and Anti Anna play with different hands.
   ✓ DO: Serve deep to the anti side, as close to the end line as you can. Anti can hardly attack it.
       why: Anti Anna uses anti-spin.
@@ -179,14 +179,14 @@ PLAN 2 · Worth a try · Heavy deep push, then counter   [receive]
          BH     MID      FH   
             YOU (R)
 
-PLAN 3 · Worth a try · Chopper: middle, wide, pick-hit   [rally]
-  Slow heavy loops into the middle, vary the spin, and pick-hit the higher chop.
+PLAN 3 · Worth a try · Chopper: middle, wide, then smash the high one   [rally]
+  Slow heavy loops into the middle, vary the spin, and smash the first chop that comes up high.
   chance it pays off ≈ 51% (you execute 85% × works vs them 60%)
   [m1] YOU: Slow, heavy loop into the middle, their long middle (elbow) (8).
     ↳ IF 100%: A heavy chop comes to your long backhand (7).
       [m2] YOU: Loop again wide to their long forehand (7), lifting more.
         ↳ IF 100%: A higher chop floats to your long middle (elbow) (8).
-          [m3] YOU: Pick-hit: attack hard into the middle, their long middle (elbow) (8).
+          [m3] YOU: When a chop comes up high: smash it hard into the middle, their long middle (elbow) (8).
   Why?
    + The middle is the weakest spot for nearly all choppers.
             OPPONENT (R)
@@ -424,14 +424,14 @@ PLAN 3 · Worth a try · Elbow first, then the corner   [rally]
             YOU (R)
 
 GENERAL TIPS
-  ✓ DO: Opposite-handed: your usual crosscourt ball to their backhand now goes to their forehand. Their wide forehand is crosscourt from YOUR backhand.
+  ✓ DO: Right-hander vs left-hander: your usual crosscourt ball to their backhand now goes to their forehand. Their wide forehand is crosscourt from YOUR backhand.
       why: You and Lefty Leo play with different hands.
   ✓ DO: Pin their weak backhand. To move them, switch to the elbow, not the wide forehand: their forehand is a weapon.
       why: Lefty Leo's backhand is weak but their forehand is strong.
   ✕ AVOID: Don't feed their forehand: it's their weapon. Start rallies to the backhand or the elbow.
       why: Lefty Leo's forehand is the big threat.
-  ✕ AVOID: Don't push long to the opposite-hander's backhand. They loop it hard into your corners.
-      why: Opposite-handed matchup.
+  ✕ AVOID: Against a left-hander, don't push long to their backhand. They loop it hard into your corners.
+      why: Right-hander vs left-hander.
   ✕ AVOID: Don't serve long to a strong looper. Keep serves short or half-long, and low.
       why: Lefty Leo loops long serves."
 `;
@@ -673,7 +673,7 @@ exports[`golden plans > pusher 1`] = `
    + Passive pushers float a disguised no-spin serve.
    + Short no-spin serves are in your repertoire.
    + Steady Steve receives short serves passively.
-   · Target: after the elbow, finish to their weaker forehand.
+   · Target: after the ball to the elbow, finish to their forehand, the weaker wing.
             OPPONENT (R)
          FH     MID      BH   
       +-------+-------+-------+
@@ -703,7 +703,7 @@ PLAN 2 · Worth a try · Loop their long serve   [receive]
         [m2b] YOU: Counter to their long middle (elbow) (8), staying half a step back.
   Why?
    + Your FH topspin is a strength.
-   · Target: after the elbow, finish to their weaker forehand.
+   · Target: after the ball to the elbow, finish to their forehand, the weaker wing.
    ? Unknown: Which serves do they use?
             OPPONENT (R)
          FH     MID      BH   
@@ -736,7 +736,7 @@ PLAN 3 · Worth a try · Three steady topspins   [rally]
    + Steady Steve is weak in BH topspin rallies.
    + Steady Steve is weak in FH topspin rallies.
    · Target: the elbow (crossover point) is the default weak spot for most players.
-   · Target: after the elbow, finish to their weaker forehand.
+   · Target: after the ball to the elbow, finish to their forehand, the weaker wing.
             OPPONENT (R)
          FH     MID      BH   
       +-------+-------+-------+

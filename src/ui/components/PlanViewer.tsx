@@ -4,7 +4,7 @@ import { buildScene, type SceneTile } from '../../engine/scene.ts';
 import type { Distance, Hand, PlanOut, RStep } from '../../engine/types.ts';
 import { SOURCES } from '../../knowledge/sources.ts';
 import { Court, courtReach } from '../court/Court.tsx';
-import { kindLabel, modeLabel, spinLabel, t } from '../i18n.ts';
+import { modeLabel, serverLabel, spinLabel, t } from '../i18n.ts';
 import type { Theme } from '../themes/types.ts';
 import { Typewriter } from './Typewriter.tsx';
 import { Chev, pct, stripNumbers, TileText } from './ui.tsx';
@@ -71,7 +71,7 @@ function WhyPanel({ plan, cue, fact }: { plan: PlanOut; cue?: string; fact?: str
         {plan.assumptions.map((a, i) => <li key={`a${i}`} class="why-assume"><span class="why-sign" aria-hidden="true">?</span>{a}</li>)}
       </ul>
       {/* no chance without an opponent ("All plays" shows a play on its own) */}
-      <p class="why-small">{plan.mean > 0 ? `${t('chance', { p: pct(plan.mean) })} · ` : ''}{kindLabel(plan.kind)}</p>
+      <p class="why-small">{plan.mean > 0 ? `${t('chance', { p: pct(plan.mean) })} · ` : ''}{serverLabel(plan.kind)}</p>
       <p class="why-small">{t('legend')}</p>
       {srcs.length > 0 && (
         <p class="why-small">
@@ -118,7 +118,7 @@ export function PlanViewer({ plans, ctx, theme, tileNumbers, reduced, marks, onM
           <button type="button" class="icon-btn" onClick={() => showPlan(pi - 1)} disabled={pi === 0} aria-label={t('prevPlan')}><Chev dir="prev" /></button>
         )}
         <div class="pager-mid">
-          {multi && <span class="pager-n">{t('planOf', { n: pi + 1, m: plans.length })} · {modeLabel(plan.mode)}</span>}
+          {multi && <span class="pager-n">{t('planOf', { n: pi + 1, m: plans.length })} · {modeLabel(plan.mode)} · {serverLabel(plan.kind)}</span>}
           <b class="pager-title">{plan.title}</b>
         </div>
         {multi && (last && onMore

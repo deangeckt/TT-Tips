@@ -2,6 +2,7 @@ import { useMemo, useState } from 'preact/hooks';
 import { buildFeatures } from '../../engine/features.ts';
 import { fillNames } from '../../engine/recommend.ts';
 import { makeCtx, resolveSlots, resolveTree } from '../../engine/slots.ts';
+import { fillHands } from '../../engine/i18n.ts';
 import type { Answers, Hand, Kind, Pattern, PlanOut, Profile } from '../../engine/types.ts';
 import { KNOWLEDGE } from '../../knowledge/index.ts';
 import { PlanViewer } from '../components/PlanViewer.tsx';
@@ -30,7 +31,7 @@ function demoPlan(p: Pattern, me: Profile, oppName: string): { plan: PlanOut; op
     const slots = resolveSlots(p, ctx);
     if (!slots) continue;
     const plan: PlanOut = {
-      patternId: p.id, kind: p.kind, title: tr(p.title), summary: fillNames(tr(p.summary), ctx), root: resolveTree(p, slots.values, ctx),
+      patternId: p.id, kind: p.kind, title: fillNames(tr(p.title), ctx), summary: fillNames(tr(p.summary), ctx), root: resolveTree(p, slots.values, ctx),
       why: [], learned: [], assumptions: [], slotValues: slots.values, mean: 0, exec: 0, eff: 0, mode: 'explore', src: p.src,
     };
     return { plan, oppHand: a.hand ?? 'R' };
@@ -78,7 +79,7 @@ export function Playbook() {
           return (
             <li key={p.id} class={`pb-item${open === p.id ? ' pb-item--open' : ''}`}>
               <button type="button" class="pb-head" onClick={() => setOpen(open === p.id ? undefined : p.id)} aria-expanded={open === p.id}>
-                <span class="pb-title">{tr(p.title)}</span>
+                <span class="pb-title">{fillHands(tr(p.title), meHand)}</span>
                 {s && s.total > 0 && <span class="pb-stat">{pct(s.worked / s.total)}</span>}
               </button>
               {open === p.id && demo && theme && (

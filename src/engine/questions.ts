@@ -21,8 +21,10 @@ export interface Question {
 export const SHOT_OPTIONS: Option[] = [
   { value: 'fhLoopBs', label: 'FH loop vs backspin' },
   { value: 'bhLoopBs', label: 'BH loop vs backspin' },
-  { value: 'fhRally', label: 'FH topspin rally / counter' },
-  { value: 'bhRally', label: 'BH topspin rally / counter' },
+  { value: 'fhRally', label: 'FH topspin rally' },
+  { value: 'bhRally', label: 'BH topspin rally' },
+  { value: 'fhCounter', label: 'FH counter-hit / drive (contra)' },
+  { value: 'bhCounter', label: 'BH counter-hit / drive (contra)' },
   { value: 'fhBlock', label: 'FH block' },
   { value: 'bhBlock', label: 'BH block' },
   { value: 'shortPush', label: 'Short push / drop' },
@@ -33,6 +35,17 @@ export const SHOT_OPTIONS: Option[] = [
   { value: 'chop', label: 'Chop (defence)' },
   { value: 'serve', label: 'Serve' },
   { value: 'footwork', label: 'Footwork / movement' },
+];
+
+export const SERVE_OPTIONS: Option[] = [
+  { value: 'shortBack', label: 'Short backspin' },
+  { value: 'shortNo', label: 'Short no-spin' },
+  { value: 'shortSide', label: 'Short pendulum sidespin' },
+  { value: 'revPendulum', label: 'Reverse pendulum' },
+  { value: 'halfLong', label: 'Half-long' },
+  { value: 'longFastBH', label: 'Long fast to the backhand' },
+  { value: 'longFastMID', label: 'Long fast to the elbow' },
+  { value: 'tomahawk', label: 'Tomahawk / backhand serve' },
 ];
 
 const RUBBER_OPTIONS: Option[] = [
@@ -100,6 +113,14 @@ export const QUESTIONS: Question[] = [
     options: SHOT_OPTIONS,
   },
   {
+    // what players remember best about an opponent: their receive plans start with this serve
+    id: 'favServe', quick: true, type: 'single',
+    label: { me: 'Your favourite serve?', opp: 'Their favourite serve against you?' },
+    help: 'The serve you remember them using most.',
+    options: SERVE_OPTIONS,
+    showIf: (_a, kind) => kind === 'opp',
+  },
+  {
     id: 'weakZones', quick: false, type: 'tiles',
     label: { me: 'Where on YOUR side do you struggle?', opp: 'Where on THEIR side do they struggle?' },
     help: 'Tap tiles on the mini table (FH / elbow / BH × short / half-long / long).',
@@ -107,16 +128,7 @@ export const QUESTIONS: Question[] = [
   {
     id: 'serves', quick: false, type: 'multi',
     label: { me: 'Which serves do you use well?', opp: 'Which serves do they use?' },
-    options: [
-      { value: 'shortBack', label: 'Short backspin' },
-      { value: 'shortNo', label: 'Short no-spin' },
-      { value: 'shortSide', label: 'Short pendulum sidespin' },
-      { value: 'revPendulum', label: 'Reverse pendulum' },
-      { value: 'halfLong', label: 'Half-long' },
-      { value: 'longFastBH', label: 'Long fast to the backhand' },
-      { value: 'longFastMID', label: 'Long fast to the elbow' },
-      { value: 'tomahawk', label: 'Tomahawk / backhand serve' },
-    ],
+    options: SERVE_OPTIONS,
   },
   {
     id: 'shortReceive', quick: false, type: 'multi',

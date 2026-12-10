@@ -368,3 +368,50 @@ details > summary { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .progress i { transition: none; }
 }
+
+/* training plan (home card + screen) */
+.train-card {
+  display: flex; flex-direction: column; gap: 0.15rem; padding: 0.75rem 0.9rem; text-decoration: none; color: var(--fg);
+  background: var(--card); border: 2px dashed var(--accent); border-radius: var(--radius);
+}
+.train-head { font-weight: 700; }
+.train-why { color: var(--muted); font-size: 0.88rem; }
+.train-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.train-list .hint { margin: 0.4rem 0 0; }
+.drill-steps { margin: 0.4rem 0 0; padding-inline-start: 1.3rem; display: grid; gap: 0.25rem; }
+.drill-why { display: block; margin: 0.15rem 0 0; }
+
+/* who serves, on plan titles in the debrief */
+.fb-kind {
+  display: inline-block; margin-inline-end: 0.45rem; padding: 0.05rem 0.5rem; border-radius: 999px; vertical-align: 0.1em;
+  font-size: 0.78rem; font-weight: 700; background: var(--chip); border: 1px solid var(--card-border);
+}
+.fb-kind--serve { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+
+/* history of matches vs one opponent */
+.hist-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.hist-match { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); scroll-margin-top: 0.75rem; }
+.hist-match--open { border-width: 2px; border-color: var(--accent); }
+.hist-head {
+  display: flex; align-items: center; gap: 0.6rem; width: 100%; min-height: 48px; padding: 0.45rem 0.85rem; cursor: pointer;
+  background: none; border: 0; color: var(--fg); font: inherit; font-weight: 600; text-align: start;
+}
+.hist-match--open .hist-head { border-bottom: 1px solid var(--card-border); }
+.hist-result { font-size: 0.9rem; }
+.hist-result--won { color: var(--good); }
+.hist-result--lost { color: var(--bad); }
+.hist-tally { margin-inline-start: auto; display: flex; gap: 0.5rem; font-size: 0.9rem; }
+.hist-notes { background: var(--chip); border-inline-start: 4px solid var(--warn); border-radius: var(--radius); padding: 0.55rem 0.85rem; }
+.hist-notes h2 { margin: 0 0 0.3rem; font-size: 1rem; }
+.hist-notes ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.35rem; }
+.hist-mark { font-weight: 800; }
+.hist-mark--worked { color: var(--good); }
+.hist-mark--mixed { color: var(--warn); }
+.hist-mark--failed { color: var(--bad); }
+.hist-mark--none { color: var(--muted); }
+.hist-plans { list-style: none; margin: 0; padding: 0.35rem 0.85rem 0.5rem; display: grid; gap: 0.35rem; }
+.hist-plan { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0.3rem 0.2rem; color: var(--fg); text-decoration: none; border-radius: 6px; }
+.hist-plan:hover { background: var(--chip); }
+.hist-plan > .hist-mark { font-size: 1.25rem; width: 1.6rem; text-align: center; flex: none; }
+.hist-plan-main { display: flex; flex-direction: column; min-width: 0; }
+.hist-plan-main .muted { font-size: 0.85rem; }

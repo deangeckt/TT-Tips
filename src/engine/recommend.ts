@@ -3,14 +3,15 @@ import { exprKeys, scoreGated, type ScoreResult } from './expr.ts';
 import { learnedNotes, posterior, samplePosterior, type Posterior } from './learning.ts';
 import { rngFor, sortDesc } from './rng.ts';
 import { builtinSlots, makeCtx, resolveSlots, resolveTree, walk, type Ctx } from './slots.ts';
-import { questionLabel } from './questions.ts';
+import { questionLabel, SERVE_OPTIONS } from './questions.ts';
 import type {
-  FeatureKey, FeatureMap, KB, LearningState, MatchPlan, Pattern, PlanOut, Principle, Profile, RStep,
+  Depth, FeatureKey, FeatureMap, KB, ServeType, Spin, LearningState, MatchPlan, Pattern, PlanOut, Principle, Profile, RStep,
   StepMatch, Tile, TipOut, Why,
 } from './types.ts';
+import { DEPTHS } from './types.ts';
 import { makeTile, parseZoneRef } from './zones.ts';
 import { emptyLearning } from './learning.ts';
-import { L, tr } from './i18n.ts';
+import { fillHands, heTo, L, tr } from './i18n.ts';
 
 export interface Boosts {
   patterns?: Record<string, number>;
@@ -58,20 +59,63 @@ export function boostFor(p: Pattern, boosts?: Boosts): { b: number; why?: string
   return { b, why: b > 0 ? L('Suggested adjustment after your feedback', 'שינוי מומלץ לפי המשוב שלך') : undefined };
 }
 
+// ---------- the opponent's favourite serve ----------
+const SERVE_DEPTH: Record<ServeType, Depth> = {
+  shortBack: 'S', shortNo: 'S', shortSide: 'S', revPendulum: 'S', tomahawk: 'S', halfLong: 'HL', longFastBH: 'L', longFastMID: 'L',
+};
+const SERVE_SPIN: Record<ServeType, Spin> = {
+  shortBack: 'back', shortNo: 'none', shortSide: 'sideBack', revPendulum: 'side', tomahawk: 'side', halfLong: 'back',
+  longFastBH: 'sideTop', longFastMID: 'top',
+};
+const FAV_W = 0.8;
+
+export const serveName = (s: ServeType): string => tr(SERVE_OPTIONS.find((o) => o.value === s)?.label ?? s);
+
+/**
+ * A receive plan starts with their serve. When I know their favourite serve, plans for a serve of that
+ * length rank higher and open with it; plans for the other length (short vs long) rank lower.
+ */
+function favServeFit(p: Pattern, root: RStep, ctx: Ctx): { w: number; why?: string; root: RStep } {
+  const fav = ctx.opp.answers.favServe;
+  if (!fav || p.kind !== 'receive' || root.actor !== 'opp' || root.stroke !== 'serve') return { w: 0, root };
+  const pr = parseZoneRef(root.rel);
+  if (!pr) return { w: 0, root };
+  const name = serveName(fav);
+  const depth = SERVE_DEPTH[fav];
+  if (depth === pr.depth) {
+    const to = L(`to ${root.zoneName}`, pr.lane === 'MID' && pr.depth !== 'S' ? `לכיוון ${root.zoneName}` : heTo(root.zoneName));
+    const text = L(`Their favourite serve: ${name.toLowerCase()}, ${to}.`, `ההגשה האהובה עליהם: ${name}, ${to}.`);
+    return {
+      w: FAV_W,
+      why: L(`Starts with ${ctx.opp.name}'s favourite serve (${name.toLowerCase()}).`, `מתחילה בהגשה האהובה של ${ctx.opp.name} (${name}).`),
+      root: { ...root, spin: SERVE_SPIN[fav], text },
+    };
+  }
+  if (Math.abs(DEPTHS.indexOf(depth) - DEPTHS.indexOf(pr.depth)) === 2) {
+    return {
+      w: -FAV_W,
+      why: L(`${ctx.opp.name}'s favourite serve is ${name.toLowerCase()}; this plan is for another serve.`, `ההגשה האהובה של ${ctx.opp.name} היא ${name}; התוכנית הזו מתאימה להגשה אחרת.`),
+      root,
+    };
+  }
+  return { w: 0, root };
+}
+
 export function evaluatePatterns(
   kb: KB, ctx: Ctx, learning: LearningState, boosts?: Boosts,
 ): Candidate[] {
   const out: Candidate[] = [];
   for (const p of kb.patterns) {
-    const sc = scoreGated(p, ctx.fm);
+    let sc = scoreGated(p, ctx.fm);
     if (!sc.eligible) continue;
     const slots = resolveSlots(p, ctx);
     if (!slots) continue;
     const { b } = boostFor(p, boosts);
-    const s = sc.s + b;
-    const root = resolveTree(p, slots.values, ctx);
+    const fav = favServeFit(p, resolveTree(p, slots.values, ctx), ctx);
+    if (fav.why) sc = { ...sc, contributions: [...sc.contributions, { text: fav.why, w: fav.w, src: [] }] };
+    const s = sc.s + b + fav.w;
     const post = posterior(p, s, sc.knownFrac, ctx.me, ctx.opp, learning);
-    out.push({ p, sc, s, values: slots.values, slotWhy: slots.why, root, post });
+    out.push({ p, sc, s, values: slots.values, slotWhy: slots.why, root: fav.root, post });
   }
   return out;
 }
@@ -167,7 +211,7 @@ export function selectTips(
 }
 
 export const fillNames = (t: string, ctx: Ctx): string =>
-  t.replace(/\{opp\}/g, ctx.opp.name).replace(/\{me\}/g, ctx.me.name);
+  fillHands(t, ctx.me.answers.hand, ctx.opp.answers.hand).replace(/\{opp\}/g, ctx.opp.name).replace(/\{me\}/g, ctx.me.name);
 
 // ---------- plans ----------
 const jaccard = (a: string[], b: string[]): number => {
@@ -190,12 +234,20 @@ function planOut(c: Candidate, ctx: Ctx, learning: LearningState, mode: PlanOut[
   }
   if ([...qs].length) assumptions.push(`${L('Unknown', 'לא ידוע')}: ${[...qs].slice(0, 3).join('; ')}`);
   return {
-    patternId: c.p.id, kind: c.p.kind, title: tr(c.p.title), summary: fillNames(tr(c.p.summary), ctx), root: c.root,
+    patternId: c.p.id, kind: c.p.kind, title: fillNames(tr(c.p.title), ctx), summary: fillNames(tr(c.p.summary), ctx), root: c.root,
     why: why.slice(0, 5), learned: learnedNotes(c.p, ctx.opp, learning), assumptions, slotValues: c.values,
     mean: c.post.mean, exec: c.post.exec, eff: c.post.eff, mode, src: c.p.src,
   };
 }
 
+/** Plans that worked last time ("keep doing") are shown on top of the fresh ones, up to this many plans in all. */
+export const MAX_PLANS = 5;
+
+/**
+ * Pick the plans to show. One of the best bets is always a plan on my own serve, and it comes first:
+ * that is where a player starts thinking about the match. If another kind scores higher, it is a
+ * second best bet. Plans that worked last time stay ("keep doing") and do not take a fresh plan's place.
+ */
 export function selectPlans(
   cands: Candidate[], input: RecommendInput, nPlans = 3,
 ): { picked: Candidate[]; modes: PlanOut['mode'][] } {
@@ -203,50 +255,80 @@ export function selectPlans(
   const shown = new Set(input.shown ?? []);
   const exclude = new Set(input.exclude ?? []);
   const pool0 = cands.filter((c) => !exclude.has(c.p.id));
+  const isServe = (c: Candidate) => c.p.kind === 'serve';
+  const anyServe = pool0.some(isServe);
   const picked: Candidate[] = [];
   const modes: PlanOut['mode'][] = [];
+  const add = (c: Candidate, m: PlanOut['mode']) => { picked.push(c); modes.push(m); };
+
   for (const pid of input.pinned ?? []) {
     const c = pool0.find((x) => x.p.id === pid);
-    if (c && picked.length < nPlans) { picked.push(c); modes.push('pinned'); }
+    if (!c || picked.includes(c) || picked.length >= MAX_PLANS - 1) continue;
+    // keep a place for a serve plan
+    if (anyServe && !picked.some(isServe) && !isServe(c) && picked.length >= MAX_PLANS - 2) continue;
+    add(c, 'pinned');
   }
+  let total = Math.min(MAX_PLANS, picked.length + nPlans);
+
   const rest = pool0.filter((c) => !picked.includes(c));
-  if (!rest.length) return { picked, modes };
-  const byMean = sortDesc(rest, (c) => c.post.mean, (c) => c.p.id);
-  if (picked.length === 0) {
+  if (rest.length) {
+    const byMean = sortDesc(rest, (c) => c.post.mean, (c) => c.p.id);
     let best = byMean[0];
     if (input.replaceAll && reroll > 0) {
       const alt = byMean.find((c) => !shown.has(c.p.id));
       if (alt) best = alt;
     }
-    picked.push(best);
-    modes.push('best');
-  }
-  const top = picked[0].post.mean;
-  let pool = byMean.filter((c) => !picked.includes(c) && c.post.mean >= top - 0.2);
-  if (pool.length < nPlans - picked.length) pool = byMean.filter((c) => !picked.includes(c)).slice(0, 8);
-  const draws = new Map<string, number>();
-  for (const c of pool) {
-    const rng = rngFor(input.matchId, reroll, c.p.id);
-    const v = input.exploit ? c.post.mean : samplePosterior(c.post, rng);
-    draws.set(c.p.id, v - (shown.has(c.p.id) && reroll > 0 ? 0.1 : 0));
-  }
-  const hasKind = (k: string) => cands.some((c) => c.p.kind === k);
-  while (picked.length < nPlans && pool.length) {
-    const kinds = picked.map((c) => c.p.kind);
-    const missing = (['serve', 'receive'] as const).filter((k) => hasKind(k) && !kinds.includes(k));
-    let bestC: Candidate | undefined;
-    let bestV = -Infinity;
-    for (const c of pool) {
-      if (kinds.filter((k) => k === c.p.kind).length >= 2) continue;
-      const sim = Math.max(0, ...picked.map((p) => jaccard(p.p.tags, c.p.tags)));
-      const v = draws.get(c.p.id)! - 0.15 * sim + (missing.includes(c.p.kind as 'serve') ? 0.15 : 0)
-        - (kinds.includes(c.p.kind) ? 0.05 : 0);
-      if (v > bestV || (v === bestV && bestC && c.p.id < bestC.p.id)) { bestV = v; bestC = c; }
+    const bestServe = picked.some(isServe) ? undefined : byMean.find(isServe);
+    if (bestServe) add(bestServe, 'best');
+    // the overall best, when it is not a serve, is a second best bet; "New ideas" swaps it for fresh plans
+    if (best !== bestServe && (!bestServe || reroll === 0 || input.replaceAll)) {
+      // a second best bet comes on top of the usual number, so there is still room for new ideas
+      if (bestServe) total = Math.min(MAX_PLANS, total + 1);
+      if (picked.length < total) add(best, 'best');
     }
-    if (!bestC) break;
-    picked.push(bestC);
-    modes.push('explore');
-    pool = pool.filter((c) => c !== bestC);
+
+    const top = byMean[0].post.mean;
+    let pool = byMean.filter((c) => !picked.includes(c) && c.post.mean >= top - 0.2);
+    if (pool.length < total - picked.length) pool = byMean.filter((c) => !picked.includes(c)).slice(0, 8);
+    const draws = new Map<string, number>();
+    for (const c of pool) {
+      const rng = rngFor(input.matchId, reroll, c.p.id);
+      const v = input.exploit ? c.post.mean : samplePosterior(c.post, rng);
+      draws.set(c.p.id, v - (shown.has(c.p.id) && reroll > 0 ? 0.1 : 0));
+    }
+    const hasKind = (k: string) => cands.some((c) => c.p.kind === k);
+    // at most 2 plans of one kind out of 3 (3 out of 5)
+    const perKind = Math.ceil(total / 2);
+    while (picked.length < total && pool.length) {
+      const kinds = picked.map((c) => c.p.kind);
+      const missing = (['serve', 'receive'] as const).filter((k) => hasKind(k) && !kinds.includes(k));
+      let bestC: Candidate | undefined;
+      let bestV = -Infinity;
+      for (const c of pool) {
+        if (kinds.filter((k) => k === c.p.kind).length >= perKind) continue;
+        const sim = Math.max(0, ...picked.map((p) => jaccard(p.p.tags, c.p.tags)));
+        const v = draws.get(c.p.id)! - 0.15 * sim + (missing.includes(c.p.kind as 'serve') ? 0.15 : 0)
+          - (kinds.includes(c.p.kind) ? 0.05 : 0);
+        if (v > bestV || (v === bestV && bestC && c.p.id < bestC.p.id)) { bestV = v; bestC = c; }
+      }
+      if (!bestC) break;
+      add(bestC, 'explore');
+      pool = pool.filter((c) => c !== bestC);
+    }
+  }
+
+  // their favourite serve is known: one plan starts with it
+  if (input.opp.answers.favServe && !picked.some((c) => c.p.kind === 'receive')) {
+    const rcv = sortDesc(pool0.filter((c) => c.p.kind === 'receive'), (c) => c.post.mean, (c) => c.p.id)[0];
+    const j = modes.lastIndexOf('explore');
+    if (rcv && j >= 0) { picked[j] = rcv; modes[j] = 'explore'; } else if (rcv && picked.length < MAX_PLANS) add(rcv, 'explore');
+  }
+
+  // my serve first
+  const i = picked.findIndex(isServe);
+  if (i > 0) {
+    picked.unshift(...picked.splice(i, 1));
+    modes.unshift(...modes.splice(i, 1));
   }
   return { picked, modes };
 }
@@ -295,6 +377,25 @@ export function askNext(cands: Candidate[], kb: KB, ctx: Ctx, learning: Learning
       `תשובה ל\u201e${questionLabel(field, 'opp')}\u201d תשנה את התוכנית.`,
     ),
   };
+}
+
+/** Redraw a plan from an earlier match, from its pattern and slot values (in the current language). */
+export function replayPlan(
+  kb: KB, me: Profile, opp: Profile, patternId: string, slotValues: Record<string, string>,
+): PlanOut | undefined {
+  const p = kb.patterns.find((x) => x.id === patternId);
+  if (!p) return undefined;
+  const ctx = makeCtx(me, opp, buildFeatures(me, opp));
+  try {
+    const root = resolveTree(p, { ...builtinValues(ctx), ...slotValues }, ctx);
+    return {
+      patternId, kind: p.kind, title: fillNames(tr(p.title), ctx), summary: fillNames(tr(p.summary), ctx), root, why: [], learned: [],
+      assumptions: [], slotValues, mean: 0, exec: 0, eff: 0, mode: 'explore', src: p.src,
+    };
+  } catch {
+    // the knowledge base changed since that match and the old slot values no longer fit
+    return undefined;
+  }
 }
 
 // ---------- main ----------

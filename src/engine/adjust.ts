@@ -1,4 +1,5 @@
 import { L, tr } from './i18n.ts';
+import { SHOT_OPTIONS } from './questions.ts';
 import { buildFeatures } from './features.ts';
 import { passesGates, scoreGated } from './expr.ts';
 import { recommend, type Boosts, type RecommendInput } from './recommend.ts';
@@ -144,14 +145,26 @@ export interface PracticeItem {
   weight: number;
 }
 
-/** Drills from my weaknesses + repeated "couldn't execute" failures. */
+const shotName = (s: Shot): string => tr(SHOT_OPTIONS.find((o) => o.value === s)?.label ?? s);
+
+/**
+ * My training plan: drills for MY weak shots (from my profile) and for the shots behind plans I
+ * couldn't execute in matches. It is rebuilt from the feedback log, so it changes after every debrief.
+ */
 export function practicePlan(me: Profile, learning: LearningState, kb: KB, n = 4): PracticeItem[] {
   const weight = new Map<Shot, { w: number; why: string }>();
-  for (const s of me.answers.weaknesses ?? []) weight.set(s, { w: 1, why: L('you listed it as a weakness', 'סימנת את זה כחולשה') });
+  for (const s of me.answers.weaknesses ?? []) {
+    weight.set(s, { w: 1, why: L(`${shotName(s)}: you marked it as your weak shot`, `${shotName(s)}: סימנת את זה כחולשה שלך`) });
+  }
   for (const [s, f] of Object.entries(learning.shotFails) as [Shot, number][]) {
     if (f < 0.4) continue;
     const prev = weight.get(s);
-    weight.set(s, { w: (prev?.w ?? 0) + f, why: prev ? L(`${prev.why}, and recent plans failed on it`, `${prev.why}, וגם נכשל לאחרונה`) : L('recent plans failed on execution', 'נכשל לאחרונה בביצוע') });
+    weight.set(s, {
+      w: (prev?.w ?? 0) + f,
+      why: prev
+        ? L(`${prev.why}, and you couldn't execute it in recent matches`, `${prev.why}, וגם לא הצלחת לבצע את זה במשחקים האחרונים`)
+        : L(`${shotName(s)}: you couldn't execute it in recent matches`, `${shotName(s)}: לא הצלחת לבצע את זה במשחקים האחרונים`),
+    });
   }
   const items: PracticeItem[] = [];
   for (const d of kb.drills) {
@@ -166,7 +179,7 @@ export function practicePlan(me: Profile, learning: LearningState, kb: KB, n = 4
   if (ranked.length < 2) {
     for (const id of ['drill-serve-pairs', 'drill-3rd-ball', 'drill-receive-vary']) {
       const d = kb.drills.find((x) => x.id === id);
-      if (d && !ranked.some((r) => r.drill.id === id)) ranked.push({ drill: d, reason: L('core club-level routine', 'תרגיל בסיס'), weight: 0 });
+      if (d && !ranked.some((r) => r.drill.id === id)) ranked.push({ drill: d, reason: L('a core routine for every club player', 'תרגיל בסיס לכל שחקן במועדון'), weight: 0 });
     }
   }
   return ranked.slice(0, n);

@@ -1,5 +1,5 @@
 import { evalExpr, scoreTerms } from './expr.ts';
-import { heTo, L, tr } from './i18n.ts';
+import { fillHands, heTo, L, tr } from './i18n.ts';
 import type {
   Answers, FeatureMap, Hand, Lane, Pattern, Profile, RStep, Side, Spin, Step, Stroke, Wing,
 } from './types.ts';
@@ -30,8 +30,8 @@ export interface SlotValue {
   why?: string;
 }
 
-const BH_SHOTS = ['bhLoopBs', 'bhRally', 'bhBlock', 'bhBanana'];
-const FH_SHOTS = ['fhLoopBs', 'fhRally', 'fhBlock', 'fhFlick'];
+const BH_SHOTS = ['bhLoopBs', 'bhRally', 'bhCounter', 'bhBlock', 'bhBanana'];
+const FH_SHOTS = ['fhLoopBs', 'fhRally', 'fhCounter', 'fhBlock', 'fhFlick'];
 
 function weakLane(a: Answers): SlotValue {
   if (a.weakZones && a.weakZones.length) {
@@ -46,16 +46,16 @@ function weakLane(a: Answers): SlotValue {
   if (wf && !wb) return { value: 'FH', why: L('their forehand is the weaker wing', 'הפורהנד שלהם חלש יותר') };
   if (a.grip === 'pen' && a.bhRubber === 'none') return { value: 'BH', why: L('traditional penholders are usually weaker on the wide backhand', 'באחיזה סינית/יפנית קלאסית הבקהנד הרחב חלש') };
   if (a.mobility === 1 || a.height === 3) return { value: 'MID', why: L('the elbow is hardest for slow or tall players', 'המרפק הכי קשה לשחקנים איטיים או גבוהים') };
-  return { value: 'MID', why: L('the elbow (crossover point) is the default weak spot for most players', 'המרפק: הנקודה החלשה של רוב השחקנים') };
+  return { value: 'MID', why: L('the elbow (crossover point) is the default weak spot for most players', 'המרפק הוא הנקודה החלשה של רוב השחקנים') };
 }
 
 function openLane(a: Answers, weak: string): SlotValue {
-  if (weak === 'BH') return { value: 'FH', why: L('switch to the wide forehand they left open', 'להחליף לפורהנד הרחב שנשאר פתוח') };
-  if (weak === 'FH') return { value: 'BH', why: L('switch to the wide backhand they left open', 'להחליף לבקהנד הרחב שנשאר פתוח') };
+  if (weak === 'BH') return { value: 'FH', why: L('switch to the wide forehand they left open', 'החלף לפורהנד הרחב שנשאר פתוח') };
+  if (weak === 'FH') return { value: 'BH', why: L('switch to the wide backhand they left open', 'החלף לבקהנד הרחב שנשאר פתוח') };
   const wf = a.weaknesses?.some((s) => FH_SHOTS.includes(s));
   return wf
-    ? { value: 'FH', why: L('after the elbow, finish to their weaker forehand', 'אחרי המרפק, לסגור בפורהנד החלש שלהם') }
-    : { value: 'BH', why: L('elbow then wide backhand was the best 3-ball sequence in elite data', 'מרפק ואז בקהנד רחב: הרצף הטוב ביותר בנתוני שחקני עילית') };
+    ? { value: 'FH', why: L('after the ball to the elbow, finish to their forehand, the weaker wing', 'אחרי הכדור לכיוון המרפק, סיים בכדור לפורהנד שלהם, הצד החלש יותר') }
+    : { value: 'BH', why: L('elbow then wide backhand was the best 3-ball sequence in elite data', 'קודם לכיוון המרפק ואז לבקהנד הרחב: הרצף הטוב ביותר בנתוני שחקני עילית') };
 }
 
 function strongLane(a: Answers): SlotValue {
@@ -158,8 +158,8 @@ const HE_SPIN: Record<Spin, string> = {
   sideBack: 'עם ספין צדדי-אחורי', sideTop: 'עם ספין צדדי-עליון', none: 'בלי ספין', float: 'בלי ספין (כדור מת)',
 };
 const HE_STROKE: Record<Stroke, string> = {
-  serve: 'הגשה', push: 'פוש', drop: 'דרופ', flick: 'פליק', banana: 'פליק בננה', loop: 'לופ',
-  drive: 'דרייב', block: 'בלוק', counter: 'קאונטר', chop: 'צ\'ופ', smash: 'סמאש', lob: 'לוב', return: 'החזרה',
+  serve: 'הגשה', push: 'פוש', drop: 'פוש קצר', flick: 'פליק', banana: 'פליק בננה', loop: 'טופספין',
+  drive: 'קונטרה', block: 'בלוק', counter: 'קאונטר טופספין', chop: 'צ\'ופ', smash: 'סמאש', lob: 'לוב', return: 'החזרה',
 };
 const spinName = (s: Spin): string => L(SPIN_NAME[s], HE_SPIN[s]) ?? s;
 const strokeName = (s: Stroke): string => L(STROKE_NAME[s], HE_STROKE[s]) ?? s;
@@ -213,7 +213,7 @@ export function resolveTree(p: Pattern, values: Record<string, string>, ctx: Ctx
     const spin = sub(s.spin, values) as Spin;
     const stroke = sub(s.stroke, values) as Stroke;
     const fill = (t: string) =>
-      sub(tr(t), values)
+      fillHands(sub(tr(t), values), ctx.me.answers.hand, ctx.opp.answers.hand)
         .replace(/\{lto\}/g, L(`to ${name}`, heName))
         .replace(/\{to\}/g, name)
         .replace(/\{opp\}/g, ctx.opp.name)
